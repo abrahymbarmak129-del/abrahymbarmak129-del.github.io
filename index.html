@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ibrahim Essam — Security Engineer</title>
+<meta name="description" content="Ibrahim Essam — cybersecurity student and builder of Sentinel, a live AI-assisted defense platform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070c; --panel:#0a0f18; --line:#122033; --ink:#e8f1ff; --dim:#8ba3c7;
+  --cy:#2ee6c8; --cy2:#0e9f8c; --red:#ff4d5e; --amber:#ffc24b; --glow:0 0 24px rgba(46,230,200,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',Cairo,sans-serif;overflow-x:hidden}
+[dir=rtl] body{font-family:Cairo,'Space Grotesk',sans-serif}
+.mono{font-family:'IBM Plex Mono',monospace}
+a{color:var(--cy);text-decoration:none}
+canvas#wall{position:fixed;inset:0;z-index:0;opacity:.9}
+.scan{position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.14) 2px 4px);mix-blend-mode:multiply}
+.wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 22px}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;backdrop-filter:blur(12px);background:rgba(5,7,12,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{font-weight:700;letter-spacing:.14em;font-size:15px}
+.brand b{color:var(--cy)}
+nav .links{display:flex;gap:20px;align-items:center;font-size:13px}
+nav .links a{color:var(--dim);letter-spacing:.08em}
+nav .links a:hover{color:var(--cy)}
+.lang{border:1px solid var(--line);background:transparent;color:var(--cy);padding:6px 12px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:13px;letter-spacing:.06em}
+.lang:hover{box-shadow:var(--glow)}
+section{padding:110px 0 70px;position:relative}
+.kicker{color:var(--cy);font-size:12px;letter-spacing:.4em;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(42px,8vw,92px);line-height:.98;font-weight:700;letter-spacing:-.02em}
+h1 .grad{background:linear-gradient(90deg,var(--cy),#7ad9ff 60%,var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{color:var(--dim);font-size:clamp(15px,2.4vw,19px);max-width:620px;margin-top:22px;line-height:1.7}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.badge{font-size:12px;letter-spacing:.08em;padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:var(--dim);background:rgba(10,15,24,.7)}
+.badge.live{color:#04110d;background:var(--cy);border-color:var(--cy);font-weight:700;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(46,230,200,.5)}50%{box-shadow:0 0 0 8px rgba(46,230,200,0)}}
+.typed{font-size:clamp(14px,2vw,17px);color:var(--cy);min-height:26px;margin-top:26px}
+.typed::after{content:'▌';animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.grid{display:grid;gap:16px}
+.panel{background:rgba(10,15,24,.82);border:1px solid var(--line);border-radius:16px;padding:24px;backdrop-filter:blur(6px)}
+.panel h3{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.stat .n{font-size:40px;font-weight:700;color:var(--cy)}
+.stat .l{color:var(--dim);font-size:13px;margin-top:4px}
+h2{font-size:clamp(28px,4.5vw,44px);margin-bottom:8px}
+.sub{color:var(--dim);margin-bottom:30px;max-width:640px;line-height:1.7}
+.feed{max-height:230px;overflow:hidden;position:relative}
+.fitem{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px dashed var(--line);font-size:13px;animation:drop .5s ease}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1}}
+.fitem .r{color:var(--red)}
+.fitem .t{color:var(--dim)}
+.arch{font-size:12.5px;line-height:1.9;white-space:pre;color:#bfe9df;overflow-x:auto}
+.truth{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.truth{grid-template-columns:1fr}}
+.truth .ok{color:var(--cy)} .truth .no{color:var(--amber)}
+.truth li{margin:8px 0 8px 18px;color:var(--dim);font-size:14px;line-height:1.6}
+[dir=rtl] .truth li{margin:8px 18px 8px 0}
+.skills{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.skill{font-size:14px;color:var(--ink);padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(10,15,24,.7);transition:.25s}
+.skill:hover{transform:translateY(-4px);border-color:var(--cy);box-shadow:var(--glow)}
+.skill small{display:block;color:var(--dim);margin-top:6px;font-size:11.5px}
+footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);font-size:13px}
+.cta{display:inline-flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{padding:13px 26px;border-radius:10px;font-weight:700;letter-spacing:.06em;font-size:14px;border:1px solid var(--cy);color:#04110d;background:var(--cy);transition:.2s}
+.btn.ghost{background:transparent;color:var(--cy)}
+.btn:hover{box-shadow:var(--glow);transform:translateY(-2px)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+.tag{font-size:11px;color:var(--cy2);border:1px solid var(--cy2);border-radius:6px;padding:2px 8px;margin-inline-start:8px;letter-spacing:.1em}
+</style>
+</head>
+<body>
+<canvas id="wall"></canvas>
+<div class="scan"></div>
+<nav><div class="wrap">
+  <div class="brand">IBRAHIM<b>ESSAM</b> // SEC</div>
+  <div class="links">
+    <a href="#sentinel" data-i18n="nav_project">The Project</a>
+    <a href="#live" data-i18n="nav_live">Live Wall</a>
+    <a href="#skills" data-i18n="nav_skills">Skills</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+    <button class="lang" id="langBtn">عربي</button>
+  </div>
+</div></nav>
+
+<section class="wrap" style="padding-top:180px;min-height:92vh">
+  <div class="kicker" data-i18n="kicker">Cybersecurity · Defense Engineering · AI</div>
+  <h1 data-i18n-html="hero_title">I build machines<br>that <span class="grad">fight back.</span></h1>
+  <p class="hero-sub" data-i18n="hero_sub">I'm Ibrahim Essam, a cybersecurity student from Egypt. My graduation project, Sentinel, is a working defense platform: a real web application firewall, a machine-learning traffic classifier, and a live operations dashboard — all built, tested and hosted by me.</p>
+  <div class="badges">
+    <span class="badge live" data-i18n="badge_live">● LIVE FIREWALL DATA BELOW</span>
+    <span class="badge">99.84% ML accuracy</span>
+    <span class="badge">33/33 attacks stopped</span>
+    <span class="badge">0 false bans</span>
+  </div>
+  <div class="typed mono" id="typed"></div>
+  <div class="cta">
+    <a class="btn" href="#sentinel" data-i18n="cta_project">See Sentinel</a>
+    <a class="btn ghost" href="https://github.com/abrahymbarmak129-del/sentinel" target="_blank" rel="noopener" data-i18n="cta_code">Source on GitHub</a>
+  </div>
+</section>
+
+<section id="live" class="wrap reveal">
+  <div class="kicker" data-i18n="live_kicker">Not a mockup</div>
+  <h2 data-i18n="live_title">The wall, live.</h2>
+  <p class="sub" data-i18n="live_sub">Every flash on the background canvas is a real attack my WAF blocked. These counters stream from the production database, read-only, updated as you watch.</p>
+  <div class="grid stats">
+    <div class="panel stat"><div class="n mono" id="stTotal">—</div><div class="l" data-i18n="st_total">attacks blocked, all time</div></div>
+    <div class="panel stat"><div class="n mono" id="stRules">—</div><div class="l" data-i18n="st_rules">distinct WAF rules triggered</div></div>
+    <div class="panel stat"><div class="n mono" id="stLast">—</div><div class="l" data-i18n="st_last">most recent block</div></div>
+    <div class="panel stat"><div class="n mono" style="color:var(--red)" id="stKind">—</div><div class="l" data-i18n="st_kind">top attack family</div></div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <h3 data-i18n="feed_title">Live block log <span class="tag" data-i18n="tag_real">REAL</span></h3>
+    <div class="feed mono" id="feed"></div>
+  </div>
+</section>
+
+<section id="sentinel" class="wrap reveal">
+  <div class="kicker" data-i18n="p_kicker">Graduation project</div>
+  <h2>Sentinel <span class="tag" data-i18n="tag_real2">REAL</span></h2>
+  <p class="sub" data-i18n="p_sub">An AI-assisted security operations platform. A gateway inspects every request, blocks known attacks by rule, scores network flows with a Random-Forest model trained on CIC-IDS2017, and streams everything to a live dashboard.</p>
+  <div class="grid" style="grid-template-columns:1fr;gap:16px">
+    <div class="panel">
+      <h3 data-i18n="arch_title">Architecture</h3>
+<pre class="arch mono">internet ──▶ WAF gateway (Node) ──▶ rules: SQLi / XSS / path traversal ──▶ block + log
+                    │
+                    ├─▶ flow features ──▶ Random Forest (70 features, CIC-IDS2017) ──▶ verdict
+                    │
+                    └─▶ Supabase (Postgres + Edge Functions) ──▶ live dashboard (React)</pre>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:16px;grid-template-columns:1fr 1fr" id="truthgrid">
+    <div class="panel">
+      <h3 class="ok" data-i18n="truth_real">What's real, verified</h3>
+      <ul>
+        <li data-i18n="tr1">33 of 33 test attacks blocked in automated runs</li>
+        <li data-i18n="tr2">Model: 99.84% accuracy on 504,473 held-out flows</li>
+        <li data-i18n="tr3">0 false bans across 30 clean-user flows</li>
+        <li data-i18n="tr4">Hosted WAF blocking real HTTP attacks right now</li>
+        <li data-i18n="tr5">Dashboard reads live data from Supabase</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3 class="no" data-i18n="truth_sim">Honest limits</h3>
+      <ul>
+        <li data-i18n="ts1">Free hosting sleeps: the hosted gateway demo runs on demand; the local stack is the permanent one</li>
+        <li data-i18n="ts2">ESP32 hardware stations: designed and wired, field testing next</li>
+        <li data-i18n="ts3">LLM analysis step uses templates unless an API key is set</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="wrap reveal">
+  <div class="kicker" data-i18n="s_kicker">Toolbox</div>
+  <h2 data-i18n="s_title">Skills</h2>
+  <p class="sub" data-i18n="s_sub">Things I use to build and break, then build better.</p>
+  <div class="grid skills">
+    <div class="skill">Network Security<small>WAF · IDS · traffic analysis</small></div>
+    <div class="skill">Machine Learning<small>scikit-learn · CIC-IDS2017 · feature engineering</small></div>
+    <div class="skill">Python<small>automation · tooling · classifiers</small></div>
+    <div class="skill">JavaScript / Node<small>gateways · dashboards · React</small></div>
+    <div class="skill">Embedded / ESP32<small>sensors · LCD · alerting hardware</small></div>
+    <div class="skill">Supabase / Postgres<small>RLS · edge functions · realtime</small></div>
+    <div class="skill">Linux & Git<small>self-hosting · CI mindset</small></div>
+    <div class="skill">Offensive basics<small>SQLi · XSS · brute force (to defend against them)</small></div>
+  </div>
+</section>
+
+<section id="contact" class="wrap reveal">
+  <div class="kicker" data-i18n="c_kicker">Say hello</div>
+  <h2 data-i18n="c_title">Contact</h2>
+  <p class="sub" data-i18n="c_sub">Open to internships, junior security roles and collaboration on defense tooling.</p>
+  <div class="cta">
+    <a class="btn" href="mailto:abrahymbarmak129@gmail.com">abrahymbarmak129@gmail.com</a>
+    <a class="btn ghost" href="https://github.com/abrahymbarmak129-del" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span data-i18n="footer">© 2026 Ibrahim Essam — built by hand, defended by Sentinel.</span>
+</div></footer>
+
+<script>
+/* ---------- i18n ---------- */
+const I18N = {
+ en: {dir:'ltr', langBtn:'عربي',
+  nav_project:'The Project', nav_live:'Live Wall', nav_skills:'Skills', nav_contact:'Contact',
+  kicker:'Cybersecurity · Defense Engineering · AI',
+  hero_title:'I build machines<br>that <span class="grad">fight back.</span>',
+  hero_sub:"I'm Ibrahim Essam, a cybersecurity student from Egypt. My graduation project, Sentinel, is a working defense platform: a real web application firewall, a machine-learning traffic classifier, and a live operations dashboard — all built, tested and hosted by me.",
+  badge_live:'● LIVE FIREWALL DATA BELOW', cta_project:'See Sentinel', cta_code:'Source on GitHub',
+  live_kicker:'Not a mockup', live_title:'The wall, live.',
+  live_sub:'Every flash on the background canvas is a real attack my WAF blocked. These counters stream from the production database, read-only, updated as you watch.',
+  st_total:'attacks blocked, all time', st_rules:'distinct WAF rules triggered', st_last:'most recent block', st_kind:'top attack family',
+  feed_title:'Live block log', tag_real:'REAL', tag_real2:'REAL',
+  p_kicker:'Graduation project',
+  p_sub:'An AI-assisted security operations platform. A gateway inspects every request, blocks known attacks by rule, scores network flows with a Random-Forest model trained on CIC-IDS2017, and streams everything to a live dashboard.',
+  arch_title:'Architecture',
+  truth_real:"What's real, verified", truth_sim:'Honest limits',
+  tr1:'33 of 33 test attacks blocked in automated runs', tr2:'Model: 99.84% accuracy on 504,473 held-out flows', tr3:'0 false bans across 30 clean-user flows', tr4:'Hosted WAF blocking real HTTP attacks right now', tr5:'Dashboard reads live data from Supabase',
+  ts1:'Free hosting sleeps: the hosted gateway demo runs on demand; the local stack is the permanent one', ts2:'ESP32 hardware stations: designed and wired, field testing next', ts3:'LLM analysis step uses templates unless an API key is set',
+  s_kicker:'Toolbox', s_title:'Skills', s_sub:'Things I use to build and break, then build better.',
+  c_kicker:'Say hello', c_title:'Contact', c_sub:'Open to internships, junior security roles and collaboration on defense tooling.',
+  footer:'© 2026 Ibrahim Essam — built by hand, defended by Sentinel.',
+  ago:'ago', justnow:'just now', min:'m', hr:'h', day:'d',
+  typed:['> initializing defense grid ... OK','> loading model: random_forest.cicids2017 ... OK','> 33 attack vectors neutralized','> watching the wire. quietly.']
+ },
+ ar: {dir:'rtl', langBtn:'EN',
+  nav_project:'المشروع', nav_live:'الجدار الحي', nav_skills:'المهارات', nav_contact:'تواصل',
+  kicker:'الأمن السيبراني · هندسة الدفاع · الذكاء الاصطناعي',
+  hero_title:'أبني أنظمة<br><span class="grad">تدافع عن نفسها.</span>',
+  hero_sub:'أنا إبراهيم عصام، طالب أمن سيبراني من مصر. مشروع تخرجي «سنتينل» منصة دفاع تعمل فعلاً: جدار ناري حقيقي لتطبيقات الويب، ومصنّف مرور بالتعلم الآلي، ولوحة تحكم مباشرة — كلها بنيتها واختبرتها واستضفتها بنفسي.',
+  badge_live:'● بيانات الجدار الناري حية بالأسفل', cta_project:'شاهد سنتينل', cta_code:'الكود على GitHub',
+  live_kicker:'ليس نموذجاً تجريبياً', live_title:'الجدار، مباشرة.',
+  live_sub:'كل ومضة في الخلفية هجوم حقيقي صدّه الجدار الناري. هذه العدادات تتدفق من قاعدة البيانات الإنتاجية، للقراءة فقط، وتتحدث وأنت تشاهد.',
+  st_total:'هجوم تم صدّه منذ البداية', st_rules:'قاعدة جدار ناري مُفعّلة', st_last:'آخر صدّ', st_kind:'عائلة الهجوم الأكبر',
+  feed_title:'سجل الصد المباشر', tag_real:'حقيقي', tag_real2:'حقيقي',
+  p_kicker:'مشروع التخرج',
+  p_sub:'منصة عمليات أمنية مدعومة بالذكاء الاصطناعي. بوابة تفحص كل طلب، وتصد الهجمات المعروفة بالقواعد، وتقيّم تدفقات الشبكة بنموذج غابة عشوائية مدرّب على CIC-IDS2017، وتبث كل شيء إلى لوحة تحكم حية.',
+  arch_title:'البنية',
+  truth_real:'ما هو حقيقي ومُتحقق منه', truth_sim:'حدود بصراحة',
+  tr1:'صد 33 من 33 هجوماً اختبارياً في تشغيل آلي', tr2:'النموذج: دقة 99.84٪ على 504,473 تدفقاً محجوزاً للاختبار', tr3:'صفر حظر خاطئ عبر 30 تدفق مستخدم سليم', tr4:'جدار ناري مستضاف يصد هجمات HTTP حقيقية الآن', tr5:'لوحة التحكم تقرأ بيانات حية من Supabase',
+  ts1:'الاستضافة المجانية تنام: عرض الجدار المستضاف يعمل عند الطلب، والنسخة المحلية هي الدائمة', ts2:'محطات ESP32: مصممة وموصلة، والاختبار الميداني قادم', ts3:'خطوة تحليل LLM تعمل بقوالب ما لم يُضبط مفتاح API',
+  s_kicker:'صندوق الأدوات', s_title:'المهارات', s_sub:'أدوات أبني بها وأخترق، ثم أبني أفضل.',
+  c_kicker:'راسلني', c_title:'تواصل', c_sub:'منفتح على التدريب والأدوار الأمنية للمبتدئين والتعاون في أدوات الدفاع.',
+  footer:'© 2026 إبراهيم عصام — بُني باليد، ويحميه سنتينل.',
+  ago:'منذ', justnow:'الآن', min:'د', hr:'س', day:'ي',
+  typed:['> تهيئة شبكة الدفاع ... تم','> تحميل النموذج: random_forest.cicids2017 ... تم','> تم تحييد 33 ناقل هجوم','> أراقب السلك. بهدوء.']
+ }
+};
+let LANG='en';
+function applyLang(l){
+  LANG=l; const d=I18N[l];
+  document.documentElement.lang=l; document.documentElement.dir=d.dir;
+  document.getElementById('langBtn').textContent=d.langBtn;
+  document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.dataset.i18n; if(d[k])e.textContent=d[k]});
+  document.querySelectorAll('[data-i18n-html]').forEach(e=>{const k=e.dataset.i18nHtml; if(d[k])e.innerHTML=d[k]});
+  ti=0; tc=0; document.getElementById('typed').textContent='';
+}
+document.getElementById('langBtn').onclick=()=>applyLang(LANG==='en'?'ar':'en');
+
+/* ---------- typewriter ---------- */
+let ti=0, tc=0;
+(function type(){
+  const arr=I18N[LANG].typed, el=document.getElementById('typed');
+  const s=arr[ti%arr.length];
+  if(tc<=s.length){el.textContent=s.slice(0,tc++);setTimeout(type,38);}
+  else setTimeout(()=>{tc=0;ti++;type()},1800);
+})();
+
+/* ---------- reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+
+/* ---------- live attack wall canvas ---------- */
+const cv=document.getElementById('wall'),cx=cv.getContext('2d');
+let W,H; function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight} rs();addEventListener('resize',rs);
+const drops=[],parts=[];
+const shieldX=()=>document.documentElement.dir==='rtl'?W*0.2:W*0.8, shieldY=()=>H*0.45;
+function spawnAttack(kind){
+  const x=Math.random()*W,y=-20,sx=shieldX(),sy=shieldY();
+  const a=Math.atan2(sy-y,sx-x);
+  parts.push({x,y,vx:Math.cos(a)*2.2,vy:Math.sin(a)*2.2+0.6,life:1,kind});
+}
+for(let i=0;i<90;i++)drops.push({x:Math.random()*W,y:Math.random()*H,s:6+Math.random()*14});
+let blocked=0;
+function frame(){
+  cx.fillStyle='rgba(5,7,12,.28)';cx.fillRect(0,0,W,H);
+  cx.font='11px IBM Plex Mono';
+  drops.forEach(d=>{cx.fillStyle='rgba(46,230,200,'+(0.05+d.s/40)+')';cx.fillText(Math.random()>.5?'1':'0',d.x,d.y);d.y+=d.s*0.22;if(d.y>H){d.y=-10;d.x=Math.random()*W}});
+  // shield
+  const sx=shieldX(),sy=shieldY();
+  const g=cx.createRadialGradient(sx,sy,10,sx,sy,150);
+  g.addColorStop(0,'rgba(46,230,200,.14)');g.addColorStop(1,'rgba(46,230,200,0)');
+  cx.fillStyle=g;cx.beginPath();cx.arc(sx,sy,150,0,7);cx.fill();
+  cx.strokeStyle='rgba(46,230,200,.8)';cx.lineWidth=2;cx.beginPath();cx.arc(sx,sy,64,0,7);cx.stroke();
+  cx.strokeStyle='rgba(46,230,200,.25)';cx.beginPath();cx.arc(sx,sy,78+Math.sin(Date.now()/400)*5,0,7);cx.stroke();
+  // particles
+  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx;p.y+=p.vy;
+    cx.fillStyle='rgba(255,77,94,.9)';cx.fillRect(p.x-2,p.y-2,4,4);
+    if(Math.hypot(p.x-sx,p.y-sy)<66){ // blocked
+      parts.splice(i,1);
+      for(let k=0;k<14;k++){const a=Math.random()*7;parts.push({x:p.x,y:p.y,vx:Math.cos(a)*3,vy:Math.sin(a)*3,life:.6,spark:true});}
+      continue;}
+    if(p.spark){p.life-=.03;cx.fillStyle='rgba(46,230,200,'+p.life+')';cx.fillRect(p.x-1.5,p.y-1.5,3,3);if(p.life<=0)parts.splice(i,1);}
+    if(p.y>H+40||p.x<-40||p.x>W+40)parts.splice(i,1);
+  }
+  requestAnimationFrame(frame);
+}
+frame();
+setInterval(()=>{if(parts.length<26)spawnAttack()},1600);
+
+/* ---------- live data ---------- */
+const SUPA='https://dxvzkmrxzuouzadqppor.supabase.co';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR4dnprbXJ4enVvdXphZHFwcG9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNjczNzQsImV4cCI6MjExMTc0MzM3NH0.v1dFwC9VgbwfjdqhS673TTR4FOuEwwKZv8uYe6la9bM';
+let lastTotal=0;
+function ago(ts){
+  const d=I18N[LANG],s=Math.max(1,Math.floor((Date.now()-new Date(ts).getTime())/1000));
+  const v=s<60?d.justnow:s<3600?Math.floor(s/60)+d.min:s<86400?Math.floor(s/3600)+d.hr:Math.floor(s/86400)+d.day;
+  return LANG==='ar'?(v===d.justnow?v:d.ago+' '+v):v+(v===d.justnow?'':' '+d.ago);
+}
+async function pull(){
+  try{
+    const r=await fetch(SUPA+'/rest/v1/rpc/waf_public_stats',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:'{}'});
+    const rows=await r.json();
+    if(!Array.isArray(rows))return;
+    const total=rows.reduce((a,b)=>a+Number(b.hits),0);
+    document.getElementById('stTotal').textContent=total;
+    document.getElementById('stRules').textContent=rows.length;
+    const last=rows.map(r=>r.last_seen).sort().pop();
+    document.getElementById('stLast').textContent=ago(last);
+    const fam=rows[0]?rows[0].rule_name.split(' ')[0]:'—';
+    document.getElementById('stKind').textContent=fam;
+    // fire visual attacks for new blocks
+    if(total>lastTotal){const diff=Math.min(6,total-lastTotal);for(let i=0;i<diff;i++)setTimeout(spawnAttack,i*300);}
+    lastTotal=total;
+    // feed
+    const feed=document.getElementById('feed');
+    feed.innerHTML=rows.slice(0,7).map(r=>
+      '<div class="fitem"><span class="r">✕ '+r.rule_name+'</span><span class="t">×'+r.hits+' · '+ago(r.last_seen)+'</span></div>').join('');
+  }catch(e){/* keep last values */}
+}
+pull();setInterval(pull,12000);
+</script>
+</body>
+</html>
