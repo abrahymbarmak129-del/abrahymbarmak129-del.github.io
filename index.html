@@ -65,6 +65,11 @@ h2{font-size:clamp(28px,4.5vw,44px);margin-bottom:8px}
 .skill{font-size:14px;color:var(--ink);padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(10,15,24,.7);transition:.25s}
 .skill:hover{transform:translateY(-4px);border-color:var(--cy);box-shadow:var(--glow)}
 .skill small{display:block;color:var(--dim);margin-top:6px;font-size:11.5px}
+.pcard-t{color:var(--dim);font-size:14px;line-height:1.65;min-height:88px}
+.pmeta{color:var(--cy2);font-size:11px;letter-spacing:.06em;margin:12px 0 8px;border-top:1px dashed var(--line);padding-top:10px}
+.pcard a{font-size:13px;font-weight:700}
+.tag-wip{color:var(--amber);border-color:var(--amber)}
+.tag-live2{color:#7ad9ff;border-color:#7ad9ff}
 footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);font-size:13px}
 .cta{display:inline-flex;gap:12px;margin-top:26px;flex-wrap:wrap}
 .btn{padding:13px 26px;border-radius:10px;font-weight:700;letter-spacing:.06em;font-size:14px;border:1px solid var(--cy);color:#04110d;background:var(--cy);transition:.2s}
@@ -81,6 +86,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
 <nav><div class="wrap">
   <div class="brand">IBRAHIM<b>ESSAM</b> // SEC</div>
   <div class="links">
+    <a href="#projects" data-i18n="nav_projects">Projects</a>
     <a href="#sentinel" data-i18n="nav_project">The Project</a>
     <a href="#live" data-i18n="nav_live">Live Wall</a>
     <a href="#skills" data-i18n="nav_skills">Skills</a>
@@ -119,6 +125,36 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
   <div class="panel" style="margin-top:16px">
     <h3 data-i18n="feed_title">Live block log <span class="tag" data-i18n="tag_real">REAL</span></h3>
     <div class="feed mono" id="feed"></div>
+  </div>
+</section>
+
+<section id="projects" class="wrap reveal">
+  <div class="kicker" data-i18n="pr_kicker">Everything I build</div>
+  <h2 data-i18n="pr_title">Projects</h2>
+  <p class="sub" data-i18n="pr_sub">Four things I made, each with its real status. No inflated claims.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div class="panel pcard">
+      <h3>Sentinel <span class="tag" data-i18n="tag_real3">REAL</span></h3>
+      <p class="pcard-t" data-i18n="pr1">The platform on this page: a working WAF, ML traffic classifier and live dashboard. Course project, fully deployed.</p>
+      <div class="pmeta mono">Node · Python · React · Supabase</div>
+      <a href="https://github.com/abrahymbarmak129-del/sentinel" target="_blank" rel="noopener" data-i18n="pr_code">Source →</a>
+    </div>
+    <div class="panel pcard">
+      <h3>CyberSecLab <span class="tag tag-wip" data-i18n="tag_wip">IN PROGRESS</span></h3>
+      <p class="pcard-t" data-i18n="pr2">ESP32 physical-security station: motion/vibration sensors feed the same dashboard, with local siren + LEDs. Verified so far: LCD 16x2 I2C 0x27 (SDA 21, SCL 22), LEDs on GPIO 25/26/27, buzzer on GPIO 14. OLED display and sensors: hardware confirmation pending, then firmware ships.</p>
+      <div class="pmeta mono">ESP32 · I2C · GPIO</div>
+    </div>
+    <div class="panel pcard">
+      <h3 data-i18n="pr3_t">Sentinel ML Model <span class="tag" data-i18n="tag_real4">REAL</span></h3>
+      <p class="pcard-t" data-i18n="pr3">Random-Forest classifier trained on CIC-IDS2017 network flows (70 features). 99.84% accuracy and 79.1% balanced accuracy on 504,473 held-out rows. Trained in a Colab notebook, served by the gateway.</p>
+      <div class="pmeta mono">scikit-learn · CIC-IDS2017 · Colab</div>
+    </div>
+    <div class="panel pcard">
+      <h3>Cyber Minute <span class="tag tag-live2" data-i18n="tag_channel">CHANNEL</span></h3>
+      <p class="pcard-t" data-i18n="pr4">My YouTube Shorts channel: one cybersecurity concept, explained in a minute, in Arabic.</p>
+      <div class="pmeta mono">YouTube Shorts</div>
+      <a href="https://www.youtube.com/channel/UCgxj14PJJ7VnPLgYjTGHCEQ" target="_blank" rel="noopener" data-i18n="pr_watch">Watch →</a>
+    </div>
   </div>
 </section>
 
@@ -192,7 +228,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
 /* ---------- i18n ---------- */
 const I18N = {
  en: {dir:'ltr', langBtn:'عربي',
-  nav_project:'The Project', nav_live:'Live Wall', nav_skills:'Skills', nav_contact:'Contact',
+  nav_project:'The Project', nav_projects:'Projects', nav_live:'Live Wall', nav_skills:'Skills', nav_contact:'Contact',
   kicker:'Cybersecurity · Defense Engineering · AI',
   hero_title:'I build machines<br>that <span class="grad">fight back.</span>',
   hero_sub:"I'm Ibrahim Essam, a cybersecurity student from Egypt. My course project, Sentinel, is a working defense platform: a real web application firewall, a machine-learning traffic classifier, and a live operations dashboard — all built, tested and hosted by me.",
@@ -202,6 +238,12 @@ const I18N = {
   st_total:'attacks blocked, all time', st_rules:'distinct WAF rules triggered', st_last:'most recent block', st_kind:'top attack family',
   feed_title:'Live block log', tag_real:'REAL', tag_real2:'REAL',
   p_kicker:'Course project',
+  pr_kicker:'Everything I build', pr_title:'Projects', pr_sub:'Four things I made, each with its real status. No inflated claims.',
+  tag_real3:'REAL', tag_wip:'IN PROGRESS', tag_real4:'REAL', tag_channel:'CHANNEL', pr_code:'Source →', pr_watch:'Watch →',
+  pr1:'The platform on this page: a working WAF, ML traffic classifier and live dashboard. Course project, fully deployed.',
+  pr2:'ESP32 physical-security station: motion/vibration sensors feed the same dashboard, with local siren + LEDs. Verified so far: LCD 16x2 I2C 0x27 (SDA 21, SCL 22), LEDs on GPIO 25/26/27, buzzer on GPIO 14. OLED display and sensors: hardware confirmation pending, then firmware ships.',
+  pr3_t:'Sentinel ML Model', pr3:'Random-Forest classifier trained on CIC-IDS2017 network flows (70 features). 99.84% accuracy and 79.1% balanced accuracy on 504,473 held-out rows. Trained in a Colab notebook, served by the gateway.',
+  pr4:'My YouTube Shorts channel: one cybersecurity concept, explained in a minute, in Arabic.',
   p_sub:'An AI-assisted security operations platform. A gateway inspects every request, blocks known attacks by rule, scores network flows with a Random-Forest model trained on CIC-IDS2017, and streams everything to a live dashboard.',
   arch_title:'Architecture',
   truth_real:"What's real, verified", truth_sim:'Honest limits',
@@ -214,7 +256,7 @@ const I18N = {
   typed:['> initializing defense grid ... OK','> loading model: random_forest.cicids2017 ... OK','> 33 attack vectors neutralized','> watching the wire. quietly.']
  },
  ar: {dir:'rtl', langBtn:'EN',
-  nav_project:'المشروع', nav_live:'الجدار الحي', nav_skills:'المهارات', nav_contact:'تواصل',
+  nav_project:'المشروع', nav_projects:'المشاريع', nav_live:'الجدار الحي', nav_skills:'المهارات', nav_contact:'تواصل',
   kicker:'الأمن السيبراني · هندسة الدفاع · الذكاء الاصطناعي',
   hero_title:'أبني أنظمة<br><span class="grad">تدافع عن نفسها.</span>',
   hero_sub:'أنا إبراهيم عصام، طالب أمن سيبراني من مصر. مشروع مادتي «سنتينل» منصة دفاع تعمل فعلاً: جدار ناري حقيقي لتطبيقات الويب، ومصنّف مرور بالتعلم الآلي، ولوحة تحكم مباشرة — كلها بنيتها واختبرتها واستضفتها بنفسي.',
@@ -224,6 +266,12 @@ const I18N = {
   st_total:'هجوم تم صدّه منذ البداية', st_rules:'قاعدة جدار ناري مُفعّلة', st_last:'آخر صدّ', st_kind:'عائلة الهجوم الأكبر',
   feed_title:'سجل الصد المباشر', tag_real:'حقيقي', tag_real2:'حقيقي',
   p_kicker:'مشروع مادة',
+  pr_kicker:'كل ما أبنيه', pr_title:'المشاريع', pr_sub:'أربع حاجات صنعتها، كل واحدة بحالتها الحقيقية. بلا مبالغة.',
+  tag_real3:'حقيقي', tag_wip:'قيد العمل', tag_real4:'حقيقي', tag_channel:'قناة', pr_code:'الكود ←', pr_watch:'شاهد ←',
+  pr1:'المنصة اللي في هذي الصفحة: جدار ناري شغال ومصنّف مرور بالتعلم الآلي ولوحة تحكم حية. مشروع مادة، منشور بالكامل.',
+  pr2:'محطة أمن مادي بـ ESP32: حساسات حركة واهتزاز تغذي نفس لوحة التحكم، مع صفارة ولمبات محلية. المؤكد حتى الآن: شاشة LCD 16x2 I2C عنوان 0x27 (SDA 21، SCL 22)، لمبات على GPIO 25/26/27، بازر على GPIO 14. شاشة OLED والحساسات: في انتظار تأكيد العتاد، وبعدها يتسلم الفيرموير.',
+  pr3_t:'نموذج تعلم الآلة لسنتينل', pr3:'مصنّف غابة عشوائية مدرّب على تدفقات شبكة CIC-IDS2017 (70 خاصية). دقة 99.84٪ ودقة متوازنة 79.1٪ على 504,473 عينة محجوزة للاختبار. اتدرّب في نوت بوك Colab ويخدمه الجدار الناري.',
+  pr4:'قناتي على يوتيوب شورتس: مفهوم أمن سيبراني واحد، في دقيقة، بالعربي.',
   p_sub:'منصة عمليات أمنية مدعومة بالذكاء الاصطناعي. بوابة تفحص كل طلب، وتصد الهجمات المعروفة بالقواعد، وتقيّم تدفقات الشبكة بنموذج غابة عشوائية مدرّب على CIC-IDS2017، وتبث كل شيء إلى لوحة تحكم حية.',
   arch_title:'البنية',
   truth_real:'ما هو حقيقي ومُتحقق منه', truth_sim:'حدود بصراحة',
