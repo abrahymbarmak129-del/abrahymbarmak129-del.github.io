@@ -166,7 +166,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
       <ul>
         <li data-i18n="ts1">Free hosting sleeps: the hosted gateway demo runs on demand; the local stack is the permanent one</li>
         <li data-i18n="ts2">ESP32 hardware stations: designed and wired, field testing next</li>
-        <li data-i18n="ts3">LLM analysis step uses templates unless an API key is set</li>
+        <li data-i18n="ts3">Incident analysis: a real LLM (Gemini free tier) writes it; if the API is down it falls back to offline templates, labelled as such</li>
       </ul>
     </div>
   </div>
@@ -206,21 +206,13 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
 /* ---------- projects (data-driven: add one entry here to add a card) ---------- */
 const PROJECTS=[
  {t:'Sentinel', tag:{en:'REAL',ar:'حقيقي'}, cls:'',
-  d:{en:'The platform on this page: a working WAF, ML traffic classifier and live dashboard. Course project, fully deployed.',
-     ar:'المنصة اللي في هذي الصفحة: جدار ناري شغال ومصنّف مرور بالتعلم الآلي ولوحة تحكم حية. مشروع مادة، منشور بالكامل.'},
-  meta:'Node · Python · React · Supabase', link:{u:'https://github.com/abrahymbarmak129-del/sentinel', en:'Source →', ar:'الكود ←'}},
+  d:{en:'The platform on this page: a working WAF, a Random-Forest traffic classifier trained on CIC-IDS2017 (70 features, 99.84% accuracy and 79.1% balanced on 504,473 held-out rows), a live dashboard, and LLM incident analysis. Course project, fully deployed.',
+     ar:'المنصة اللي في هذي الصفحة: جدار ناري شغال، ومصنّف مرور Random Forest متدرب على CIC-IDS2017 (70 خاصية، دقة 99.84٪ ومتوازنة 79.1٪ على 504,473 عينة محجوزة)، ولوحة تحكم حية، وتحليل حوادث بالذكاء الاصطناعي. مشروع مادة، منشور بالكامل.'},
+  meta:'Node · Python · React · Supabase · scikit-learn', link:{u:'https://github.com/abrahymbarmak129-del/sentinel', en:'Source →', ar:'الكود ←'}},
  {t:'CyberSecLab', tag:{en:'IN PROGRESS',ar:'قيد العمل'}, cls:'tag-wip',
   d:{en:'ESP32 physical-security station: motion/vibration sensors feed the same dashboard, with local siren + LEDs. Verified so far: LCD 16x2 I2C 0x27 (SDA 21, SCL 22), LEDs on GPIO 25/26/27, buzzer on GPIO 14. OLED display and sensors: hardware confirmation pending, then firmware ships.',
      ar:'محطة أمن مادي بـ ESP32: حساسات حركة واهتزاز تغذي نفس لوحة التحكم، مع صفارة ولمبات محلية. المؤكد حتى الآن: شاشة LCD 16x2 I2C عنوان 0x27 (SDA 21، SCL 22)، لمبات على GPIO 25/26/27، بازر على GPIO 14. شاشة OLED والحساسات: في انتظار تأكيد العتاد، وبعدها يتسلم الفيرموير.'},
-  meta:'ESP32 · I2C · GPIO'},
- {t:{en:'Sentinel ML Model',ar:'نموذج تعلم الآلة لسنتينل'}, tag:{en:'REAL',ar:'حقيقي'}, cls:'',
-  d:{en:'Random-Forest classifier trained on CIC-IDS2017 network flows (70 features). 99.84% accuracy and 79.1% balanced accuracy on 504,473 held-out rows. Trained in a Colab notebook, served by the gateway.',
-     ar:'مصنّف غابة عشوائية مدرّب على تدفقات شبكة CIC-IDS2017 (70 خاصية). دقة 99.84٪ ودقة متوازنة 79.1٪ على 504,473 عينة محجوزة للاختبار. اتدرّب في نوت بوك Colab ويخدمه الجدار الناري.'},
-  meta:'scikit-learn · CIC-IDS2017 · Colab'},
- {t:'Cyber Minute', tag:{en:'CHANNEL',ar:'قناة'}, cls:'tag-live2',
-  d:{en:'My YouTube Shorts channel: one cybersecurity concept, explained in a minute, in Arabic.',
-     ar:'قناتي على يوتيوب شورتس: مفهوم أمن سيبراني واحد، في دقيقة، بالعربي.'},
-  meta:'YouTube Shorts', link:{u:'https://www.youtube.com/channel/UCgxj14PJJ7VnPLgYjTGHCEQ', en:'Watch →', ar:'شاهد ←'}}
+  meta:'ESP32 · I2C · GPIO'}
 ];
 function renderProjects(){
   const g=document.getElementById('projGrid'); if(!g)return;
@@ -245,7 +237,7 @@ const I18N = {
   st_total:'attacks blocked, all time', st_rules:'distinct WAF rules triggered', st_last:'most recent block', st_kind:'top attack family',
   feed_title:'Live block log', tag_real:'REAL', tag_real2:'REAL',
   p_kicker:'Course project',
-  pr_kicker:'Everything I build', pr_title:'Projects', pr_sub:'Four things I made, each with its real status. No inflated claims.',
+  pr_kicker:'Everything I build', pr_title:'Projects', pr_sub:'Two things I made, each with its real status. No inflated claims.',
   tag_real3:'REAL', tag_wip:'IN PROGRESS', tag_real4:'REAL', tag_channel:'CHANNEL', pr_code:'Source →', pr_watch:'Watch →',
   pr1:'The platform on this page: a working WAF, ML traffic classifier and live dashboard. Course project, fully deployed.',
   pr2:'ESP32 physical-security station: motion/vibration sensors feed the same dashboard, with local siren + LEDs. Verified so far: LCD 16x2 I2C 0x27 (SDA 21, SCL 22), LEDs on GPIO 25/26/27, buzzer on GPIO 14. OLED display and sensors: hardware confirmation pending, then firmware ships.',
@@ -255,7 +247,7 @@ const I18N = {
   arch_title:'Architecture',
   truth_real:"What's real, verified", truth_sim:'Honest limits',
   tr1:'33 of 33 test attacks blocked in automated runs', tr2:'Model: 99.84% accuracy on 504,473 held-out flows', tr3:'0 false bans across 30 clean-user flows', tr4:'Hosted WAF blocking real HTTP attacks right now', tr5:'Dashboard reads live data from Supabase',
-  ts1:'Free hosting sleeps: the hosted gateway demo runs on demand; the local stack is the permanent one', ts2:'ESP32 hardware stations: designed and wired, field testing next', ts3:'LLM analysis step uses templates unless an API key is set',
+  ts1:'Free hosting sleeps: the hosted gateway demo runs on demand; the local stack is the permanent one', ts2:'ESP32 hardware stations: designed and wired, field testing next', ts3:'Incident analysis: a real LLM (Gemini free tier) writes it; if the API is down it falls back to offline templates, labelled as such',
   s_kicker:'Toolbox', s_title:'Skills', s_sub:'Things I use to build and break, then build better.',
   c_kicker:'Say hello', c_title:'Contact', c_sub:'Open to internships, junior security roles and collaboration on defense tooling.',
   footer:'© 2026 Ibrahim Essam — built by hand, defended by Sentinel.',
@@ -273,7 +265,7 @@ const I18N = {
   st_total:'هجوم تم صدّه منذ البداية', st_rules:'قاعدة جدار ناري مُفعّلة', st_last:'آخر صدّ', st_kind:'عائلة الهجوم الأكبر',
   feed_title:'سجل الصد المباشر', tag_real:'حقيقي', tag_real2:'حقيقي',
   p_kicker:'مشروع مادة',
-  pr_kicker:'كل ما أبنيه', pr_title:'المشاريع', pr_sub:'أربع حاجات صنعتها، كل واحدة بحالتها الحقيقية. بلا مبالغة.',
+  pr_kicker:'كل ما أبنيه', pr_title:'المشاريع', pr_sub:'حاجتين صنعتهم، كل واحدة بحالتها الحقيقية. بلا مبالغة.',
   tag_real3:'حقيقي', tag_wip:'قيد العمل', tag_real4:'حقيقي', tag_channel:'قناة', pr_code:'الكود ←', pr_watch:'شاهد ←',
   pr1:'المنصة اللي في هذي الصفحة: جدار ناري شغال ومصنّف مرور بالتعلم الآلي ولوحة تحكم حية. مشروع مادة، منشور بالكامل.',
   pr2:'محطة أمن مادي بـ ESP32: حساسات حركة واهتزاز تغذي نفس لوحة التحكم، مع صفارة ولمبات محلية. المؤكد حتى الآن: شاشة LCD 16x2 I2C عنوان 0x27 (SDA 21، SCL 22)، لمبات على GPIO 25/26/27، بازر على GPIO 14. شاشة OLED والحساسات: في انتظار تأكيد العتاد، وبعدها يتسلم الفيرموير.',
@@ -283,7 +275,7 @@ const I18N = {
   arch_title:'البنية',
   truth_real:'ما هو حقيقي ومُتحقق منه', truth_sim:'حدود بصراحة',
   tr1:'صد 33 من 33 هجوماً اختبارياً في تشغيل آلي', tr2:'النموذج: دقة 99.84٪ على 504,473 تدفقاً محجوزاً للاختبار', tr3:'صفر حظر خاطئ عبر 30 تدفق مستخدم سليم', tr4:'جدار ناري مستضاف يصد هجمات HTTP حقيقية الآن', tr5:'لوحة التحكم تقرأ بيانات حية من Supabase',
-  ts1:'الاستضافة المجانية تنام: عرض الجدار المستضاف يعمل عند الطلب، والنسخة المحلية هي الدائمة', ts2:'محطات ESP32: مصممة وموصلة، والاختبار الميداني قادم', ts3:'خطوة تحليل LLM تعمل بقوالب ما لم يُضبط مفتاح API',
+  ts1:'الاستضافة المجانية تنام: عرض الجدار المستضاف يعمل عند الطلب، والنسخة المحلية هي الدائمة', ts2:'محطات ESP32: مصممة وموصلة، والاختبار الميداني قادم', ts3:'تحليل الحوادث: نموذج لغوي حقيقي (Gemini مجاني) يكتبه، وإذا تعطلت الخدمة يرجع لقوالب محلية مع توضيح ذلك',
   s_kicker:'صندوق الأدوات', s_title:'المهارات', s_sub:'أدوات أبني بها وأخترق، ثم أبني أفضل.',
   c_kicker:'راسلني', c_title:'تواصل', c_sub:'منفتح على التدريب والأدوار الأمنية للمبتدئين والتعاون في أدوات الدفاع.',
   footer:'© 2026 إبراهيم عصام — بُني باليد، ويحميه سنتينل.',
