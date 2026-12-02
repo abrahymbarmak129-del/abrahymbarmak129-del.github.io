@@ -261,8 +261,10 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targe
 document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 
 /* ---------- live attack wall canvas ---------- */
+const STATIC=new URLSearchParams(location.search).has('static')||matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv=document.getElementById('wall'),cx=cv.getContext('2d');
 let W,H; function rs(){W=cv.width=Math.floor(innerWidth/2);H=cv.height=Math.floor(innerHeight/2);cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px'} rs();addEventListener('resize',rs);
+if(STATIC){cx.fillStyle='#05070c';cx.fillRect(0,0,W,H);}
 const drops=[],parts=[];
 const shieldX=()=>document.documentElement.dir==='rtl'?W*0.2:W*0.8, shieldY=()=>H*0.45;
 function spawnAttack(kind){
@@ -273,6 +275,7 @@ function spawnAttack(kind){
 for(let i=0;i<45;i++){const d={x:Math.random()*W,y:Math.random()*H,s:6+Math.random()*14,c:Math.random()>.5?'1':'0'};drops.push(d);}
 let blocked=0,tick=0;
 function frame(){
+  if(STATIC)return;
   tick++; if(tick%2){requestAnimationFrame(frame);return;} // ~30fps cap for weak devices
   cx.fillStyle='rgba(5,7,12,.28)';cx.fillRect(0,0,W,H);
   cx.font='11px IBM Plex Mono';
@@ -297,7 +300,7 @@ function frame(){
   requestAnimationFrame(frame);
 }
 frame();
-setInterval(()=>{if(!document.hidden&&parts.length<18)spawnAttack()},1600);
+if(!STATIC)setInterval(()=>{if(!document.hidden&&parts.length<18)spawnAttack()},1600);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(frame)});
 
 /* ---------- live data ---------- */
