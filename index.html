@@ -70,6 +70,7 @@ h2{font-size:clamp(28px,4.5vw,44px);margin-bottom:8px}
 .pcard a{font-size:13px;font-weight:700}
 .tag-wip{color:var(--amber);border-color:var(--amber)}
 .tag-live2{color:#7ad9ff;border-color:#7ad9ff}
+.tag{white-space:nowrap}
 footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);font-size:13px}
 .cta{display:inline-flex;gap:12px;margin-top:26px;flex-wrap:wrap}
 .btn{padding:13px 26px;border-radius:10px;font-weight:700;letter-spacing:.06em;font-size:14px;border:1px solid var(--cy);color:#04110d;background:var(--cy);transition:.2s}
@@ -132,30 +133,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
   <div class="kicker" data-i18n="pr_kicker">Everything I build</div>
   <h2 data-i18n="pr_title">Projects</h2>
   <p class="sub" data-i18n="pr_sub">Four things I made, each with its real status. No inflated claims.</p>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-    <div class="panel pcard">
-      <h3>Sentinel <span class="tag" data-i18n="tag_real3">REAL</span></h3>
-      <p class="pcard-t" data-i18n="pr1">The platform on this page: a working WAF, ML traffic classifier and live dashboard. Course project, fully deployed.</p>
-      <div class="pmeta mono">Node · Python · React · Supabase</div>
-      <a href="https://github.com/abrahymbarmak129-del/sentinel" target="_blank" rel="noopener" data-i18n="pr_code">Source →</a>
-    </div>
-    <div class="panel pcard">
-      <h3>CyberSecLab <span class="tag tag-wip" data-i18n="tag_wip">IN PROGRESS</span></h3>
-      <p class="pcard-t" data-i18n="pr2">ESP32 physical-security station: motion/vibration sensors feed the same dashboard, with local siren + LEDs. Verified so far: LCD 16x2 I2C 0x27 (SDA 21, SCL 22), LEDs on GPIO 25/26/27, buzzer on GPIO 14. OLED display and sensors: hardware confirmation pending, then firmware ships.</p>
-      <div class="pmeta mono">ESP32 · I2C · GPIO</div>
-    </div>
-    <div class="panel pcard">
-      <h3 data-i18n="pr3_t">Sentinel ML Model <span class="tag" data-i18n="tag_real4">REAL</span></h3>
-      <p class="pcard-t" data-i18n="pr3">Random-Forest classifier trained on CIC-IDS2017 network flows (70 features). 99.84% accuracy and 79.1% balanced accuracy on 504,473 held-out rows. Trained in a Colab notebook, served by the gateway.</p>
-      <div class="pmeta mono">scikit-learn · CIC-IDS2017 · Colab</div>
-    </div>
-    <div class="panel pcard">
-      <h3>Cyber Minute <span class="tag tag-live2" data-i18n="tag_channel">CHANNEL</span></h3>
-      <p class="pcard-t" data-i18n="pr4">My YouTube Shorts channel: one cybersecurity concept, explained in a minute, in Arabic.</p>
-      <div class="pmeta mono">YouTube Shorts</div>
-      <a href="https://www.youtube.com/channel/UCgxj14PJJ7VnPLgYjTGHCEQ" target="_blank" rel="noopener" data-i18n="pr_watch">Watch →</a>
-    </div>
-  </div>
+  <div class="grid" id="projGrid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"></div>
 </section>
 
 <section id="sentinel" class="wrap reveal">
@@ -225,6 +203,35 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
 </div></footer>
 
 <script>
+/* ---------- projects (data-driven: add one entry here to add a card) ---------- */
+const PROJECTS=[
+ {t:'Sentinel', tag:{en:'REAL',ar:'حقيقي'}, cls:'',
+  d:{en:'The platform on this page: a working WAF, ML traffic classifier and live dashboard. Course project, fully deployed.',
+     ar:'المنصة اللي في هذي الصفحة: جدار ناري شغال ومصنّف مرور بالتعلم الآلي ولوحة تحكم حية. مشروع مادة، منشور بالكامل.'},
+  meta:'Node · Python · React · Supabase', link:{u:'https://github.com/abrahymbarmak129-del/sentinel', en:'Source →', ar:'الكود ←'}},
+ {t:'CyberSecLab', tag:{en:'IN PROGRESS',ar:'قيد العمل'}, cls:'tag-wip',
+  d:{en:'ESP32 physical-security station: motion/vibration sensors feed the same dashboard, with local siren + LEDs. Verified so far: LCD 16x2 I2C 0x27 (SDA 21, SCL 22), LEDs on GPIO 25/26/27, buzzer on GPIO 14. OLED display and sensors: hardware confirmation pending, then firmware ships.',
+     ar:'محطة أمن مادي بـ ESP32: حساسات حركة واهتزاز تغذي نفس لوحة التحكم، مع صفارة ولمبات محلية. المؤكد حتى الآن: شاشة LCD 16x2 I2C عنوان 0x27 (SDA 21، SCL 22)، لمبات على GPIO 25/26/27، بازر على GPIO 14. شاشة OLED والحساسات: في انتظار تأكيد العتاد، وبعدها يتسلم الفيرموير.'},
+  meta:'ESP32 · I2C · GPIO'},
+ {t:{en:'Sentinel ML Model',ar:'نموذج تعلم الآلة لسنتينل'}, tag:{en:'REAL',ar:'حقيقي'}, cls:'',
+  d:{en:'Random-Forest classifier trained on CIC-IDS2017 network flows (70 features). 99.84% accuracy and 79.1% balanced accuracy on 504,473 held-out rows. Trained in a Colab notebook, served by the gateway.',
+     ar:'مصنّف غابة عشوائية مدرّب على تدفقات شبكة CIC-IDS2017 (70 خاصية). دقة 99.84٪ ودقة متوازنة 79.1٪ على 504,473 عينة محجوزة للاختبار. اتدرّب في نوت بوك Colab ويخدمه الجدار الناري.'},
+  meta:'scikit-learn · CIC-IDS2017 · Colab'},
+ {t:'Cyber Minute', tag:{en:'CHANNEL',ar:'قناة'}, cls:'tag-live2',
+  d:{en:'My YouTube Shorts channel: one cybersecurity concept, explained in a minute, in Arabic.',
+     ar:'قناتي على يوتيوب شورتس: مفهوم أمن سيبراني واحد، في دقيقة، بالعربي.'},
+  meta:'YouTube Shorts', link:{u:'https://www.youtube.com/channel/UCgxj14PJJ7VnPLgYjTGHCEQ', en:'Watch →', ar:'شاهد ←'}}
+];
+function renderProjects(){
+  const g=document.getElementById('projGrid'); if(!g)return;
+  g.innerHTML=PROJECTS.map(p=>{
+    const pick=v=>typeof v==='string'?v:v[LANG];
+    return '<div class="panel pcard"><h3>'+pick(p.t)+' <span class="tag '+p.cls+'">'+pick(p.tag)+'</span></h3>'+
+      '<p class="pcard-t">'+pick(p.d)+'</p>'+
+      '<div class="pmeta mono">'+p.meta+'</div>'+
+      (p.link?'<a href="'+p.link.u+'" target="_blank" rel="noopener">'+pick(p.link)+'</a>':'')+'</div>';
+  }).join('');
+}
 /* ---------- i18n ---------- */
 const I18N = {
  en: {dir:'ltr', langBtn:'عربي',
@@ -292,6 +299,7 @@ function applyLang(l){
   document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.dataset.i18n; if(d[k])e.textContent=d[k]});
   document.querySelectorAll('[data-i18n-html]').forEach(e=>{const k=e.dataset.i18nHtml; if(d[k])e.innerHTML=d[k]});
   ti=0; tc=0; document.getElementById('typed').textContent='';
+  renderProjects();
 }
 document.getElementById('langBtn').onclick=()=>applyLang(LANG==='en'?'ar':'en');
 
@@ -384,6 +392,7 @@ async function pull(){
   }catch(e){/* keep last values */}
 }
 pull();setInterval(pull,12000);
+renderProjects();
 </script>
 </body>
 </html>
