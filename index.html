@@ -270,12 +270,13 @@ function spawnAttack(kind){
   const a=Math.atan2(sy-y,sx-x);
   parts.push({x,y,vx:Math.cos(a)*2.2,vy:Math.sin(a)*2.2+0.6,life:1,kind});
 }
-for(let i=0;i<90;i++)drops.push({x:Math.random()*W,y:Math.random()*H,s:6+Math.random()*14});
-let blocked=0;
+for(let i=0;i<45;i++){const d={x:Math.random()*W,y:Math.random()*H,s:6+Math.random()*14,c:Math.random()>.5?'1':'0'};drops.push(d);}
+let blocked=0,tick=0;
 function frame(){
+  tick++; if(tick%2){requestAnimationFrame(frame);return;} // ~30fps cap for weak devices
   cx.fillStyle='rgba(5,7,12,.28)';cx.fillRect(0,0,W,H);
   cx.font='11px IBM Plex Mono';
-  drops.forEach(d=>{cx.fillStyle='rgba(46,230,200,'+(0.05+d.s/40)+')';cx.fillText(Math.random()>.5?'1':'0',d.x,d.y);d.y+=d.s*0.22;if(d.y>H){d.y=-10;d.x=Math.random()*W}});
+  drops.forEach(d=>{cx.fillStyle='rgba(46,230,200,'+(0.05+d.s/40)+')';cx.fillText(d.c,d.x,d.y);d.y+=d.s*0.22;if(d.y>H){d.y=-10;d.x=Math.random()*W}});
   // shield
   const sx=shieldX(),sy=shieldY();
   const g=cx.createRadialGradient(sx,sy,10,sx,sy,150);
@@ -288,7 +289,7 @@ function frame(){
     cx.fillStyle='rgba(255,77,94,.9)';cx.fillRect(p.x-2,p.y-2,4,4);
     if(Math.hypot(p.x-sx,p.y-sy)<66){ // blocked
       parts.splice(i,1);
-      for(let k=0;k<14;k++){const a=Math.random()*7;parts.push({x:p.x,y:p.y,vx:Math.cos(a)*3,vy:Math.sin(a)*3,life:.6,spark:true});}
+      for(let k=0;k<8;k++){const a=Math.random()*7;parts.push({x:p.x,y:p.y,vx:Math.cos(a)*3,vy:Math.sin(a)*3,life:.6,spark:true});}
       continue;}
     if(p.spark){p.life-=.03;cx.fillStyle='rgba(46,230,200,'+p.life+')';cx.fillRect(p.x-1.5,p.y-1.5,3,3);if(p.life<=0)parts.splice(i,1);}
     if(p.y>H+40||p.x<-40||p.x>W+40)parts.splice(i,1);
@@ -296,7 +297,8 @@ function frame(){
   requestAnimationFrame(frame);
 }
 frame();
-setInterval(()=>{if(parts.length<26)spawnAttack()},1600);
+setInterval(()=>{if(!document.hidden&&parts.length<18)spawnAttack()},1600);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(frame)});
 
 /* ---------- live data ---------- */
 const SUPA='https://dxvzkmrxzuouzadqppor.supabase.co';
