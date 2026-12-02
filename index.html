@@ -262,7 +262,7 @@ document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 
 /* ---------- live attack wall canvas ---------- */
 const cv=document.getElementById('wall'),cx=cv.getContext('2d');
-let W,H; function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight} rs();addEventListener('resize',rs);
+let W,H; function rs(){W=cv.width=Math.floor(innerWidth/2);H=cv.height=Math.floor(innerHeight/2);cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px'} rs();addEventListener('resize',rs);
 const drops=[],parts=[];
 const shieldX=()=>document.documentElement.dir==='rtl'?W*0.2:W*0.8, shieldY=()=>H*0.45;
 function spawnAttack(kind){
