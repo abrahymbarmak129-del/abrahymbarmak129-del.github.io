@@ -79,6 +79,14 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.on{opacity:1;transform:none}
 .tag{font-size:11px;color:var(--cy2);border:1px solid var(--cy2);border-radius:6px;padding:2px 8px;margin-inline-start:8px;letter-spacing:.1em}
+
+/* ---------- hero portrait ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.72fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero-copy{min-width:0}
+.portrait{justify-self:end;width:100%;max-width:330px}
+.portrait img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 34px rgba(46,230,200,.10)}
+.portrait-cap{margin-top:12px;font-size:10.5px;letter-spacing:.22em;color:var(--dim);text-align:center;text-transform:uppercase}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.portrait{justify-self:start;max-width:230px;margin-top:34px}}
 </style>
 </head>
 <body>
@@ -96,7 +104,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
   </div>
 </div></nav>
 
-<section class="wrap" style="padding-top:180px;min-height:92vh">
+<section class="wrap hero" style="padding-top:180px;min-height:92vh">
+<div class="hero-copy">
   <div class="kicker" data-i18n="kicker">Cybersecurity · Defense Engineering · AI</div>
   <h1 data-i18n-html="hero_title">I build machines<br>that <span class="grad">fight back.</span></h1>
   <p class="hero-sub" data-i18n="hero_sub">I'm Ibrahim Essam, a cybersecurity student from Egypt. My course project, Sentinel, is a working defense platform: a real web application firewall, a machine-learning traffic classifier, and a live operations dashboard — all built, tested and hosted by me.</p>
@@ -111,6 +120,11 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
     <a class="btn" href="#sentinel" data-i18n="cta_project">See Sentinel</a>
     <a class="btn ghost" href="https://github.com/abrahymbarmak129-del/sentinel" target="_blank" rel="noopener" data-i18n="cta_code">Source on GitHub</a>
   </div>
+</div>
+<figure class="portrait">
+  <img src="ibrahim-essam.jpg" width="700" height="933" alt="Ibrahim Essam, cybersecurity student" loading="eager">
+  <figcaption class="portrait-cap mono">Ibrahim Essam</figcaption>
+</figure>
 </section>
 
 <section id="live" class="wrap reveal">
@@ -388,3 +402,4 @@ renderProjects();
 </script>
 </body>
 </html>
+
