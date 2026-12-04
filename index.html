@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ibrahim Essam — Security Engineer</title>
-<meta name="description" content="Ibrahim Essam — cybersecurity student and builder of Sentinel, a live AI-assisted defense platform.">
+<title>Elsayed Gaballah — Cybersecurity Portfolio</title>
+<meta name="description" content="Elsayed Gaballah — at Innovation University, interested in cybersecurity, AI and software. Builder of Thertix, a live AI-assisted defense platform.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +23,7 @@ canvas#wall{position:fixed;inset:0;z-index:0;opacity:.9}
 .wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 22px}
 nav{position:fixed;top:0;left:0;right:0;z-index:10;backdrop-filter:blur(12px);background:rgba(5,7,12,.72);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-.brand{font-weight:700;letter-spacing:.14em;font-size:15px}
+.brand{font-weight:700;letter-spacing:.14em;font-size:15px;white-space:nowrap}@media(max-width:700px){.brand{font-size:10.5px;letter-spacing:.04em}}
 .brand b{color:var(--cy)}
 nav .links{display:flex;gap:20px;align-items:center;font-size:13px}
 nav .links a{color:var(--dim);letter-spacing:.08em}
@@ -76,6 +76,12 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
 .btn{padding:13px 26px;border-radius:10px;font-weight:700;letter-spacing:.06em;font-size:14px;border:1px solid var(--cy);color:#04110d;background:var(--cy);transition:.2s}
 .btn.ghost{background:transparent;color:var(--cy)}
 .btn:hover{box-shadow:var(--glow);transform:translateY(-2px)}
+.club{margin:58px 0 8px;font-size:clamp(20px,3vw,27px);font-weight:700;letter-spacing:-.01em}
+.club:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--cy);margin-right:12px;vertical-align:middle;box-shadow:var(--glow)}
+.welcome{display:block;margin:0 0 16px;font-size:22px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cy);animation:welcomeIn 1.2s cubic-bezier(.22,.9,.3,1) 1 both}
+@keyframes welcomeIn{0%{opacity:0;transform:translateY(-16px)}60%{opacity:1;transform:translateY(2px)}100%{opacity:1;transform:none}}
+@media(max-width:700px){.welcome{font-size:14px;letter-spacing:.12em}}
+@media(prefers-reduced-motion:reduce){.welcome{animation:none;opacity:1}}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.on{opacity:1;transform:none}
 .tag{font-size:11px;color:var(--cy2);border:1px solid var(--cy2);border-radius:6px;padding:2px 8px;margin-inline-start:8px;letter-spacing:.1em}
@@ -93,7 +99,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
 <canvas id="wall"></canvas>
 <div class="scan"></div>
 <nav><div class="wrap">
-  <div class="brand">IBRAHIM<b>ESSAM</b> // SEC</div>
+  <div class="brand">IBRAHIM ESSAM EL-SAYED <b>GABALLAH</b> // SEC</div>
   <div class="links">
     <a href="#projects" data-i18n="nav_projects">Projects</a>
     <a href="#sentinel" data-i18n="nav_project">The Project</a>
@@ -106,9 +112,10 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
 
 <section class="wrap hero" style="padding-top:180px;min-height:92vh">
 <div class="hero-copy">
+  <div class="welcome" id="welcomeWord" data-i18n="welcome"></div>
   <div class="kicker" data-i18n="kicker">Cybersecurity · Defense Engineering · AI</div>
   <h1 data-i18n-html="hero_title">I build machines<br>that <span class="grad">fight back.</span></h1>
-  <p class="hero-sub" data-i18n="hero_sub">I'm Ibrahim Essam, a cybersecurity student from Egypt. My course project, Sentinel, is a working defense platform: a real web application firewall, a machine-learning traffic classifier, and a live operations dashboard — all built, tested and hosted by me.</p>
+  <p class="hero-sub" data-i18n="hero_sub">I'm Elsayed Gaballah, at Innovation University, interested in cybersecurity, AI and software. My course project, Thertix, is a working defense platform: a real web application firewall, a machine-learning traffic classifier, and a live operations dashboard — all built, tested and hosted by me.</p>
   <div class="badges">
     <span class="badge live" data-i18n="badge_live">● LIVE FIREWALL DATA BELOW</span>
     <span class="badge" data-i18n="badge_ml">99.84% ML accuracy</span>
@@ -117,13 +124,13 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
   </div>
   <div class="typed mono" id="typed"></div>
   <div class="cta">
-    <a class="btn" href="#sentinel" data-i18n="cta_project">See Sentinel</a>
+    <a class="btn" href="#sentinel" data-i18n="cta_project">See Thertix</a>
     <a class="btn ghost" href="https://github.com/abrahymbarmak129-del/sentinel" target="_blank" rel="noopener" data-i18n="cta_code">Source on GitHub</a>
   </div>
 </div>
 <figure class="portrait">
-  <img src="ibrahim-essam.jpg" width="700" height="933" alt="Ibrahim Essam, cybersecurity student" loading="eager">
-  <figcaption class="portrait-cap mono">Ibrahim Essam</figcaption>
+  <img src="ibrahim-essam.jpg" width="700" height="933" alt="Elsayed Dawood Elsayed" loading="eager">
+  <figcaption class="portrait-cap mono">Elsayed Dawood Elsayed</figcaption>
 </figure>
 </section>
 
@@ -146,13 +153,24 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
 <section id="projects" class="wrap reveal">
   <div class="kicker" data-i18n="pr_kicker">Everything I build</div>
   <h2 data-i18n="pr_title">Projects</h2>
-  <p class="sub" data-i18n="pr_sub">Two things I made, each with its real status. No inflated claims.</p>
-  <div class="grid" id="projGrid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"></div>
+  <p class="sub" data-i18n="pr_sub">Grouped by where each one was built. Real status on every card, no inflated claims.</p>
+  <div class="grid" id="projGrid" style="grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr))"></div>
+
+  <h3 class="club" data-i18n="club_cyberino">Cyberino Innovation Club</h3>
+  <p class="sub" data-i18n="club_cyberino_sub">Member of the Cyberino Innovation Club. The lab project sits here.</p>
+  <div class="grid" id="projGridCyberino" style="grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr))"></div>
+
+  <h3 class="club" data-i18n="club_ai">AI Innovation Club</h3>
+  <p class="sub" data-i18n="club_ai_sub">The AI work, built inside the club.</p>
+  <div class="grid" id="projGridAI" style="grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr))"></div>
+  <h3 class="club" style="margin-top:6px" id="progHead" data-i18n="prog_head">Programming</h3>
+  <p class="sub" data-i18n="prog_sub">Things I program myself, outside the clubs.</p>
+  <div class="grid" id="projGridProg" style="grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr))"></div>
 </section>
 
 <section id="sentinel" class="wrap reveal">
-  <div class="kicker" data-i18n="p_kicker">Course project</div>
-  <h2>Sentinel <span class="tag" data-i18n="tag_real2">REAL</span></h2>
+  <div class="kicker" data-i18n="p_kicker">Course project · UR112</div>
+  <h2>Thertix <span class="tag" data-i18n="tag_real2">REAL</span></h2>
   <p class="sub" data-i18n="p_sub">An AI-assisted security operations platform. A gateway inspects every request, blocks known attacks by rule, scores network flows with a Random-Forest model trained on CIC-IDS2017, and streams everything to a live dashboard.</p>
   <div class="grid" style="grid-template-columns:1fr;gap:16px">
     <div class="panel">
@@ -213,30 +231,51 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
 </section>
 
 <footer><div class="wrap">
-  <span data-i18n="footer">© 2026 Ibrahim Essam — built by hand, defended by Sentinel.</span>
+  <span data-i18n="footer">© 2026 Elsayed Gaballah — built by hand, defended by Thertix.</span>
 </div></footer>
 
 <script>
 /* ---------- projects (data-driven: add one entry here to add a card) ---------- */
+/* rename the project / course here (card + this constant); page text uses the word Thertix, swap with one find-replace */
+/* opener text: change it here only */
+const WELCOME_EN='Welcome to programming';
+const PROJECT_NAME='Thertix', COURSE_CODE='UR112';
 const PROJECTS=[
- {t:'Sentinel', tag:{en:'REAL',ar:'حقيقي'}, cls:'',
+ {t:PROJECT_NAME, tag:{en:'REAL',ar:'حقيقي'}, cls:'',
   d:{en:'The platform on this page: a working WAF, a Random-Forest traffic classifier trained on CIC-IDS2017 (70 features, 99.84% accuracy and 79.1% balanced on 504,473 held-out rows), a live dashboard, and LLM incident analysis. Course project, fully deployed.',
      ar:'المنصة اللي في هذي الصفحة: جدار ناري شغال، ومصنّف مرور Random Forest متدرب على CIC-IDS2017 (70 خاصية، دقة 99.84٪ ومتوازنة 79.1٪ على 504,473 عينة محجوزة)، ولوحة تحكم حية، وتحليل حوادث بالذكاء الاصطناعي. مشروع مادة، منشور بالكامل.'},
-  meta:'Node · Python · React · Supabase · scikit-learn', link:{u:'https://github.com/abrahymbarmak129-del/sentinel', en:'Source →', ar:'الكود ←'}},
+  course:COURSE_CODE, meta:'Node · Python · React · Supabase · scikit-learn', link:{u:'https://github.com/abrahymbarmak129-del/sentinel', en:'Source →', ar:'الكود ←'}}
+];
+const CLUB_CYBERINO=[
  {t:'CyberSecLab', tag:{en:'IN PROGRESS',ar:'قيد العمل'}, cls:'tag-wip',
   d:{en:'ESP32 physical-security station: motion/vibration sensors feed the same dashboard, with local siren + LEDs. Verified so far: LCD 16x2 I2C 0x27 (SDA 21, SCL 22), LEDs on GPIO 25/26/27, buzzer on GPIO 14. OLED display and sensors: hardware confirmation pending, then firmware ships.',
      ar:'محطة أمن مادي بـ ESP32: حساسات حركة واهتزاز تغذي نفس لوحة التحكم، مع صفارة ولمبات محلية. المؤكد حتى الآن: شاشة LCD 16x2 I2C عنوان 0x27 (SDA 21، SCL 22)، لمبات على GPIO 25/26/27، بازر على GPIO 14. شاشة OLED والحساسات: في انتظار تأكيد العتاد، وبعدها يتسلم الفيرموير.'},
   meta:'ESP32 · I2C · GPIO'}
 ];
+const CLUB_AI=[
+ {t:'Fishermen Path Tracking', tag:{en:'IN PROGRESS',ar:'قيد العمل'}, cls:'tag-wip',
+  d:{en:'A training model that tracks fishermen\'s paths: it learns from tracking data so those routes can be followed and predicted. Built inside the AI Innovation Club.',
+     ar:'موديل تدريبي يتتبع مسارات الصيادين: يتعلم من بيانات التتبع عشان المسارات تتابع وتتوقع. جوه نادي الابتكار في الذكاء الاصطناعي.'},
+  meta:''}
+];
+const PROGRAMMING=[
+ {t:'Honey Pot', tag:{en:'IDEA',ar:'فكرة'}, cls:'tag-wip',
+  d:{en:'An idea I plan to build: a decoy service made to look easy to break into, a trap. It would let me watch how an attacker goes at it and how they think, so that behaviour can be observed and studied.',
+     ar:'فكرة ناوي أبنيها: خدمة طُعم مصممة تبان سهلة الاختراق، فخ. هتخليني أراقب إزاي المهاجم يتعامل معاها وإزاي بيفكر، عشان نلاحظ سلوكه ونذاكره.'},
+  meta:''}
+];
+function cardHTML(p){
+  const pick=v=>typeof v==='string'?v:v[LANG];
+  return '<div class="panel pcard"><h3>'+pick(p.t)+' <span class="tag '+p.cls+'">'+pick(p.tag)+'</span></h3>'+
+    '<p class="pcard-t">'+pick(p.d)+'</p>'+
+    (p.course?'<div class="pmeta mono">Course: '+p.course+'</div>':'')+(p.meta?'<div class="pmeta mono">'+p.meta+'</div>':'')+
+    (p.link?'<a href="'+p.link.u+'" target="_blank" rel="noopener">'+pick(p.link)+'</a>':'')+'</div>';
+}
 function renderProjects(){
-  const g=document.getElementById('projGrid'); if(!g)return;
-  g.innerHTML=PROJECTS.map(p=>{
-    const pick=v=>typeof v==='string'?v:v[LANG];
-    return '<div class="panel pcard"><h3>'+pick(p.t)+' <span class="tag '+p.cls+'">'+pick(p.tag)+'</span></h3>'+
-      '<p class="pcard-t">'+pick(p.d)+'</p>'+
-      '<div class="pmeta mono">'+p.meta+'</div>'+
-      (p.link?'<a href="'+p.link.u+'" target="_blank" rel="noopener">'+pick(p.link)+'</a>':'')+'</div>';
-  }).join('');
+  [['projGrid',PROJECTS],['projGridCyberino',CLUB_CYBERINO],['projGridAI',CLUB_AI],['projGridProg',PROGRAMMING]].forEach(function(pair){
+    const g=document.getElementById(pair[0]); if(!g)return;
+    g.innerHTML=pair[1].map(cardHTML).join('');
+  });
 }
 /* ---------- i18n ---------- */
 const I18N = {
@@ -244,18 +283,24 @@ const I18N = {
   nav_project:'The Project', nav_projects:'Projects', nav_live:'Live Wall', nav_skills:'Skills', nav_contact:'Contact',
   kicker:'Cybersecurity · Defense Engineering · AI',
   hero_title:'I build machines<br>that <span class="grad">fight back.</span>',
-  hero_sub:"I'm Ibrahim Essam, a cybersecurity student from Egypt. My course project, Sentinel, is a working defense platform: a real web application firewall, a machine-learning traffic classifier, and a live operations dashboard — all built, tested and hosted by me.",
-  badge_live:'● LIVE FIREWALL DATA BELOW', badge_ml:'99.84% ML accuracy', badge_att:'33/33 attacks stopped', badge_false:'0 false bans', cta_project:'See Sentinel', cta_code:'Source on GitHub',
+  hero_sub:"I'm Elsayed Gaballah, at Innovation University, interested in cybersecurity, AI and software. My course project, Thertix, is a working defense platform: a real web application firewall, a machine-learning traffic classifier, and a live operations dashboard — all built, tested and hosted by me.",
+  badge_live:'● LIVE FIREWALL DATA BELOW', badge_ml:'99.84% ML accuracy', badge_att:'33/33 attacks stopped', badge_false:'0 false bans', cta_project:'See Thertix', cta_code:'Source on GitHub',
   live_kicker:'Not a mockup', live_title:'The wall, live.',
   live_sub:'Every flash on the background canvas is a real attack my WAF blocked. These counters stream from the production database, read-only, updated as you watch.',
   st_total:'attacks blocked, all time', st_rules:'distinct WAF rules triggered', st_last:'most recent block', st_kind:'top attack family',
   feed_title:'Live block log', tag_real:'REAL', tag_real2:'REAL',
-  p_kicker:'Course project',
-  pr_kicker:'Everything I build', pr_title:'Projects', pr_sub:'Two things I made, each with its real status. No inflated claims.',
+  p_kicker:'Course project · UR112',
+  pr_kicker:'Everything I build', pr_title:'Projects', pr_sub:'مجموعة حسب المكان اللي اتعمل فيه كل مشروع. حالة حقيقية على كل كارت، من غير مبالغة.',
+  club_cyberino:'نادي سايبرينو للابتكار', club_cyberino_sub:'عضو في نادي سايبرينو للابتكار. مشروع اللاب موجود هنا.',
+  prog_head:'البرمجة', welcome:'أهلاً بك في البرمجة', prog_sub:'حاجات برمجتها بنفسي، برة النوادي.',
+  club_ai:'نادي الابتكار في الذكاء الاصطناعي', club_ai_sub:'شغل الذكاء الاصطناعي، جوه النادي.',
+  club_cyberino:'Cyberino Innovation Club', club_cyberino_sub:'Member of the Cyberino Innovation Club. The lab project sits here.',
+  prog_head:'Programming', welcome:WELCOME_EN, prog_sub:'Things I program myself, outside the clubs.',
+  club_ai:'AI Innovation Club', club_ai_sub:'The AI work, built inside the club.',
   tag_real3:'REAL', tag_wip:'IN PROGRESS', tag_real4:'REAL', tag_channel:'CHANNEL', pr_code:'Source →', pr_watch:'Watch →',
   pr1:'The platform on this page: a working WAF, ML traffic classifier and live dashboard. Course project, fully deployed.',
   pr2:'ESP32 physical-security station: motion/vibration sensors feed the same dashboard, with local siren + LEDs. Verified so far: LCD 16x2 I2C 0x27 (SDA 21, SCL 22), LEDs on GPIO 25/26/27, buzzer on GPIO 14. OLED display and sensors: hardware confirmation pending, then firmware ships.',
-  pr3_t:'Sentinel ML Model', pr3:'Random-Forest classifier trained on CIC-IDS2017 network flows (70 features). 99.84% accuracy and 79.1% balanced accuracy on 504,473 held-out rows. Trained in a Colab notebook, served by the gateway.',
+  pr3_t:'Thertix ML Model', pr3:'Random-Forest classifier trained on CIC-IDS2017 network flows (70 features). 99.84% accuracy and 79.1% balanced accuracy on 504,473 held-out rows. Trained in a Colab notebook, served by the gateway.',
   pr4:'My YouTube Shorts channel: one cybersecurity concept, explained in a minute, in Arabic.',
   p_sub:'An AI-assisted security operations platform. A gateway inspects every request, blocks known attacks by rule, scores network flows with a Random-Forest model trained on CIC-IDS2017, and streams everything to a live dashboard.',
   arch_title:'Architecture',
@@ -264,7 +309,7 @@ const I18N = {
   ts1:'Free hosting sleeps: the hosted gateway demo runs on demand; the local stack is the permanent one', ts2:'ESP32 hardware stations: designed and wired, field testing next', ts3:'Incident analysis: a real LLM (Gemini free tier) writes it; if the API is down it falls back to offline templates, labelled as such',
   s_kicker:'Toolbox', s_title:'Skills', s_sub:'Things I use to build and break, then build better.',
   c_kicker:'Say hello', c_title:'Contact', c_sub:'Open to internships, junior security roles and collaboration on defense tooling.',
-  footer:'© 2026 Ibrahim Essam — built by hand, defended by Sentinel.',
+  footer:'© 2026 Elsayed Gaballah — built by hand, defended by Thertix.',
   ago:'ago', justnow:'just now', min:'m', hr:'h', day:'d',
   typed:['> initializing defense grid ... OK','> loading model: random_forest.cicids2017 ... OK','> 33 attack vectors neutralized','> watching the wire. quietly.']
  },
@@ -272,7 +317,7 @@ const I18N = {
   nav_project:'المشروع', nav_projects:'المشاريع', nav_live:'الجدار الحي', nav_skills:'المهارات', nav_contact:'تواصل',
   kicker:'الأمن السيبراني · هندسة الدفاع · الذكاء الاصطناعي',
   hero_title:'أبني أنظمة<br><span class="grad">تدافع عن نفسها.</span>',
-  hero_sub:'أنا إبراهيم عصام، طالب أمن سيبراني من مصر. مشروع مادتي «سنتينل» منصة دفاع تعمل فعلاً: جدار ناري حقيقي لتطبيقات الويب، ومصنّف مرور بالتعلم الآلي، ولوحة تحكم مباشرة — كلها بنيتها واختبرتها واستضفتها بنفسي.',
+  hero_sub:'أنا السيد جبل الله، في جامعة الابتكار، ومهتم بالأمن السيبراني والذكاء الاصطناعي والسوفتوير. مشروع المادة بتاعي Thertix منصة دفاع شغالة: جدار ناري لتطبيقات الويب، ومصنّف مرور بالتعلم الآلي، ولوحة تحكم حية — كلها مبنية ومتجرّبة ومستضافة بواسطتي.',
   badge_live:'● بيانات الجدار الناري حية بالأسفل', badge_ml:'دقة النموذج 99.84٪', badge_att:'صد 33/33 هجوماً', badge_false:'صفر حظر خاطئ', cta_project:'شاهد سنتينل', cta_code:'الكود على GitHub',
   live_kicker:'ليس نموذجاً تجريبياً', live_title:'الجدار، مباشرة.',
   live_sub:'كل ومضة في الخلفية هجوم حقيقي صدّه الجدار الناري. هذه العدادات تتدفق من قاعدة البيانات الإنتاجية، للقراءة فقط، وتتحدث وأنت تشاهد.',
@@ -298,6 +343,7 @@ const I18N = {
  }
 };
 let LANG='en';
+document.getElementById('welcomeWord').textContent=WELCOME_EN;
 function applyLang(l){
   LANG=l; const d=I18N[l];
   document.documentElement.lang=l; document.documentElement.dir=d.dir;
