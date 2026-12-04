@@ -78,10 +78,11 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
 .btn:hover{box-shadow:var(--glow);transform:translateY(-2px)}
 .club{margin:58px 0 8px;font-size:clamp(20px,3vw,27px);font-weight:700;letter-spacing:-.01em}
 .club:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--cy);margin-right:12px;vertical-align:middle;box-shadow:var(--glow)}
-.welcome{display:block;margin:0 0 16px;font-size:22px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cy);animation:welcomeIn 1.2s cubic-bezier(.22,.9,.3,1) 1 both}
-@keyframes welcomeIn{0%{opacity:0;transform:translateY(-16px)}60%{opacity:1;transform:translateY(2px)}100%{opacity:1;transform:none}}
+.welcome{display:block;margin:0 0 16px;font-size:22px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cy);opacity:0}
+.welcome.go{animation:welcomeIn 2.2s cubic-bezier(.33,.0,.2,1) 1 both}
+@keyframes welcomeIn{0%{opacity:0;transform:translateY(-120px)}40%{opacity:1}100%{opacity:1;transform:none}}
 @media(max-width:700px){.welcome{font-size:14px;letter-spacing:.12em}}
-@media(prefers-reduced-motion:reduce){.welcome{animation:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.welcome,.welcome.go{animation:none;opacity:1;transform:none}}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.on{opacity:1;transform:none}
 .tag{font-size:11px;color:var(--cy2);border:1px solid var(--cy2);border-radius:6px;padding:2px 8px;margin-inline-start:8px;letter-spacing:.1em}
@@ -344,6 +345,7 @@ const I18N = {
 };
 let LANG='en';
 document.getElementById('welcomeWord').textContent=WELCOME_EN;
+(function(){var w=document.getElementById('welcomeWord');function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.add('go')})})}if(document.readyState==='complete')go();else window.addEventListener('load',go);})();
 function applyLang(l){
   LANG=l; const d=I18N[l];
   document.documentElement.lang=l; document.documentElement.dir=d.dir;
