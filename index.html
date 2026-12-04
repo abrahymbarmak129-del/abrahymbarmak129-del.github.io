@@ -138,7 +138,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
 <section id="live" class="wrap reveal">
   <div class="kicker" data-i18n="live_kicker">Not a mockup</div>
   <h2 data-i18n="live_title">The wall, live.</h2>
-  <p class="sub" data-i18n="live_sub">Every flash on the background canvas is a real attack my WAF blocked. These counters stream from the production database, read-only, updated as you watch.</p>
+  <p class="sub" data-i18n="live_sub">The animation behind the page is decoration. The counters and the log below are real, read from the database the hosted gateway writes to.</p>
   <div class="grid stats">
     <div class="panel stat"><div class="n mono" id="stTotal">—</div><div class="l" data-i18n="st_total">attacks blocked, all time</div></div>
     <div class="panel stat"><div class="n mono" id="stRules">—</div><div class="l" data-i18n="st_rules">distinct WAF rules triggered</div></div>
@@ -190,7 +190,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
         <li data-i18n="tr1">33 of 33 test attacks blocked in automated runs</li>
         <li data-i18n="tr2">Model: 99.84% accuracy on 504,473 held-out flows</li>
         <li data-i18n="tr3">0 false bans across 30 clean-user flows</li>
-        <li data-i18n="tr4">Hosted WAF blocking real HTTP attacks right now</li>
+        <li data-i18n="tr4">Hosted WAF has blocked real HTTP attacks (13 logged)</li>
         <li data-i18n="tr5">Dashboard reads live data from Supabase</li>
       </ul>
     </div>
@@ -295,7 +295,7 @@ const I18N = {
   hero_sub:"I'm Ibrahim Essam El-Sayed Gaballah, at Innovation University, interested in cybersecurity, AI and software. My course project, Thertix, is a working defense platform: a real web application firewall, a machine-learning traffic classifier, and a live operations dashboard — all built, tested and hosted by me.",
   badge_live:'● LIVE FIREWALL DATA BELOW', badge_ml:'99.84% ML accuracy', badge_att:'33/33 attacks stopped', badge_false:'0 false bans', cta_project:'See Thertix', cta_code:'Source on GitHub',
   live_kicker:'Not a mockup', live_title:'The wall, live.',
-  live_sub:'Every flash on the background canvas is a real attack my WAF blocked. These counters stream from the production database, read-only, updated as you watch.',
+  live_sub:'The animation behind the page is decoration. The counters and the log below are real, read from the database the hosted gateway writes to.',
   st_total:'attacks blocked, all time', st_rules:'distinct WAF rules triggered', st_last:'most recent block', st_kind:'top attack family',
   feed_title:'Live block log', tag_real:'REAL', tag_real2:'REAL',
   p_kicker:'Course project · UR112',
@@ -314,7 +314,7 @@ const I18N = {
   p_sub:'An AI-assisted security operations platform. A gateway inspects every request, blocks known attacks by rule, scores network flows with a Random-Forest model trained on CIC-IDS2017, and streams everything to a live dashboard.',
   arch_title:'Architecture',
   truth_real:"What's real, verified", truth_sim:'Honest limits',
-  tr1:'33 of 33 test attacks blocked in automated runs', tr2:'Model: 99.84% accuracy on 504,473 held-out flows', tr3:'0 false bans across 30 clean-user flows', tr4:'Hosted WAF blocking real HTTP attacks right now', tr5:'Dashboard reads live data from Supabase',
+  tr1:'33 of 33 test attacks blocked in automated runs', tr2:'Model: 99.84% accuracy on 504,473 held-out flows', tr3:'0 false bans across 30 clean-user flows', tr4:'Hosted WAF has blocked real HTTP attacks (13 logged)', tr5:'Dashboard reads live data from Supabase',
   ts1:'Free hosting sleeps: the hosted gateway demo runs on demand; the local stack is the permanent one', ts2:'ESP32 hardware stations: designed and wired, field testing next', ts3:'Incident analysis: a real LLM (Gemini free tier) writes it; if the API is down it falls back to offline templates, labelled as such',
   s_kicker:'Toolbox', s_title:'Skills', s_sub:'Things I use to build and break, then build better.',
   c_kicker:'Say hello', c_title:'Contact', c_sub:'Open to internships, junior security roles and collaboration on defense tooling.',
