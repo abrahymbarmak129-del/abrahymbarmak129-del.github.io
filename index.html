@@ -94,6 +94,11 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
 .portrait img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 34px rgba(46,230,200,.10)}
 .portrait-cap{margin-top:12px;font-size:10.5px;letter-spacing:.22em;color:var(--dim);text-align:center;text-transform:uppercase}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.portrait{justify-self:start;max-width:230px;margin-top:34px}}
+.side{justify-self:end;width:100%;max-width:330px}
+.cert{margin:18px 0 0}
+.cert img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.cert-cap{margin-top:9px;font-size:10px;letter-spacing:.06em;line-height:1.7;color:var(--dim);text-align:center}
+@media(max-width:860px){.side{justify-self:start;max-width:230px;margin-top:34px}.side .portrait{margin-top:0}}
 </style>
 </head>
 <body>
@@ -129,10 +134,16 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
     <a class="btn ghost" href="https://github.com/abrahymbarmak129-del/sentinel" target="_blank" rel="noopener" data-i18n="cta_code">Source on GitHub</a>
   </div>
 </div>
+<div class="side">
 <figure class="portrait">
   <img src="ibrahim-essam.jpg" width="700" height="933" alt="Ibrahim Essam El-Sayed" loading="eager">
   <figcaption class="portrait-cap mono">Ibrahim Essam El-Sayed</figcaption>
 </figure>
+<figure class="cert">
+  <a href="1-certificate-computer-hardware-basics.png" target="_blank" rel="noopener"><img src="1-certificate-computer-hardware-basics.png" width="1938" height="1313" alt="Cisco Networking Academy certificate: Computer Hardware Basics" loading="lazy"></a>
+  <figcaption class="cert-cap mono"><span data-i18n="cert_cap">Computer Hardware Basics · Cisco Networking Academy · completed 5 Dec 2026</span><br><span data-i18n="cert_idl">Certificate ID</span> fa4a10c1-d0bb-45ae-bbe9-dc6f88f295d1</figcaption>
+</figure>
+</div>
 </section>
 
 <section id="live" class="wrap reveal">
@@ -289,7 +300,7 @@ function renderProjects(){
 /* ---------- i18n ---------- */
 const I18N = {
  en: {dir:'ltr', langBtn:'عربي',
-  nav_project:'The Project', nav_projects:'Projects', nav_live:'Live Wall', nav_skills:'Skills', nav_contact:'Contact',
+  nav_project:'The Project', nav_projects:'Projects', nav_live:'Live Wall', nav_skills:'Skills', nav_contact:'Contact', cert_cap:'Computer Hardware Basics · Cisco Networking Academy · completed 5 Dec 2026', cert_idl:'Certificate ID',
   kicker:'Cybersecurity · Defense Engineering · AI',
   hero_title:'I build machines<br>that <span class="grad">fight back.</span>',
   hero_sub:"I'm Ibrahim Essam El-Sayed Gaballah, at Innovation University, interested in cybersecurity, AI and software. My course project, Thertix, is a working defense platform: a real web application firewall, a machine-learning traffic classifier, and a live operations dashboard — all built, tested and hosted by me.",
@@ -323,7 +334,7 @@ const I18N = {
   typed:['> initializing defense grid ... OK','> loading model: random_forest.cicids2017 ... OK','> 33 attack vectors neutralized','> watching the wire. quietly.']
  },
  ar: {dir:'rtl', langBtn:'EN',
-  nav_project:'المشروع', nav_projects:'المشاريع', nav_live:'الجدار الحي', nav_skills:'المهارات', nav_contact:'تواصل',
+  nav_project:'المشروع', nav_projects:'المشاريع', nav_live:'الجدار الحي', nav_skills:'المهارات', nav_contact:'تواصل', cert_cap:'Computer Hardware Basics · Cisco Networking Academy · اكتملت يوم 5 ديسمبر 2026', cert_idl:'رقم الشهادة',
   kicker:'الأمن السيبراني · هندسة الدفاع · الذكاء الاصطناعي',
   hero_title:'أبني أنظمة<br><span class="grad">تدافع عن نفسها.</span>',
   hero_sub:'أنا إبراهيم عصام السيد جاب الله، في جامعة الابتكار، ومهتم بالأمن السيبراني والذكاء الاصطناعي والسوفتوير. مشروع المادة بتاعي Thertix منصة دفاع شغالة: جدار ناري لتطبيقات الويب، ومصنّف مرور بالتعلم الآلي، ولوحة تحكم حية — كلها مبنية ومتجرّبة ومستضافة بواسطتي.',
