@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ibrahim Essam El-Sayed Gaballah — Cybersecurity Portfolio</title>
+<meta name="description" content="Ibrahim Essam El-Sayed Gaballah — at Innovation University, interested in cybersecurity, AI and software. Builder of Thertix, a live AI-assisted defense platform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070c; --panel:#0a0f18; --line:#122033; --ink:#e8f1ff; --dim:#8ba3c7;
+  --cy:#2ee6c8; --cy2:#0e9f8c; --red:#ff4d5e; --amber:#ffc24b; --glow:0 0 24px rgba(46,230,200,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',Cairo,sans-serif;overflow-x:hidden}
+[dir=rtl] body{font-family:Cairo,'Space Grotesk',sans-serif}
+.mono{font-family:'IBM Plex Mono',monospace}
+a{color:var(--cy);text-decoration:none}
+canvas#wall{position:fixed;inset:0;z-index:0;opacity:.9}
+.scan{position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.14) 2px 4px);mix-blend-mode:multiply}
+.wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 22px}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;backdrop-filter:blur(12px);background:rgba(5,7,12,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{font-weight:700;letter-spacing:.14em;font-size:15px;white-space:nowrap}@media(max-width:700px){.brand{font-size:10.5px;letter-spacing:.04em}}
+.brand b{color:var(--cy)}
+nav .links{display:flex;gap:20px;align-items:center;font-size:13px}
+nav .links a{color:var(--dim);letter-spacing:.08em}
+nav .links a:hover{color:var(--cy)}
+.lang{border:1px solid var(--line);background:transparent;color:var(--cy);padding:6px 12px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:13px;letter-spacing:.06em}
+.lang:hover{box-shadow:var(--glow)}
+section{padding:110px 0 70px;position:relative}
+.kicker{color:var(--cy);font-size:12px;letter-spacing:.4em;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(42px,8vw,92px);line-height:.98;font-weight:700;letter-spacing:-.02em}
+h1 .grad{background:linear-gradient(90deg,var(--cy),#7ad9ff 60%,var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{color:var(--dim);font-size:clamp(15px,2.4vw,19px);max-width:620px;margin-top:22px;line-height:1.7}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.badge{font-size:12px;letter-spacing:.08em;padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:var(--dim);background:rgba(10,15,24,.7)}
+.badge.live{color:#04110d;background:var(--cy);border-color:var(--cy);font-weight:700;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(46,230,200,.5)}50%{box-shadow:0 0 0 8px rgba(46,230,200,0)}}
+.typed{font-size:clamp(14px,2vw,17px);color:var(--cy);min-height:26px;margin-top:26px}
+.typed::after{content:'▌';animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.grid{display:grid;gap:16px}
+.panel{background:rgba(10,15,24,.82);border:1px solid var(--line);border-radius:16px;padding:24px;backdrop-filter:blur(6px)}
+.panel h3{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.stat .n{font-size:40px;font-weight:700;color:var(--cy)}
+.stat .l{color:var(--dim);font-size:13px;margin-top:4px}
+h2{font-size:clamp(28px,4.5vw,44px);margin-bottom:8px}
+.sub{color:var(--dim);margin-bottom:30px;max-width:640px;line-height:1.7}
+.feed{max-height:230px;overflow:hidden;position:relative}
+.fitem{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px dashed var(--line);font-size:13px;animation:drop .5s ease}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1}}
+.fitem .r{color:var(--red)}
+.fitem .t{color:var(--dim)}
+.arch{font-size:12.5px;line-height:1.9;white-space:pre;color:#bfe9df;overflow-x:auto}
+.truth{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){#truthgrid{grid-template-columns:1fr !important}.truth{grid-template-columns:1fr}nav .links a{display:none}nav .links{gap:0}}
+.truth .ok{color:var(--cy)} .truth .no{color:var(--amber)}
+.truth li{margin:8px 0 8px 18px;color:var(--dim);font-size:14px;line-height:1.6}
+[dir=rtl] .truth li{margin:8px 18px 8px 0}
+.skills{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.skill{font-size:14px;color:var(--ink);padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(10,15,24,.7);transition:.25s}
+.skill:hover{transform:translateY(-4px);border-color:var(--cy);box-shadow:var(--glow)}
+.skill small{display:block;color:var(--dim);margin-top:6px;font-size:11.5px}
+.pcard-t{color:var(--dim);font-size:14px;line-height:1.65;min-height:88px}
+.pmeta{color:var(--cy2);font-size:11px;letter-spacing:.06em;margin:12px 0 8px;border-top:1px dashed var(--line);padding-top:10px}
+.pcard a{font-size:13px;font-weight:700}
+.tag-wip{color:var(--amber);border-color:var(--amber)}
+.tag-live2{color:#7ad9ff;border-color:#7ad9ff}
+.tag{white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);font-size:13px}
+.cta{display:inline-flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{padding:13px 26px;border-radius:10px;font-weight:700;letter-spacing:.06em;font-size:14px;border:1px solid var(--cy);color:#04110d;background:var(--cy);transition:.2s}
+.btn.ghost{background:transparent;color:var(--cy)}
+.btn:hover{box-shadow:var(--glow);transform:translateY(-2px)}
+.club{margin:58px 0 8px;font-size:clamp(20px,3vw,27px);font-weight:700;letter-spacing:-.01em}
+.club:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--cy);margin-right:12px;vertical-align:middle;box-shadow:var(--glow)}
+.welcome{display:block;margin:0 0 16px;font-size:22px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cy);opacity:0}
+.welcome.go{animation:welcomeIn 2.2s cubic-bezier(.33,.0,.2,1) 1 both}
+@keyframes welcomeIn{0%{opacity:0;transform:translateY(-120px)}40%{opacity:1}100%{opacity:1;transform:none}}
+@media(max-width:700px){.welcome{font-size:14px;letter-spacing:.12em}}
+@media(prefers-reduced-motion:reduce){.welcome,.welcome.go{animation:none;opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+.tag{font-size:11px;color:var(--cy2);border:1px solid var(--cy2);border-radius:6px;padding:2px 8px;margin-inline-start:8px;letter-spacing:.1em}
+
+/* ---------- hero portrait ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.72fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero-copy{min-width:0}
+.portrait{justify-self:end;width:100%;max-width:330px}
+.portrait img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 34px rgba(46,230,200,.10)}
+.portrait-cap{margin-top:12px;font-size:10.5px;letter-spacing:.22em;color:var(--dim);text-align:center;text-transform:uppercase}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.portrait{justify-self:start;max-width:230px;margin-top:34px}}
+.side{justify-self:end;width:100%;max-width:330px}
+.cert{margin:18px 0 0}
+.cert img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.cert-cap{margin-top:9px;font-size:10px;letter-spacing:.06em;line-height:1.7;color:var(--dim);text-align:center}
+@media(max-width:860px){.side{justify-self:start;max-width:230px;margin-top:34px}.side .portrait{margin-top:0}}
+
+/* ---------- certificates ---------- */
+.certgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))}
+.ccard{display:flex;flex-direction:column;background:rgba(10,15,24,.82);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s}
+.ccard:hover{transform:translateY(-4px);border-color:var(--cy);box-shadow:var(--glow)}
+.ccard .thumb{display:block;aspect-ratio:1.414/1;background:#0b111a;border-bottom:1px solid var(--line);overflow:hidden}
+.ccard .thumb img{width:100%;height:100%;object-fit:contain;transition:.35s}
+.ccard:hover .thumb img{transform:scale(1.02)}
+.ccard .cbody{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ccard .cbody h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin:0;line-height:1.5}
+.cissuer{color:var(--dim);font-size:12.5px;line-height:1.65}
+.cid{color:var(--cy2);font-size:10.5px;letter-spacing:.03em;word-break:break-all;line-height:1.5}
+.clinks{display:flex;gap:10px;margin-top:auto;padding-top:14px;flex-wrap:wrap}
+.clinks a{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:8px 14px;color:var(--cy);transition:.2s}
+.clinks a:hover{border-color:var(--cy);box-shadow:var(--glow)}
+.ccard.pending{border-style:dashed;align-items:center;justify-content:center;text-align:center;padding:30px 24px;gap:10px;min-height:260px}
+.ccard.pending .ph{font-size:30px;line-height:1;color:var(--cy2);opacity:.45}
+.ccard.pending h3{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0}
+/* keep the wide mono architecture block from stretching the page on phones */
+.panel{min-width:0}
+.arch{max-width:100%}
+/* anchor jumps land below the fixed nav instead of under it */
+section{scroll-margin-top:76px}
+</style>
+</head>
+<body>
+<canvas id="wall"></canvas>
+<div class="scan"></div>
+<nav><div class="wrap">
+  <div class="brand">IBRAHIM ESSAM EL-SAYED <b>GABALLAH</b> // SEC</div>
+  <div class="links">
+    <a href="#projects" data-i18n="nav_projects">Projects</a>
+    <a href="#sentinel" data-i18n="nav_project">The Project</a>
+    <a href="#live" data-i18n="nav_live">Live Wall</a>
+    <a href="#skills" data-i18n="nav_skills">Skills</a>
+    <a href="#certs" data-i18n="nav_certs">Certificates</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+    <button class="lang" id="langBtn">عربي</button>
+  </div>
+</div></nav>
+
+<section class="wrap hero" style="padding-top:180px;min-height:92vh">
+<div class="hero-copy">
+  <div class="welcome" id="welcomeWord" data-i18n="welcome"></div>
+  <div class="kicker" data-i18n="kicker">Cybersecurity · Defense Engineering · AI</div>
+  <h1 data-i18n-html="hero_title">I build machines<br>that <span class="grad">fight back.</span></h1>
+  <p class="hero-sub" data-i18n="hero_sub">I'm Ibrahim Essam El-Sayed Gaballah, at Innovation University, interested in cybersecurity, AI and software. My course project, Thertix, is a working defense platform: a real web application firewall, a machine-learning traffic classifier, and a live operations dashboard — all built, tested and hosted by me.</p>
+  <div class="badges">
+    <span class="badge live" data-i18n="badge_live">● LIVE FIREWALL DATA BELOW</span>
+    <span class="badge" data-i18n="badge_ml">99.84% ML accuracy</span>
+    <span class="badge" data-i18n="badge_att">33/33 attacks stopped</span>
+    <span class="badge" data-i18n="badge_false">0 false bans</span>
+  </div>
+  <div class="typed mono" id="typed"></div>
+  <div class="cta">
+    <a class="btn" href="#sentinel" data-i18n="cta_project">See Thertix</a>
+    <a class="btn ghost" href="https://github.com/abrahymbarmak129-del/sentinel" target="_blank" rel="noopener" data-i18n="cta_code">Source on GitHub</a>
+  </div>
+</div>
+<div class="side">
+<figure class="portrait">
+  <img src="ibrahim-essam.jpg" width="700" height="933" alt="Ibrahim Essam El-Sayed" loading="eager">
+  <figcaption class="portrait-cap mono">Ibrahim Essam El-Sayed</figcaption>
+</figure>
+<figure class="cert">
+  <a href="1-certificate-computer-hardware-basics.png" target="_blank" rel="noopener"><img src="1-certificate-computer-hardware-basics.png" width="1938" height="1313" alt="Cisco Networking Academy certificate: Computer Hardware Basics" loading="lazy"></a>
+  <figcaption class="cert-cap mono"><span data-i18n="cert_cap">Computer Hardware Basics · Cisco Networking Academy · completed 5 Dec 2026</span><br><span data-i18n="cert_idl">Certificate ID</span> fa4a10c1-d0bb-45ae-bbe9-dc6f88f295d1</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="live" class="wrap reveal">
+  <div class="kicker" data-i18n="live_kicker">Not a mockup</div>
+  <h2 data-i18n="live_title">The wall, live.</h2>
+  <p class="sub" data-i18n="live_sub">The animation behind the page is decoration. The counters and the log below are real, read from the database the hosted gateway writes to.</p>
+  <div class="grid stats">
+    <div class="panel stat"><div class="n mono" id="stTotal">—</div><div class="l" data-i18n="st_total">attacks blocked, all time</div></div>
+    <div class="panel stat"><div class="n mono" id="stRules">—</div><div class="l" data-i18n="st_rules">distinct WAF rules triggered</div></div>
+    <div class="panel stat"><div class="n mono" id="stLast">—</div><div class="l" data-i18n="st_last">most recent block</div></div>
+    <div class="panel stat"><div class="n mono" style="color:var(--red)" id="stKind">—</div><div class="l" data-i18n="st_kind">top attack family</div></div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <h3 data-i18n="feed_title">Live block log <span class="tag" data-i18n="tag_real">REAL</span></h3>
+    <div class="feed mono" id="feed"></div>
+  </div>
+</section>
+
+<section id="projects" class="wrap reveal">
+  <div class="kicker" data-i18n="pr_kicker">Everything I build</div>
+  <h2 data-i18n="pr_title">Projects</h2>
+  <p class="sub" data-i18n="pr_sub">Grouped by where each one was built. Real status on every card, no inflated claims.</p>
+  <div class="grid" id="projGrid" style="grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr))"></div>
+
+  <h3 class="club" data-i18n="club_cyberino">Cyberino Innovation Club</h3>
+  <p class="sub" data-i18n="club_cyberino_sub">Member of the Cyberino Innovation Club. The lab project sits here.</p>
+  <div class="grid" id="projGridCyberino" style="grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr))"></div>
+
+  <h3 class="club" data-i18n="club_ai">AI Innovation Club</h3>
+  <p class="sub" data-i18n="club_ai_sub">The AI work, built inside the club.</p>
+  <div class="grid" id="projGridAI" style="grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr))"></div>
+  <h3 class="club" style="margin-top:6px" id="progHead" data-i18n="prog_head">Programming</h3>
+  <p class="sub" data-i18n="prog_sub">Things I program myself, outside the clubs.</p>
+  <div class="grid" id="projGridProg" style="grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr))"></div>
+</section>
+
+<section id="sentinel" class="wrap reveal">
+  <div class="kicker" data-i18n="p_kicker">Course project · UR112</div>
+  <h2>Thertix <span class="tag" data-i18n="tag_real2">REAL</span></h2>
+  <p class="sub" data-i18n="p_sub">An AI-assisted security operations platform. A gateway inspects every request, blocks known attacks by rule, scores network flows with a Random-Forest model trained on CIC-IDS2017, and streams everything to a live dashboard.</p>
+  <div class="grid" style="grid-template-columns:1fr;gap:16px">
+    <div class="panel">
+      <h3 data-i18n="arch_title">Architecture</h3>
+<pre class="arch mono">internet ──▶ WAF gateway (Node) ──▶ rules: SQLi / XSS / path traversal ──▶ block + log
+                    │
+                    ├─▶ flow features ──▶ Random Forest (70 features, CIC-IDS2017) ──▶ verdict
+                    │
+                    └─▶ Supabase (Postgres + Edge Functions) ──▶ live dashboard (React)</pre>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:16px;grid-template-columns:1fr 1fr" id="truthgrid">
+    <div class="panel">
+      <h3 class="ok" data-i18n="truth_real">What's real, verified</h3>
+      <ul>
+        <li data-i18n="tr1">33 of 33 test attacks blocked in automated runs</li>
+        <li data-i18n="tr2">Model: 99.84% accuracy on 504,473 held-out flows</li>
+        <li data-i18n="tr3">0 false bans across 30 clean-user flows</li>
+        <li data-i18n="tr4">Hosted WAF has blocked real HTTP attacks (13 logged)</li>
+        <li data-i18n="tr5">Dashboard reads live data from Supabase</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3 class="no" data-i18n="truth_sim">Honest limits</h3>
+      <ul>
+        <li data-i18n="ts1">Free hosting sleeps: the hosted gateway demo runs on demand; the local stack is the permanent one</li>
+        <li data-i18n="ts2">ESP32 hardware stations: designed and wired, field testing next</li>
+        <li data-i18n="ts3">Incident analysis: a real LLM (Gemini free tier) writes it; if the API is down it falls back to offline templates, labelled as such</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="wrap reveal">
+  <div class="kicker" data-i18n="s_kicker">Toolbox</div>
+  <h2 data-i18n="s_title">Skills</h2>
+  <p class="sub" data-i18n="s_sub">Things I use to build and break, then build better.</p>
+  <div class="grid skills">
+    <div class="skill">Network Security<small>WAF · IDS · traffic analysis</small></div>
+    <div class="skill">Machine Learning<small>scikit-learn · CIC-IDS2017 · feature engineering</small></div>
+    <div class="skill">Python<small>automation · tooling · classifiers</small></div>
+    <div class="skill">JavaScript / Node<small>gateways · dashboards · React</small></div>
+    <div class="skill">Embedded / ESP32<small>sensors · LCD · alerting hardware</small></div>
+    <div class="skill">Supabase / Postgres<small>RLS · edge functions · realtime</small></div>
+    <div class="skill">Linux & Git<small>self-hosting · CI mindset</small></div>
+    <div class="skill">Offensive basics<small>SQLi · XSS · brute force (to defend against them)</small></div>
+  </div>
+</section>
+
+<section id="certs" class="wrap reveal">
+  <div class="kicker" data-i18n="ce_kicker">On paper</div>
+  <h2 data-i18n="ce_title">Certificates</h2>
+  <p class="sub" data-i18n="ce_sub">Courses and workshops I finished. Each card opens the certificate exactly as it was issued.</p>
+  <div class="certgrid" id="certGrid"></div>
+</section>
+
+<section id="contact" class="wrap reveal">
+  <div class="kicker" data-i18n="c_kicker">Say hello</div>
+  <h2 data-i18n="c_title">Contact</h2>
+  <p class="sub" data-i18n="c_sub">Open to internships, junior security roles and collaboration on defense tooling.</p>
+  <div class="cta">
+    <a class="btn" href="mailto:abrahymbarmak129@gmail.com">abrahymbarmak129@gmail.com</a>
+    <a class="btn ghost" href="https://github.com/abrahymbarmak129-del" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span data-i18n="footer">© 2026 Ibrahim Essam El-Sayed Gaballah — built by hand, defended by Thertix.</span>
+</div></footer>
+
+<script>
+/* ---------- projects (data-driven: add one entry here to add a card) ---------- */
+/* rename the project / course here (card + this constant); page text uses the word Thertix, swap with one find-replace */
+/* opener text: change it here only */
+const WELCOME_EN='Welcome to programming';
+const PROJECT_NAME='Thertix', COURSE_CODE='UR112';
+const PROJECTS=[
+ {t:PROJECT_NAME, tag:{en:'REAL',ar:'حقيقي'}, cls:'',
+  d:{en:'The platform on this page: a working WAF, a Random-Forest traffic classifier trained on CIC-IDS2017 (70 features, 99.84% accuracy and 79.1% balanced on 504,473 held-out rows), a live dashboard, and LLM incident analysis. Course project, fully deployed.',
+     ar:'المنصة اللي في هذي الصفحة: جدار ناري شغال، ومصنّف مرور Random Forest متدرب على CIC-IDS2017 (70 خاصية، دقة 99.84٪ ومتوازنة 79.1٪ على 504,473 عينة محجوزة)، ولوحة تحكم حية، وتحليل حوادث بالذكاء الاصطناعي. مشروع مادة، منشور بالكامل.'},
+  course:COURSE_CODE, meta:'Node · Python · React · Supabase · scikit-learn', link:{u:'https://github.com/abrahymbarmak129-del/sentinel', en:'Source →', ar:'الكود ←'}},
+ {t:'Hult Prize', tag:{en:'PARTICIPANT',ar:'مشارك'}, cls:'tag-wip',
+  d:{en:'My entry in the Hult Prize. The idea combines my programming work with my Intro to Computers project. Participation only, no result claimed.',
+     ar:'مشاركتي في جائزة هولت. الفكرة بتجمع شغلي في البرمجة مع مشروع مقدمة الحاسبات. مشاركة فقط، من غير ادعاء نتيجة.'},
+  meta:''},
+ {t:'Computer Hardware Basics', tag:{en:'COMPLETED',ar:'مكتمل'}, cls:'',
+  d:{en:'Cisco Networking Academy course, taken through Innovation University. Covers personal computers, laptops and mobile devices. Course completed on 5 December 2026 (6 hours), certificate issued by Cisco Networking Academy, instructor Ahmed Salama.',
+     ar:'كورس من Cisco Networking Academy، عن طريق جامعة الابتكار. بيغطي الكمبيوترات الشخصية واللابتوبات والأجهزة المحمولة. الكورس خلصته يوم 5 ديسمبر 2026 (6 ساعات)، والشهادة صادرة من Cisco Networking Academy، المحاضر أحمد سلامة.'},
+  meta:'Cisco Networking Academy · 2026-12-05 · 6h'}
+];
+const CLUB_CYBERINO=[
+ {t:'CyberSecLab', tag:{en:'IN PROGRESS',ar:'قيد العمل'}, cls:'tag-wip',
+  d:{en:'ESP32 physical-security station: motion/vibration sensors feed the same dashboard, with local siren + LEDs. Verified so far: LCD 16x2 I2C 0x27 (SDA 21, SCL 22), LEDs on GPIO 25/26/27, buzzer on GPIO 14. OLED display and sensors: hardware confirmation pending, then firmware ships.',
+     ar:'محطة أمن مادي بـ ESP32: حساسات حركة واهتزاز تغذي نفس لوحة التحكم، مع صفارة ولمبات محلية. المؤكد حتى الآن: شاشة LCD 16x2 I2C عنوان 0x27 (SDA 21، SCL 22)، لمبات على GPIO 25/26/27، بازر على GPIO 14. شاشة OLED والحساسات: في انتظار تأكيد العتاد، وبعدها يتسلم الفيرموير.'},
+  meta:'ESP32 · I2C · GPIO'}
+];
+const CLUB_AI=[
+ {t:'Fishermen Path Tracking', tag:{en:'IN PROGRESS',ar:'قيد العمل'}, cls:'tag-wip',
+  d:{en:'A training model that tracks fishermen\'s paths: it learns from tracking data so those routes can be followed and predicted. Built inside the AI Innovation Club.',
+     ar:'موديل تدريبي يتتبع مسارات الصيادين: يتعلم من بيانات التتبع عشان المسارات تتابع وتتوقع. جوه نادي الابتكار في الذكاء الاصطناعي.'},
+  meta:''}
+];
+const PROGRAMMING=[
+ {t:'Honey Pot', tag:{en:'IDEA',ar:'فكرة'}, cls:'tag-wip',
+  d:{en:'An idea I plan to build: a decoy service made to look easy to break into, a trap. It would let me watch how an attacker goes at it and how they think, so that behaviour can be observed and studied.',
+     ar:'فكرة ناوي أبنيها: خدمة طُعم مصممة تبان سهلة الاختراق، فخ. هتخليني أراقب إزاي المهاجم يتعامل معاها وإزاي بيفكر، عشان نلاحظ سلوكه ونذاكره.'},
+  meta:''}
+];
+function cardHTML(p){
+  const pick=v=>typeof v==='string'?v:v[LANG];
+  return '<div class="panel pcard"><h3>'+pick(p.t)+' <span class="tag '+p.cls+'">'+pick(p.tag)+'</span></h3>'+
+    '<p class="pcard-t">'+pick(p.d)+'</p>'+
+    (p.course?'<div class="pmeta mono">Course: '+p.course+'</div>':'')+(p.meta?'<div class="pmeta mono">'+p.meta+'</div>':'')+
+    (p.link?'<a href="'+p.link.u+'" target="_blank" rel="noopener">'+pick(p.link)+'</a>':'')+'</div>';
+}
+function renderProjects(){
+  [['projGrid',PROJECTS],['projGridCyberino',CLUB_CYBERINO],['projGridAI',CLUB_AI],['projGridProg',PROGRAMMING]].forEach(function(pair){
+    const g=document.getElementById(pair[0]); if(!g)return;
+    g.innerHTML=pair[1].map(cardHTML).join('');
+  });
+}
+/* ---------- certificates (add one entry here to add a card) ---------- */
+const CERTS=[
+ {t:{en:'Cybersecurity Workshop — Certificate of Attendance',ar:'ورشة الأمن السيبراني'},
+  tag:{en:'ATTENDANCE',ar:'حضور'},
+  issuer:{en:'IEEE Innovation University Student Branch, with SIT, Cyberrinno Club and the Faculty of Computers and Information Technology',ar:'فرع IEEE بجامعة الابتكار، مع SIT ونادي سايبرينو وكلية الحاسبات والمعلومات'},
+  date:{en:'Delivered by email 7 Dec 2026',ar:'وصلت بالإيميل 7 ديسمبر 2026'},
+  note:{en:'Signed by Prof. Dr. Lamiaa Elrefaei, Dean of the Faculty of Computers and Information Technology.',ar:'موقّعة من أ.د. لمياء الرفاعي، عميدة كلية الحاسبات والمعلومات.'},
+  thumb:'certificates/ieee-cybersecurity-workshop-thumb.jpg',
+  file:'certificates/ieee-cybersecurity-workshop.pdf',
+  dl:true},
+ {t:{en:'Computer Hardware Basics',ar:'أساسيات عتاد الحاسب'},
+  tag:{en:'COMPLETED',ar:'مكتمل'},
+  issuer:{en:'Cisco Networking Academy, taken through Innovation University',ar:'Cisco Networking Academy، عن طريق جامعة الابتكار'},
+  date:{en:'Completed 5 Dec 2026 · 6 hours',ar:'اكتملت 5 ديسمبر 2026 · 6 ساعات'},
+  note:{en:'Instructor: Ahmed Salama.',ar:'المحاضر: أحمد سلامة.'},
+  id:'fa4a10c1-d0bb-45ae-bbe9-dc6f88f295d1',
+  thumb:'1-certificate-computer-hardware-basics.png',
+  file:'1-certificate-computer-hardware-basics.png',
+  dl:true},
+ {t:{en:'EF Hult Prize — Info Session Attendance',ar:'جلسة EF جائزة هولت التعريفية'},
+  tag:{en:'ATTENDEE',ar:'حضور'},
+  issuer:{en:'EF Hult Prize Foundation, at Innovation University',ar:'مؤسسة EF لجائزة هولت، في جامعة الابتكار'},
+  date:{en:'27 Oct 2026',ar:'27 أكتوبر 2026'},
+  note:{en:'Attendee of the info session only, not a competition entry. Signed by Lori van Dam (CEO, EF Hult Prize Foundation) and Nour El-dien Ayad (Campus Director).',ar:'حضور الجلسة التعريفية فقط، مش مشاركة في المسابقة. موقّعة من لوري فان دام (الرئيس التنفيذي لمؤسسة EF جائزة هولت) ونور الدين عياد (مدير الحرم الجامعي).'},
+  thumb:'certificates/hult-prize-info-session-thumb.jpg',
+  file:'certificates/hult-prize-info-session.pdf',
+  dl:true}
+];
+function certCard(c){
+  const pick=v=>typeof v==='string'?v:v[LANG], d=I18N[LANG];
+  return '<div class="ccard"><a class="thumb" href="'+c.file+'" target="_blank" rel="noopener"><img src="'+c.thumb+'" alt="'+pick(c.t)+'" loading="lazy"></a>'+
+    '<div class="cbody"><h3>'+pick(c.t)+' <span class="tag">'+pick(c.tag)+'</span></h3>'+
+    '<div class="cissuer">'+pick(c.issuer)+'</div>'+
+    '<div class="pmeta mono">'+pick(c.date)+'</div>'+
+    (c.note?'<div class="cissuer">'+pick(c.note)+'</div>':'')+
+    (c.id?'<div class="cid mono">'+d.ce_id+': '+c.id+'</div>':'')+
+    '<div class="clinks"><a href="'+c.file+'" target="_blank" rel="noopener">'+d.ce_open+'</a>'+
+    (c.dl?'<a href="'+c.file+'" download>'+d.ce_download+'</a>':'')+'</div></div></div>';
+}
+function renderCerts(){
+  const g=document.getElementById('certGrid'); if(!g)return;
+  g.innerHTML=CERTS.map(certCard).join('');
+}
+/* ---------- i18n ---------- */
+const I18N = {
+ en: {dir:'ltr', langBtn:'عربي',
+  nav_project:'The Project', nav_projects:'Projects', nav_live:'Live Wall', nav_skills:'Skills', nav_contact:'Contact', nav_certs:'Certificates', cert_cap:'Computer Hardware Basics · Cisco Networking Academy · completed 5 Dec 2026', cert_idl:'Certificate ID',
+  ce_kicker:'On paper', ce_title:'Certificates', ce_sub:'Courses and workshops I finished. Each card opens the certificate exactly as it was issued.',
+  ce_id:'Certificate ID', ce_open:'Open', ce_download:'Download', ce_pending:'AWAITING DETAILS',
+  kicker:'Cybersecurity · Defense Engineering · AI',
+  hero_title:'I build machines<br>that <span class="grad">fight back.</span>',
+  hero_sub:"I'm Ibrahim Essam El-Sayed Gaballah, at Innovation University, interested in cybersecurity, AI and software. My course project, Thertix, is a working defense platform: a real web application firewall, a machine-learning traffic classifier, and a live operations dashboard — all built, tested and hosted by me.",
+  badge_live:'● LIVE FIREWALL DATA BELOW', badge_ml:'99.84% ML accuracy', badge_att:'33/33 attacks stopped', badge_false:'0 false bans', cta_project:'See Thertix', cta_code:'Source on GitHub',
+  live_kicker:'Not a mockup', live_title:'The wall, live.',
+  live_sub:'The animation behind the page is decoration. The counters and the log below are real, read from the database the hosted gateway writes to.',
+  st_total:'attacks blocked, all time', st_rules:'distinct WAF rules triggered', st_last:'most recent block', st_kind:'top attack family',
+  feed_title:'Live block log', tag_real:'REAL', tag_real2:'REAL',
+  p_kicker:'Course project · UR112',
+  pr_kicker:'Everything I build', pr_title:'Projects', pr_sub:'مجموعة حسب المكان اللي اتعمل فيه كل مشروع. حالة حقيقية على كل كارت، من غير مبالغة.',
+  club_cyberino:'نادي سايبرينو للابتكار', club_cyberino_sub:'عضو في نادي سايبرينو للابتكار. مشروع اللاب موجود هنا.',
+  prog_head:'البرمجة', welcome:'أهلاً بك في البرمجة', prog_sub:'حاجات برمجتها بنفسي، برة النوادي.',
+  club_ai:'نادي الابتكار في الذكاء الاصطناعي', club_ai_sub:'شغل الذكاء الاصطناعي، جوه النادي.',
+  club_cyberino:'Cyberino Innovation Club', club_cyberino_sub:'Member of the Cyberino Innovation Club. The lab project sits here.',
+  prog_head:'Programming', welcome:WELCOME_EN, prog_sub:'Things I program myself, outside the clubs.',
+  club_ai:'AI Innovation Club', club_ai_sub:'The AI work, built inside the club.',
+  tag_real3:'REAL', tag_wip:'IN PROGRESS', tag_real4:'REAL', tag_channel:'CHANNEL', pr_code:'Source →', pr_watch:'Watch →',
+  pr1:'The platform on this page: a working WAF, ML traffic classifier and live dashboard. Course project, fully deployed.',
+  pr2:'ESP32 physical-security station: motion/vibration sensors feed the same dashboard, with local siren + LEDs. Verified so far: LCD 16x2 I2C 0x27 (SDA 21, SCL 22), LEDs on GPIO 25/26/27, buzzer on GPIO 14. OLED display and sensors: hardware confirmation pending, then firmware ships.',
+  pr3_t:'Thertix ML Model', pr3:'Random-Forest classifier trained on CIC-IDS2017 network flows (70 features). 99.84% accuracy and 79.1% balanced accuracy on 504,473 held-out rows. Trained in a Colab notebook, served by the gateway.',
+  pr4:'My YouTube Shorts channel: one cybersecurity concept, explained in a minute, in Arabic.',
+  p_sub:'An AI-assisted security operations platform. A gateway inspects every request, blocks known attacks by rule, scores network flows with a Random-Forest model trained on CIC-IDS2017, and streams everything to a live dashboard.',
+  arch_title:'Architecture',
+  truth_real:"What's real, verified", truth_sim:'Honest limits',
+  tr1:'33 of 33 test attacks blocked in automated runs', tr2:'Model: 99.84% accuracy on 504,473 held-out flows', tr3:'0 false bans across 30 clean-user flows', tr4:'Hosted WAF has blocked real HTTP attacks (13 logged)', tr5:'Dashboard reads live data from Supabase',
+  ts1:'Free hosting sleeps: the hosted gateway demo runs on demand; the local stack is the permanent one', ts2:'ESP32 hardware stations: designed and wired, field testing next', ts3:'Incident analysis: a real LLM (Gemini free tier) writes it; if the API is down it falls back to offline templates, labelled as such',
+  s_kicker:'Toolbox', s_title:'Skills', s_sub:'Things I use to build and break, then build better.',
+  c_kicker:'Say hello', c_title:'Contact', c_sub:'Open to internships, junior security roles and collaboration on defense tooling.',
+  footer:'© 2026 Ibrahim Essam El-Sayed Gaballah — built by hand, defended by Thertix.',
+  ago:'ago', justnow:'just now', min:'m', hr:'h', day:'d',
+  typed:['> initializing defense grid ... OK','> loading model: random_forest.cicids2017 ... OK','> 33 attack vectors neutralized','> watching the wire. quietly.']
+ },
+ ar: {dir:'rtl', langBtn:'EN',
+  nav_project:'المشروع', nav_projects:'المشاريع', nav_live:'الجدار الحي', nav_skills:'المهارات', nav_contact:'تواصل', nav_certs:'الشهادات', cert_cap:'Computer Hardware Basics · Cisco Networking Academy · اكتملت يوم 5 ديسمبر 2026', cert_idl:'رقم الشهادة',
+  ce_kicker:'على الورق', ce_title:'الشهادات', ce_sub:'كورسات وورش خلصتها. كل كارت بيفتح الشهادة زي ما صدرت بالظبط.',
+  ce_id:'رقم الشهادة', ce_open:'افتح', ce_download:'تحميل', ce_pending:'في انتظار التفاصيل',
+  kicker:'الأمن السيبراني · هندسة الدفاع · الذكاء الاصطناعي',
+  hero_title:'أبني أنظمة<br><span class="grad">تدافع عن نفسها.</span>',
+  hero_sub:'أنا إبراهيم عصام السيد جاب الله، في جامعة الابتكار، ومهتم بالأمن السيبراني والذكاء الاصطناعي والسوفتوير. مشروع المادة بتاعي Thertix منصة دفاع شغالة: جدار ناري لتطبيقات الويب، ومصنّف مرور بالتعلم الآلي، ولوحة تحكم حية — كلها مبنية ومتجرّبة ومستضافة بواسطتي.',
+  badge_live:'● بيانات الجدار الناري حية بالأسفل', badge_ml:'دقة النموذج 99.84٪', badge_att:'صد 33/33 هجوماً', badge_false:'صفر حظر خاطئ', cta_project:'شاهد سنتينل', cta_code:'الكود على GitHub',
+  live_kicker:'ليس نموذجاً تجريبياً', live_title:'الجدار، مباشرة.',
+  live_sub:'الحركة في الخلفية للزينة فقط. العدادات والسجل أدناه حقيقية، تُقرأ من قاعدة البيانات التي يكتب فيها الجدار الناري المستضاف.',
+  st_total:'هجوم تم صدّه منذ البداية', st_rules:'قاعدة جدار ناري مُفعّلة', st_last:'آخر صدّ', st_kind:'عائلة الهجوم الأكبر',
+  feed_title:'سجل الصد المباشر', tag_real:'حقيقي', tag_real2:'حقيقي',
+  p_kicker:'مشروع مادة',
+  pr_kicker:'كل ما أبنيه', pr_title:'المشاريع', pr_sub:'حاجتين صنعتهم، كل واحدة بحالتها الحقيقية. بلا مبالغة.',
+  tag_real3:'حقيقي', tag_wip:'قيد العمل', tag_real4:'حقيقي', tag_channel:'قناة', pr_code:'الكود ←', pr_watch:'شاهد ←',
+  pr1:'المنصة اللي في هذي الصفحة: جدار ناري شغال ومصنّف مرور بالتعلم الآلي ولوحة تحكم حية. مشروع مادة، منشور بالكامل.',
+  pr2:'محطة أمن مادي بـ ESP32: حساسات حركة واهتزاز تغذي نفس لوحة التحكم، مع صفارة ولمبات محلية. المؤكد حتى الآن: شاشة LCD 16x2 I2C عنوان 0x27 (SDA 21، SCL 22)، لمبات على GPIO 25/26/27، بازر على GPIO 14. شاشة OLED والحساسات: في انتظار تأكيد العتاد، وبعدها يتسلم الفيرموير.',
+  pr3_t:'نموذج تعلم الآلة لسنتينل', pr3:'مصنّف غابة عشوائية مدرّب على تدفقات شبكة CIC-IDS2017 (70 خاصية). دقة 99.84٪ ودقة متوازنة 79.1٪ على 504,473 عينة محجوزة للاختبار. اتدرّب في نوت بوك Colab ويخدمه الجدار الناري.',
+  pr4:'قناتي على يوتيوب شورتس: مفهوم أمن سيبراني واحد، في دقيقة، بالعربي.',
+  p_sub:'منصة عمليات أمنية مدعومة بالذكاء الاصطناعي. بوابة تفحص كل طلب، وتصد الهجمات المعروفة بالقواعد، وتقيّم تدفقات الشبكة بنموذج غابة عشوائية مدرّب على CIC-IDS2017، وتبث كل شيء إلى لوحة تحكم حية.',
+  arch_title:'البنية',
+  truth_real:'ما هو حقيقي ومُتحقق منه', truth_sim:'حدود بصراحة',
+  tr1:'صد 33 من 33 هجوماً اختبارياً في تشغيل آلي', tr2:'النموذج: دقة 99.84٪ على 504,473 تدفقاً محجوزاً للاختبار', tr3:'صفر حظر خاطئ عبر 30 تدفق مستخدم سليم', tr4:'جدار ناري مستضاف صدّ هجمات HTTP حقيقية (13 مسجّلة)', tr5:'لوحة التحكم تقرأ بيانات حية من Supabase',
+  ts1:'الاستضافة المجانية تنام: عرض الجدار المستضاف يعمل عند الطلب، والنسخة المحلية هي الدائمة', ts2:'محطات ESP32: مصممة وموصلة، والاختبار الميداني قادم', ts3:'تحليل الحوادث: نموذج لغوي حقيقي (Gemini مجاني) يكتبه، وإذا تعطلت الخدمة يرجع لقوالب محلية مع توضيح ذلك',
+  s_kicker:'صندوق الأدوات', s_title:'المهارات', s_sub:'أدوات أبني بها وأخترق، ثم أبني أفضل.',
+  c_kicker:'راسلني', c_title:'تواصل', c_sub:'منفتح على التدريب والأدوار الأمنية للمبتدئين والتعاون في أدوات الدفاع.',
+  footer:'© 2026 إبراهيم عصام — بُني باليد، ويحميه سنتينل.',
+  ago:'منذ', justnow:'الآن', min:'د', hr:'س', day:'ي',
+  typed:['> تهيئة شبكة الدفاع ... تم','> تحميل النموذج: random_forest.cicids2017 ... تم','> تم تحييد 33 ناقل هجوم','> أراقب السلك. بهدوء.']
+ }
+};
+let LANG='en';
+document.getElementById('welcomeWord').textContent=WELCOME_EN;
+(function(){var w=document.getElementById('welcomeWord');function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.add('go')})})}if(document.readyState==='complete')go();else window.addEventListener('load',go);})();
+function applyLang(l){
+  LANG=l; const d=I18N[l];
+  document.documentElement.lang=l; document.documentElement.dir=d.dir;
+  document.getElementById('langBtn').textContent=d.langBtn;
+  document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.dataset.i18n; if(d[k])e.textContent=d[k]});
+  document.querySelectorAll('[data-i18n-html]').forEach(e=>{const k=e.dataset.i18nHtml; if(d[k])e.innerHTML=d[k]});
+  ti=0; tc=0; document.getElementById('typed').textContent='';
+  renderProjects(); renderCerts();
+}
+document.getElementById('langBtn').onclick=()=>applyLang(LANG==='en'?'ar':'en');
+
+/* ---------- typewriter ---------- */
+let ti=0, tc=0;
+(function type(){
+  const arr=I18N[LANG].typed, el=document.getElementById('typed');
+  const s=arr[ti%arr.length];
+  if(tc<=s.length){el.textContent=s.slice(0,tc++);setTimeout(type,38);}
+  else setTimeout(()=>{tc=0;ti++;type()},1800);
+})();
+
+/* ---------- reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+
+/* ---------- live attack wall canvas ---------- */
+const STATIC=new URLSearchParams(location.search).has('static')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('wall'),cx=cv.getContext('2d');
+let W,H; function rs(){W=cv.width=Math.floor(innerWidth/2);H=cv.height=Math.floor(innerHeight/2);cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px'} rs();addEventListener('resize',rs);
+if(STATIC){cx.fillStyle='#05070c';cx.fillRect(0,0,W,H);}
+const drops=[],parts=[];
+const shieldX=()=>document.documentElement.dir==='rtl'?W*0.2:W*0.8, shieldY=()=>H*0.45;
+function spawnAttack(kind){
+  const x=Math.random()*W,y=-20,sx=shieldX(),sy=shieldY();
+  const a=Math.atan2(sy-y,sx-x);
+  parts.push({x,y,vx:Math.cos(a)*2.2,vy:Math.sin(a)*2.2+0.6,life:1,kind});
+}
+for(let i=0;i<45;i++){const d={x:Math.random()*W,y:Math.random()*H,s:6+Math.random()*14,c:Math.random()>.5?'1':'0'};drops.push(d);}
+let blocked=0,tick=0,framesDone=0;
+window.__dbg={parts:()=>parts.length,frames:()=>framesDone};
+function frame(){
+  if(STATIC)return;
+  framesDone++;
+  tick++; if(tick%2){requestAnimationFrame(frame);return;} // ~30fps cap for weak devices
+  cx.fillStyle='rgba(5,7,12,.28)';cx.fillRect(0,0,W,H);
+  cx.font='11px IBM Plex Mono';
+  drops.forEach(d=>{cx.fillStyle='rgba(46,230,200,'+(0.05+d.s/40)+')';cx.fillText(d.c,d.x,d.y);d.y+=d.s*0.22;if(d.y>H){d.y=-10;d.x=Math.random()*W}});
+  // shield
+  const sx=shieldX(),sy=shieldY();
+  const g=cx.createRadialGradient(sx,sy,10,sx,sy,150);
+  g.addColorStop(0,'rgba(46,230,200,.14)');g.addColorStop(1,'rgba(46,230,200,0)');
+  cx.fillStyle=g;cx.beginPath();cx.arc(sx,sy,150,0,7);cx.fill();
+  cx.strokeStyle='rgba(46,230,200,.8)';cx.lineWidth=2;cx.beginPath();cx.arc(sx,sy,64,0,7);cx.stroke();
+  cx.strokeStyle='rgba(46,230,200,.25)';cx.beginPath();cx.arc(sx,sy,78+Math.sin(Date.now()/400)*5,0,7);cx.stroke();
+  // particles (sparks handled FIRST: they spawn inside the shield radius, so they must never re-trigger the block branch)
+  if(parts.length>400)parts.splice(0,parts.length-400); // hard safety cap
+  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx;p.y+=p.vy;
+    if(p.spark){p.life-=.03;cx.fillStyle='rgba(46,230,200,'+Math.max(0,p.life)+')';cx.fillRect(p.x-1.5,p.y-1.5,3,3);if(p.life<=0||p.y>H+40||p.x<-40||p.x>W+40)parts.splice(i,1);continue;}
+    cx.fillStyle='rgba(255,77,94,.9)';cx.fillRect(p.x-2,p.y-2,4,4);
+    if(Math.hypot(p.x-sx,p.y-sy)<66){ // blocked
+      parts.splice(i,1);
+      for(let k=0;k<8;k++){const a=Math.random()*7;parts.push({x:p.x,y:p.y,vx:Math.cos(a)*3,vy:Math.sin(a)*3,life:.6,spark:true});}
+      continue;}
+    if(p.y>H+40||p.x<-40||p.x>W+40)parts.splice(i,1);
+  }
+  requestAnimationFrame(frame);
+}
+frame();
+if(!STATIC)setInterval(()=>{if(!document.hidden&&parts.length<18)spawnAttack()},1600);
+
+/* ---------- live data ---------- */
+const SUPA='https://dxvzkmrxzuouzadqppor.supabase.co';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR4dnprbXJ4enVvdXphZHFwcG9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNjczNzQsImV4cCI6MjExMTc0MzM3NH0.v1dFwC9VgbwfjdqhS673TTR4FOuEwwKZv8uYe6la9bM';
+let lastTotal=0;
+function ago(ts){
+  const d=I18N[LANG],s=Math.max(1,Math.floor((Date.now()-new Date(ts).getTime())/1000));
+  const v=s<60?d.justnow:s<3600?Math.floor(s/60)+d.min:s<86400?Math.floor(s/3600)+d.hr:Math.floor(s/86400)+d.day;
+  return LANG==='ar'?(v===d.justnow?v:d.ago+' '+v):v+(v===d.justnow?'':' '+d.ago);
+}
+async function pull(){
+  try{
+    const r=await fetch(SUPA+'/rest/v1/rpc/waf_public_stats',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:'{}'});
+    const rows=await r.json();
+    if(!Array.isArray(rows))return;
+    const total=rows.reduce((a,b)=>a+Number(b.hits),0);
+    document.getElementById('stTotal').textContent=total;
+    document.getElementById('stRules').textContent=rows.length;
+    const last=rows.map(r=>r.last_seen).sort().pop();
+    document.getElementById('stLast').textContent=ago(last);
+    const fam=rows[0]?rows[0].rule_name.split(' ')[0]:'—';
+    document.getElementById('stKind').textContent=fam;
+    // fire visual attacks for new blocks
+    if(total>lastTotal){const diff=Math.min(6,total-lastTotal);for(let i=0;i<diff;i++)setTimeout(spawnAttack,i*300);}
+    lastTotal=total;
+    // feed
+    const feed=document.getElementById('feed');
+    feed.innerHTML=rows.slice(0,7).map(r=>
+      '<div class="fitem"><span class="r">✕ '+r.rule_name+'</span><span class="t">×'+r.hits+' · '+ago(r.last_seen)+'</span></div>').join('');
+  }catch(e){/* keep last values */}
+}
+pull();setInterval(pull,12000);
+renderProjects(); renderCerts();
+</script>
+</body>
+</html>
+
