@@ -94,11 +94,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
 .portrait img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 34px rgba(46,230,200,.10)}
 .portrait-cap{margin-top:12px;font-size:10.5px;letter-spacing:.22em;color:var(--dim);text-align:center;text-transform:uppercase}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.portrait{justify-self:start;max-width:230px;margin-top:34px}}
-.side{justify-self:end;width:100%;max-width:330px}
-.cert{margin:18px 0 0}
-.cert img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.5)}
-.cert-cap{margin-top:9px;font-size:10px;letter-spacing:.06em;line-height:1.7;color:var(--dim);text-align:center}
-@media(max-width:860px){.side{justify-self:start;max-width:230px;margin-top:34px}.side .portrait{margin-top:0}}
+
 
 /* ---------- certificates ---------- */
 .certgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))}
@@ -158,16 +154,10 @@ section{scroll-margin-top:76px}
     <a class="btn ghost" href="https://github.com/abrahymbarmak129-del/sentinel" target="_blank" rel="noopener" data-i18n="cta_code">Source on GitHub</a>
   </div>
 </div>
-<div class="side">
 <figure class="portrait">
   <img src="ibrahim-essam.jpg" width="700" height="933" alt="Ibrahim Essam El-Sayed" loading="eager">
   <figcaption class="portrait-cap mono">Ibrahim Essam El-Sayed</figcaption>
 </figure>
-<figure class="cert">
-  <a href="1-certificate-computer-hardware-basics.png" target="_blank" rel="noopener"><img src="1-certificate-computer-hardware-basics.png" width="1938" height="1313" alt="Cisco Networking Academy certificate: Computer Hardware Basics" loading="lazy"></a>
-  <figcaption class="cert-cap mono"><span data-i18n="cert_cap">Computer Hardware Basics · Cisco Networking Academy · completed 5 Dec 2026</span><br><span data-i18n="cert_idl">Certificate ID</span> fa4a10c1-d0bb-45ae-bbe9-dc6f88f295d1</figcaption>
-</figure>
-</div>
 </section>
 
 <section id="live" class="wrap reveal">
@@ -292,7 +282,10 @@ const PROJECTS=[
   d:{en:'My entry in the Hult Prize. The idea combines my programming work with my Intro to Computers project. Participation only, no result claimed.',
      ar:'مشاركتي في جائزة هولت. الفكرة بتجمع شغلي في البرمجة مع مشروع مقدمة الحاسبات. مشاركة فقط، من غير ادعاء نتيجة.'},
   meta:''},
- 
+ {t:'Computer Hardware Basics', tag:{en:'COMPLETED',ar:'مكتمل'}, cls:'',
+  d:{en:'Cisco Networking Academy course, taken through Innovation University. Covers personal computers, laptops and mobile devices. Course completed on 5 December 2026 (6 hours), certificate issued by Cisco Networking Academy, instructor Ahmed Salama.',
+     ar:'كورس من Cisco Networking Academy، عن طريق جامعة الابتكار. بيغطي الكمبيوترات الشخصية واللابتوبات والأجهزة المحمولة. الكورس خلصته يوم 5 ديسمبر 2026 (6 ساعات)، والشهادة صادرة من Cisco Networking Academy، المحاضر أحمد سلامة.'},
+  meta:'Cisco Networking Academy · 2026-12-05 · 6h'}
 ];
 const CLUB_CYBERINO=[
  {t:'CyberSecLab', tag:{en:'IN PROGRESS',ar:'قيد العمل'}, cls:'tag-wip',
