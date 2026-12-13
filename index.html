@@ -350,11 +350,13 @@ const CERTS=[
   id:'308e6b04fcab4907a60b6d21f71fec23',
   thumb:'certificates/claude-ai-fluency-badge.png',
   file:'https://academy.claude.com/verify/308e6b04fcab4907a60b6d21f71fec23'},
- {pending:true,
-  t:{en:'AI Foundations',ar:'أساسيات الذكاء الاصطناعي'},
+ {t:{en:'AI Foundations',ar:'أساسيات الذكاء الاصطناعي'},
+  tag:{en:'COMPLETED',ar:'مكتمل'},
   issuer:{en:'OpenAI Academy',ar:'OpenAI Academy'},
-  date:{en:'Course and assessment completed 8 Dec 2026 · badge not issued yet',ar:'الكورس والتقييم اكتملوا 8 ديسمبر 2026 · الشارة لسه ما صدرتش'},
-  note:{en:'The badge arrives by email when OpenAI Academy issues it, and goes on this card then.',ar:'الشارة بتوصل بالإيميل لما OpenAI Academy تصدرها، وساعتها هتتحط على الكارت ده.'}}
+  date:{en:'Issued 13 Dec 2026',ar:'صدرت 13 ديسمبر 2026'},
+  note:{en:'Opens the public verification page on OpenAI Academy.',ar:'بيفتح صفحة التحقق العامة على OpenAI Academy.'},
+  thumb:'certificates/openai-ai-foundations-badge.png',
+  file:'https://oaiacademy.credential.net/4b7164d3-2403-4e4b-ab90-4c0953b0229f'}
 ];
 function certCard(c){
   const pick=v=>typeof v==='string'?v:v[LANG], d=I18N[LANG];
