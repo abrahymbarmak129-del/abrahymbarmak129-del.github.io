@@ -7,10 +7,10 @@
 #ie-intro .ie-tl{top:22px;left:24px}
 #ie-intro .ie-tr{top:22px;right:24px;text-align:right}
 #ie-intro .ie-bl{bottom:22px;left:24px;color:rgba(46,230,200,.85)}
-#ie-skip{position:absolute;right:24px;bottom:18px;z-index:3;background:transparent;
-  color:rgba(139,163,199,.8);border:1px solid rgba(18,32,51,.9);border-radius:8px;padding:8px 16px;
-  cursor:pointer;font:11px/1 'IBM Plex Mono',monospace;letter-spacing:.22em;text-transform:uppercase;
-  transition:.2s}
+#ie-intro .ie-alert{top:22px;left:50%;transform:translateX(-50%);color:rgba(255,86,86,.92);
+  letter-spacing:.26em;text-shadow:0 0 18px rgba(255,60,60,.55);animation:ieAlert .9s steps(2,end) infinite}
+#ie-intro .ie-alert:empty{animation:none;opacity:0}
+@keyframes ieAlert{0%,100%{opacity:.55}50%{opacity:1}}
 #ie-intro .ie-hint{position:absolute;left:0;right:0;bottom:9%;text-align:center;pointer-events:none;
   font:11px/1.9 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.32em;text-transform:uppercase;
   color:rgba(139,163,199,.8);animation:ieHint 3.4s ease-in-out infinite;transition:opacity .6s}
@@ -18,13 +18,13 @@
   letter-spacing:.04em;color:rgba(46,230,200,.92);margin-top:8px;text-transform:none}
 #ie-intro .ie-hint.gone{opacity:0;animation:none}
 @keyframes ieHint{0%,100%{opacity:.45}50%{opacity:.95}}
-#ie-intro .ie-mute{position:absolute;right:100px;bottom:18px;z-index:3;background:transparent;
+#ie-intro .ie-mute{position:absolute;right:24px;bottom:18px;z-index:3;background:transparent;
   color:rgba(139,163,199,.8);border:1px solid rgba(18,32,51,.9);border-radius:8px;padding:7px 12px;
   cursor:pointer;font:12px/1 'IBM Plex Mono',monospace;opacity:0;pointer-events:none;transition:.3s}
 #ie-intro .ie-mute.on{opacity:1;pointer-events:auto}
 #ie-intro .ie-mute:hover{color:#2ee6c8;border-color:#2ee6c8}
-@media (max-width:640px){#ie-intro .ie-mute{right:92px;bottom:16px}#ie-intro .ie-hint{bottom:14%}}
-#ie-skip:hover{color:#2ee6c8;border-color:#2ee6c8;box-shadow:0 0 20px rgba(46,230,200,.25)}
+@media (max-width:640px){#ie-intro .ie-mute{right:20px;bottom:16px}#ie-intro .ie-hint{bottom:14%}
+  #ie-intro .ie-alert{top:auto;bottom:84px;left:22px;right:22px;transform:none;text-align:left;font-size:9px;letter-spacing:.16em}}
 html.ie-intro-lock,html.ie-intro-lock body{overflow:hidden}
 
 /* hero choreography, only while the intro runs */
@@ -48,7 +48,6 @@ html.ie-intro-lock .hero .welcome{opacity:0}
   #ie-intro .ie-hud{font-size:9px;letter-spacing:.16em}
   #ie-intro .ie-tr{display:none}
   #ie-intro .ie-bl{bottom:64px;left:20px;right:20px}
-  #ie-skip{right:20px;bottom:16px;padding:7px 14px}
 }
 @media (prefers-reduced-motion:reduce){
   #ie-intro{display:none}
