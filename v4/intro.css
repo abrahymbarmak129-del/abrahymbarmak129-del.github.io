@@ -13,19 +13,20 @@
   letter-spacing:.26em;text-shadow:0 0 18px rgba(255,60,60,.55);animation:ieAlert .9s steps(2,end) infinite}
 #ie-intro .ie-alert:empty{animation:none;opacity:0}
 @keyframes ieAlert{0%,100%{opacity:.55}50%{opacity:1}}
-#ie-intro .ie-hint{position:absolute;left:0;right:0;bottom:9%;text-align:center;pointer-events:none;
+#ie-intro .ie-hint{position:absolute;left:0;right:0;bottom:9%;text-align:center;pointer-events:none;text-shadow:0 0 18px rgba(0,0,0,.85);
   font:11px/1.9 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.32em;text-transform:uppercase;
   color:rgba(139,163,199,.8);animation:ieHint 3.4s ease-in-out infinite;transition:opacity .6s}
 #ie-intro .ie-hint b{display:block;font-family:Cairo,'Segoe UI',sans-serif;font-size:15px;font-weight:600;
   letter-spacing:.04em;color:rgba(46,230,200,.92);margin-top:8px;text-transform:none}
 #ie-intro .ie-hint.gone{opacity:0;animation:none}
-@keyframes ieHint{0%,100%{opacity:.45}50%{opacity:.95}}
+@keyframes ieHint{0%,100%{opacity:.62}50%{opacity:1}}
 #ie-intro .ie-mute{position:absolute;right:24px;bottom:18px;z-index:3;background:transparent;
   color:rgba(139,163,199,.8);border:1px solid rgba(18,32,51,.9);border-radius:8px;padding:7px 12px;
   cursor:pointer;font:12px/1 'IBM Plex Mono',monospace;opacity:0;pointer-events:none;transition:.3s}
 #ie-intro .ie-mute.on{opacity:1;pointer-events:auto}
 #ie-intro .ie-mute:hover{color:#2ee6c8;border-color:#2ee6c8}
-@media (max-width:640px){#ie-intro .ie-mute{right:20px;bottom:16px}#ie-intro .ie-hint{bottom:14%}
+@media (max-width:640px){#ie-intro .ie-mute{right:20px;bottom:16px}#ie-intro .ie-hint{bottom:15%;font-size:12px;letter-spacing:.26em}
+  #ie-intro .ie-hint b{font-size:17px}
   #ie-intro .ie-alert{top:auto;bottom:84px;left:22px;right:22px;transform:none;text-align:left;font-size:9px;letter-spacing:.16em}}
 html.ie-intro-lock,html.ie-intro-lock body{overflow:hidden}
 

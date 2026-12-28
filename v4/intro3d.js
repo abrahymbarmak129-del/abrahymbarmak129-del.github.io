@@ -113,6 +113,54 @@ function boot() {
     return rt.texture;
   })();
 
+  /* a second studio env just for the monogram: bright horizon band + hard strips is what makes chrome read as chrome */
+  const envChrome = (function () {
+    const s = new THREE.Scene();
+    const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+    const g = c.getContext('2d');
+    const grd = g.createLinearGradient(0, 0, 0, 256);
+    grd.addColorStop(0.00, '#05080c');
+    grd.addColorStop(0.34, '#141d24');
+    grd.addColorStop(0.455, '#c9d6de');
+    grd.addColorStop(0.492, '#ffffff');   /* hard horizon band: the bright line that sweeps a chrome face */
+    grd.addColorStop(0.525, '#2a343d');
+    grd.addColorStop(0.62, '#4d5a65');
+    grd.addColorStop(0.78, '#1b242b');
+    grd.addColorStop(1.00, '#04070a');
+    g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+    /* a couple of hard light shapes so the reflection has structure, not just a gradient */
+    g.fillStyle = 'rgba(255,255,255,0.95)';
+    g.fillRect(30, 40, 26, 74);
+    g.fillRect(196, 30, 18, 96);
+    g.fillStyle = 'rgba(46,230,200,0.55)';
+    g.fillRect(120, 60, 22, 46);
+    g.fillStyle = 'rgba(255,122,96,0.5)';
+    g.fillRect(78, 150, 34, 16);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(30, 24, 18), new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide }));
+    s.add(dome);
+    const strip = (w, h, x, y, z, col, k) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide }));
+      m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
+    };
+    strip(22, 5.5, -2, 14, -4, 0xffffff, 9);    /* big top softbox */
+    strip(4.0, 18, -15, 3, 0, 0xffffff, 7);     /* hard left edge */
+    strip(3.0, 18, 15, 1, 2, 0xdff2ff, 6);      /* hard right edge */
+    strip(30, 1.4, 0, 8, 12, 0xffffff, 8);      /* second horizon streak */
+    strip(10, 10, 3, -9, 11, 0x2ee6c8, 2.6);    /* cool bounce */
+    strip(7, 7, -10, -7, -9, 0xff7a60, 1.6);    /* warm accent */
+    const pm = new THREE.PMREMGenerator(renderer);
+    const rt = pm.fromScene(s, 0.02);
+    pm.dispose();
+    return rt.texture;
+  })();
+
+  /* a real reflection probe at the monogram: the metal reflects the hall itself, not a painted gradient */
+  const cubeRT = new THREE.WebGLCubeRenderTarget(256, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+  const cubeCam = new THREE.CubeCamera(0.5, 220, cubeRT);
+  cubeCam.position.set(0, 4.6, -31);
+
   /* ---------- world: floor, racks, skyline, LEDs ---------- */
   const world = new THREE.Group(); scene.add(world);
   const MONO_Z = -34, MONO_Y = 4.6;
@@ -135,8 +183,8 @@ function boot() {
   })();
 
   const floorMat = new THREE.MeshStandardMaterial({
-    map: gridTex, color: 0x0a141b, metalness: 0.78, roughness: 0.3, envMap: env, envMapIntensity: 0.7,
-    emissive: 0x0d3a36, emissiveMap: gridTex, emissiveIntensity: 0.85,
+    map: gridTex, color: 0x0a141b, metalness: 0.34, roughness: 0.62, envMap: env, envMapIntensity: 0.32,
+    emissive: 0x0d3a36, emissiveMap: gridTex, emissiveIntensity: 0.42,
     transparent: true, opacity: 0.82, depthWrite: false
   });
   floorMat.side = THREE.DoubleSide;
@@ -281,7 +329,7 @@ function boot() {
   fill.position.set(10, 6, MONO_Z + 10); scene.add(fill);
   const corridor = [];
   for (let i = 0; i < 5; i++) {
-    const pl = new THREE.PointLight(i % 2 ? 0x8fd8ff : CY, 9, 34, 2);
+    const pl = new THREE.PointLight(i % 2 ? 0x8fd8ff : CY, 4.2, 26, 2);
     pl.position.set(i % 2 ? 4.6 : -4.6, 6.2, 12 - i * 14);
     scene.add(pl); corridor.push(pl);
   }
@@ -300,7 +348,7 @@ function boot() {
     try {
       geo = new TextGeometry(MONO, {
         font: font, size: 3.2, height: 0.92, curveSegments: small ? 4 : 9,
-        bevelEnabled: true, bevelThickness: 0.10, bevelSize: 0.085, bevelOffset: 0, bevelSegments: small ? 2 : 4
+        bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelOffset: 0, bevelSegments: small ? 2 : 3
       });
     } catch (e) { return; }
     geo.center();
@@ -314,8 +362,8 @@ function boot() {
     monoHeightNatural = geo.boundingBox.max.y - geo.boundingBox.min.y;
 
     monoMat = new THREE.MeshPhysicalMaterial({
-      color: 0xdfefec, metalness: 0.92, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.06,
-      envMap: env, envMapIntensity: 1.55, emissive: new THREE.Color(0x0a2b27), emissiveIntensity: 0.0,
+      color: 0xe9eff3, metalness: 1.0, roughness: 0.022, clearcoat: 1, clearcoatRoughness: 0.01,
+      envMap: envChrome, envMapIntensity: 1.0, emissive: new THREE.Color(0x000000), emissiveIntensity: 0.0,
       transparent: true, opacity: 0
     });
     mono = new THREE.Mesh(geo, monoMat);
@@ -335,6 +383,17 @@ function boot() {
       monoMirror.material.depthWrite = false;
       monoGroup.add(monoMirror);
     }
+
+    /* bake the hall into the probe once: from here the chrome reflects the real racks and lights */
+    try {
+      monoGroup.visible = false;
+      cubeCam.position.set(0, MONO_Y, MONO_Z + 2);
+      cubeCam.update(renderer, scene);
+      monoGroup.visible = true;
+      monoMat.envMap = cubeRT.texture;
+      monoMat.envMapIntensity = 2.8;
+      monoMat.needsUpdate = true;
+    } catch (e) { monoGroup.visible = true; }
 
     monoGeo = geo;
     monoNaturalW = monoGeo.boundingBox.max.x - monoGeo.boundingBox.min.x;
@@ -894,7 +953,7 @@ function boot() {
   if (qs.has('autoplay')) setTimeout(startRun, 60);
   if (FIX !== null) {
     const h0 = ov.querySelector('.ie-hint'), m0 = ov.querySelector('.ie-mute');
-    if (h0) h0.classList.add('gone');
+    if (h0 && FIX > 0) h0.classList.add('gone');   /* only when the timeline is pinned past the gate */
     if (m0) m0.classList.add('on');
   }
 
@@ -990,7 +1049,7 @@ function boot() {
     globeMat.opacity = 0.95 * globeFade;
     haloMat.opacity = 0.32 * (1 - collapseU * 0.8) * (t < T.travel ? 1 : Math.max(0, 1 - (t - T.travel) / 1200));
     globe.visible = globeFade > 0.01;
-    glow.material.opacity = 0.55 * globeFade * (1 - collapseU * 0.5) + 0.18 * (collapseU > 0 ? 1 : 0);
+    glow.material.opacity = 0.55 * globeFade * (1 - collapseU * 0.5) + 0.04 * (collapseU > 0 ? 1 : 0);
     glow.scale.setScalar(GR * (4.2 - collapseU * 1.2) * (1 + Math.sin(t * 0.0016) * 0.03));
     glow.visible = globeFade > 0.01;
 
