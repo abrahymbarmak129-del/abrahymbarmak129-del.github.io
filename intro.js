@@ -14,7 +14,7 @@
 
   var CY = '46,230,200', RED = '255,77,94';
   var MONO = (qs.get('mono') || 'IE').toUpperCase().slice(0, 12);
-  var T = { globe: 2600, collapse: 3200, text: 4400, hold: 5600, morph: 6200, burn: 7400, end: 8000 };
+  var T = { globe: 2600, collapse: 3200, text: 4400, hold: 5600, morph: 6200, burn: 7400, burnEnd: 9000, rise: 10900, end: 11000 };
 
 
   /* ---------- overlay ---------- */
@@ -25,7 +25,8 @@
     '<div class="ie-hud ie-tl">THERTIX // SECURE ENTRY</div>' +
     '<div class="ie-hud ie-tr">NODE 01 · CAIRO</div>' +
     '<div class="ie-hud ie-bl">establishing link…</div>' +
-    '<div class="ie-bar"></div>' +
+    '<div class="ie-hint"><span>tap to enter</span><b>اضغط للدخول</b></div>' +
+    '<button class="ie-mute" type="button" title="sound" aria-label="sound">♪</button>' +
     '<button id="ie-skip" type="button">Skip</button>';
   document.documentElement.classList.add('ie-intro-lock');
   function mount() { document.body.appendChild(ov); }
@@ -44,7 +45,7 @@
   var N = small ? 760 : 1100;
   var R = Math.min(W, H) * (small ? 0.30 : 0.27);
   var P = [], arcs = [], sparks = [];
-  var start = performance.now(), t = 0, done = false;
+  var start = null, t = 0, done = false;
   var mx = 0, my = 0, tmx = 0, tmy = 0;
   var glyph = null;
 
@@ -120,7 +121,7 @@
 
   var FIX = qs.has('introat') ? parseFloat(qs.get('introat')) : null;
   var T0 = qs.has('introst') ? parseFloat(qs.get('introst')) : 0;
-  var bar = ov.querySelector('.ie-bar'), hudBL = ov.querySelector('.ie-bl');
+  var hudBL = ov.querySelector('.ie-bl');
 
   function finish() {
     if (done) return; done = true;
@@ -131,9 +132,9 @@
   }
   function skip() { finish(); }
   ov.querySelector('#ie-skip').addEventListener('click', function (e) { e.stopPropagation(); skip(); });
-  addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter') skip(); });
-  addEventListener('wheel', skip, { passive: true, once: true });
-  addEventListener('touchstart', skip, { passive: true, once: true });
+  ov.querySelector('.ie-mute').addEventListener('click', toggleMute);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') skip(); });
+  addEventListener('wheel', function () { if (armed) skip(); }, { passive: true });
   addEventListener('mousemove', function (e) {
     tmx = (e.clientX / innerWidth - 0.5) * 2; tmy = (e.clientY / innerHeight - 0.5) * 2;
   }, { passive: true });
@@ -144,7 +145,8 @@
     return [W / 2 + r[0] * sc + mx * 10, H / 2 + r[1] * sc + my * 10, r[2], sc / Rr];
   }
 
-  function drawGlobe(tt) {
+  function drawGlobe(tt, dim) {
+    dim = dim === undefined ? 1 : dim;
     var ry = tt * 0.00042, rx = -0.30 + my * 0.10;
     R = (small ? 0.30 : 0.27) * Math.min(W, H) * (0.94 + tt / 9000);
     var cxp = W / 2 + mx * 10, cyp = H / 2 + my * 10;
@@ -171,7 +173,7 @@
         var pr = project(Math.cos(an) * rr, yy, Math.sin(an) * rr, ry, rx, R);
         a ? cx.lineTo(pr[0], pr[1]) : cx.moveTo(pr[0], pr[1]);
       }
-      cx.strokeStyle = 'rgba(46,230,200,.15)'; cx.stroke();
+      cx.strokeStyle = 'rgba(46,230,200,' + (0.15 * dim).toFixed(2) + ')'; cx.stroke();
     }
     for (var L = 0; L < 6; L++) {
       var lon = L * Math.PI / 6;
@@ -193,7 +195,7 @@
       var p = P[i], q = project(p.x, p.y, p.z, ry, rx, R);
       var depth = (1 - q[2]) / 2;                     /* 0 back .. 1 front */
       p.px = q[0]; p.py = q[1];
-      var al = p.a * (0.03 + Math.pow(depth, 2.1) * 1.0);
+      var al = p.a * (0.03 + Math.pow(depth, 2.1) * 1.0) * dim;
       cx.fillStyle = 'rgba(' + CY + ',' + al.toFixed(3) + ')';
       var s = p.s * (0.5 + depth * 1.5);
       cx.fillRect(q[0] - s / 2, q[1] - s / 2, s, s);
@@ -432,11 +434,138 @@
     metalSlab(e * 0.9);
   }
 
+  /* ---------- audio: synthesized, no files ---------- */
+  var AC = null, master = null, audioOn = true, fired = {};
+  function audioInit() {
+    if (AC) { if (AC.state === 'suspended') AC.resume(); return; }
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return;
+    try { AC = new C(); } catch (e) { AC = null; return; }
+    master = AC.createGain();
+    master.gain.value = audioOn ? 0.7 : 0;
+    master.connect(AC.destination);
+    if (AC.state === 'suspended') AC.resume();
+  }
+  function noiseBuf(dur) {
+    var n = Math.floor(AC.sampleRate * dur), b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    return b;
+  }
+  function whoosh(dur, g0) {
+    var s = AC.createBufferSource(); s.buffer = noiseBuf(dur);
+    var f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 520; f.Q.value = 0.7;
+    var g = AC.createGain(); g.gain.setValueAtTime(0.0001, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(g0, AC.currentTime + dur * 0.35);
+    g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + dur);
+    s.connect(f); f.connect(g); g.connect(master); s.start();
+  }
+  function impact() {
+    var o = AC.createOscillator(), g = AC.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(150, AC.currentTime);
+    o.frequency.exponentialRampToValueAtTime(42, AC.currentTime + 0.7);
+    g.gain.setValueAtTime(0.28, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + 0.9);
+    o.connect(g); g.connect(master); o.start(); o.stop(AC.currentTime + 0.95);
+    var s = AC.createBufferSource(); s.buffer = noiseBuf(0.25);
+    var f = AC.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 220; f.Q.value = 0.9;
+    var g2 = AC.createGain(); g2.gain.setValueAtTime(0.09, AC.currentTime);
+    g2.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + 0.3);
+    s.connect(f); f.connect(g2); g2.connect(master); s.start();
+  }
+  function shimmer() {
+    [1760, 2640, 3520].forEach(function (hz, i) {
+      var o = AC.createOscillator(), g = AC.createGain();
+      o.type = 'sine'; o.frequency.value = hz * (1 + i * 0.002);
+      g.gain.setValueAtTime(0.0001, AC.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.035 / (i + 1), AC.currentTime + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + 0.55 + i * 0.1);
+      o.connect(g); g.connect(master); o.start(); o.stop(AC.currentTime + 0.8);
+    });
+  }
+  function riser() {
+    var s = AC.createBufferSource(); s.buffer = noiseBuf(1.5);
+    var f = AC.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.4;
+    f.frequency.setValueAtTime(380, AC.currentTime);
+    f.frequency.exponentialRampToValueAtTime(2800, AC.currentTime + 1.4);
+    var g = AC.createGain(); g.gain.setValueAtTime(0.0001, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.05, AC.currentTime + 1.1);
+    g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + 1.5);
+    s.connect(f); f.connect(g); g.connect(master); s.start();
+  }
+  function settle() {
+    [110, 165].forEach(function (hz, i) {
+      var o = AC.createOscillator(), g = AC.createGain();
+      o.type = 'sine'; o.frequency.value = hz;
+      g.gain.setValueAtTime(0.0001, AC.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.06 / (i + 1), AC.currentTime + 0.25);
+      g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + 1.6);
+      o.connect(g); g.connect(master); o.start(); o.stop(AC.currentTime + 1.7);
+    });
+  }
+  function sfx(name) {
+    if (!AC || !audioOn) return;
+    try {
+      if (name === 'whoosh') whoosh(2.6, 0.05);
+      else if (name === 'impact') impact();
+      else if (name === 'shimmer') shimmer();
+      else if (name === 'riser') riser();
+      else if (name === 'settle') settle();
+    } catch (e) {}
+  }
+  function cue(name, at) {
+    if (!fired[name] && t >= at) { fired[name] = true; sfx(name); }
+  }
+
+  /* ---------- held state: wait for the first touch ---------- */
+  var armed = false, heldClock = 0;
+  function drawHeld(now) {
+    var tt = (now - heldStart) * 0.22;
+    drawGlobe(tt, 0.62);
+    var pr = 0.5 + 0.5 * Math.sin(now / 620);
+    cx.strokeStyle = 'rgba(' + CY + ',' + (0.10 + pr * 0.22).toFixed(3) + ')';
+    cx.lineWidth = 1.2;
+    cx.beginPath(); cx.arc(W / 2, H / 2, R * (1.16 + pr * 0.06), 0, 7); cx.stroke();
+  }
+  var heldStart = performance.now();
+
+  if (FIX !== null) {
+    var h0 = ov.querySelector('.ie-hint'), m0 = ov.querySelector('.ie-mute');
+    if (h0) h0.classList.add('gone');
+    if (m0) m0.classList.add('on');
+  }
+  function startRun() {
+    if (armed || done) return;
+    armed = true;
+    audioInit();
+    if (ov.querySelector('.ie-hint')) ov.querySelector('.ie-hint').classList.add('gone');
+    if (ov.querySelector('.ie-mute')) ov.querySelector('.ie-mute').classList.add('on');
+    start = null;
+    fired = {};
+    sfx('whoosh');
+  }
+  function toggleMute(e) {
+    if (e) { e.stopPropagation(); e.preventDefault(); }
+    audioOn = !audioOn;
+    if (master) master.gain.value = audioOn ? 0.7 : 0;
+    var b = ov.querySelector('.ie-mute');
+    if (b) { b.textContent = audioOn ? '♪' : '✕'; b.title = audioOn ? 'sound on' : 'muted'; }
+  }
+  ov.addEventListener('pointerdown', function (e) {
+    if (e.target && e.target.closest && e.target.closest('#ie-skip, .ie-mute')) return;
+    startRun();
+  });
+  addEventListener('keydown', function (e) {
+    if (!armed && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); startRun(); }
+  });
+
   function loop(now) {
     if (done) return;
-    t = FIX !== null ? FIX : (now - start) + T0;
     cx.clearRect(0, 0, W, H);
     mx += (tmx - mx) * 0.05; my += (tmy - my) * 0.05;
+    if (FIX === null && !armed) { drawHeld(now); requestAnimationFrame(loop); return; }
+    if (FIX === null && start === null) start = now;
+    t = FIX !== null ? FIX : (now - start) + T0;
+    if (FIX === null) { cue('impact', T.globe); cue('shimmer', T.text - 120); cue('riser', T.morph); cue('settle', T.burnEnd - 200); }
     if (FIX !== null && arcs.length === 0) {
       for (var q0 = 0; q0 < 5; q0++) { spawnArc(); arcs[arcs.length - 1].p = rnd(0.1, 0.9); }
     }
@@ -455,10 +584,16 @@
       drawMorph((t - T.morph) / (T.burn - T.morph));
       if (hudBL.textContent !== 'resolving identity…') hudBL.textContent = 'resolving identity…';
     } else {
-      drawBurn(clamp((t - T.burn) / (T.end - T.burn), 0, 1));
+      var bp = clamp((t - T.burn) / (T.burnEnd - T.burn), 0, 1);
+      var rise = clamp((t - T.burnEnd) / (T.rise - T.burnEnd), 0, 1);
+      cx.save();
+      cx.translate(0, -rise * 46);
+      var sc = 1 + rise * 0.05;
+      cx.translate(W / 2, H / 2); cx.scale(sc, sc); cx.translate(-W / 2, -H / 2);
+      drawBurn(bp);
+      cx.restore();
       if (hudBL.textContent !== 'identity resolved') hudBL.textContent = 'identity resolved';
     }
-    bar.style.width = clamp(t / T.end, 0, 1) * 100 + '%';
     if (FIX !== null) return;
     if (t >= T.end) { finish(); return; }
     requestAnimationFrame(loop);

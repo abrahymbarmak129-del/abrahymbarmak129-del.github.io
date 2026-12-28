@@ -12,7 +12,7 @@
 try{var _q=new URLSearchParams(location.search);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!_q.has('noanim')&&(!sessionStorage.getItem('ie_intro')||_q.has('intro'))){
   document.documentElement.classList.add('ie-intro-lock');
-  setTimeout(function(){document.documentElement.classList.remove('ie-intro-lock');document.documentElement.classList.add('ie-in')},7000);
+  setTimeout(function(){document.documentElement.classList.remove('ie-intro-lock');document.documentElement.classList.add('ie-in')},12000);
 }}catch(e){}</script>
 <style>
 :root{
