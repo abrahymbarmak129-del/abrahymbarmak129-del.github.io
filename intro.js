@@ -12,6 +12,13 @@ function ieBoot2D() {
   try { seen = sessionStorage.getItem('ie_intro') === '1'; } catch (e) {}
   var force = qs.has('intro');
   if (reduce || qs.has('noanim') || (seen && !force)) { document.documentElement.classList.add('ie-nointro'); return; }
+  /* never a second entrance: if the 3D one owns the page, leave it alone */
+  if (window.__IE3D_BOOTED) return;
+  if (window.__IE_ENTRANCE_MOUNTED) {
+    var stale = document.querySelectorAll('#ie-intro');
+    for (var si = 0; si < stale.length; si++) if (stale[si].parentNode) stale[si].parentNode.removeChild(stale[si]);
+  }
+  window.__IE_ENTRANCE_MOUNTED = '2d';
   window.__IE_2D_ACTIVE = true;
   try { sessionStorage.setItem('ie_intro', '1'); } catch (e) {}
 
