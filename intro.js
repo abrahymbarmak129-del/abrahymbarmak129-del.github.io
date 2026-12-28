@@ -119,6 +119,202 @@
   var ease = function (u) { return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
 
+  /* ---------- cinematic layer: grain, bloom, aberration, dust, debris ---------- */
+  var hasFilter = (function () {
+    try { var c = document.createElement('canvas').getContext('2d'); c.filter = 'blur(2px)'; return c.filter === 'blur(2px)'; }
+    catch (e) { return false; }
+  })();
+  var ABER = !small, ABER_S = small ? 0.28 : 0.32, frameNo = 0;
+  var noFilm = qs.has('nofilm'), noAber = qs.has('noaber'), noBloom = qs.has('nobloom');
+  var grainPat = null, EDGE = null, EDGEc = null;
+  var bA = null, bAc = null, bB = null, bBc = null;
+  var prx = null, prxc = null, abR = null, abRc = null, abBl = null, abBlc = null;
+  var motes = [], debris = [];
+
+  function buildGrain() {
+    var n = 128, c = document.createElement('canvas'); c.width = c.height = n;
+    var g = c.getContext('2d'), im = g.createImageData(n, n), d = im.data;
+    for (var i = 0; i < d.length; i += 4) {
+      var v = 128 + (Math.random() - 0.5) * 200;
+      d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255;
+    }
+    g.putImageData(im, 0, 0);
+    grainPat = cx.createPattern(c, 'repeat');
+  }
+  buildGrain();
+
+  function buildEdgeMask(w, h) {
+    if (!EDGE) EDGE = document.createElement('canvas');
+    EDGE.width = w; EDGE.height = h; EDGEc = EDGE.getContext('2d');
+    var g = EDGEc.createRadialGradient(w / 2, h / 2, Math.max(w, h) * 0.36, w / 2, h / 2, 0.5 * Math.sqrt(w * w + h * h));
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.45, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,1)');
+    EDGEc.clearRect(0, 0, w, h); EDGEc.fillStyle = g; EDGEc.fillRect(0, 0, w, h);
+  }
+
+  (function initMotes() {
+    var n = small ? 46 : 88;
+    for (var i = 0; i < n; i++) motes.push({
+      x: Math.random(), y: Math.random(), z: rnd(0.12, 1),
+      vx: rnd(-0.00008, 0.00008), vy: rnd(-0.00012, -0.00002),
+      r: rnd(0.45, 1.7), ph: rnd(0, 6.283), tw: rnd(0.0007, 0.0028)
+    });
+  })();
+
+  /* dust in the air: each mote dimmed by depth, now and then catching the light */
+  function drawDust(tt, dim) {
+    dim = dim === undefined ? 1 : dim;
+    var par = small ? 12 : 24;
+    for (var i = 0; i < motes.length; i++) {
+      var m = motes[i];
+      m.x += m.vx; m.y += m.vy;
+      if (m.y < -0.06) { m.y = 1.06; m.x = Math.random(); }
+      if (m.x < -0.06) m.x = 1.06; else if (m.x > 1.06) m.x = -0.06;
+      var x = m.x * W - mx * par * m.z, y = m.y * H - my * par * m.z * 0.6;
+      var s = m.r * (0.6 + m.z * 1.1), a = (0.07 + m.z * 0.22) * dim;
+      var tw = Math.sin(tt * m.tw + m.ph);
+      if (tw > 0.90) {
+        var ga = (tw - 0.90) / 0.10;
+        cx.fillStyle = 'rgba(216,255,248,' + (a * (0.6 + ga * 1.4)).toFixed(3) + ')';
+        cx.fillRect(x - s * 1.7, y - 0.35, s * 3.4, 0.7);
+        cx.fillRect(x - 0.35, y - s * 1.7, 0.7, s * 3.4);
+        cx.beginPath(); cx.arc(x, y, s * 0.5, 0, 7); cx.fill();
+      } else {
+        cx.fillStyle = 'rgba(176,214,232,' + a.toFixed(3) + ')';
+        cx.beginPath(); cx.arc(x, y, s * 0.5, 0, 7); cx.fill();
+      }
+    }
+  }
+
+  function spawnDebris(x, y, n, pow) {
+    for (var i = 0; i < n; i++) {
+      var an = Math.random() * 6.283, sp = rnd(0.45, 1) * pow;
+      debris.push({
+        x: x, y: y, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp - pow * 0.4,
+        r: rnd(0.8, 2.6), rot: Math.random() * 6.283, vr: rnd(-0.07, 0.07),
+        l: 1, lt: rnd(0.005, 0.014)
+      });
+    }
+  }
+  /* shards tumbling away, each with one lit edge */
+  function drawDebris() {
+    for (var i = debris.length - 1; i >= 0; i--) {
+      var d = debris[i];
+      d.vy += 0.055; d.vx *= 0.985; d.vy *= 0.99;
+      d.x += d.vx; d.y += d.vy; d.rot += d.vr; d.l -= d.lt;
+      if (d.l <= 0) { debris.splice(i, 1); continue; }
+      var lit = clamp(0.4 + Math.sin(d.rot * 3.1) * 0.45, 0.05, 1);
+      cx.save(); cx.translate(d.x, d.y); cx.rotate(d.rot);
+      cx.fillStyle = 'rgba(46,230,200,' + (d.l * 0.42).toFixed(3) + ')';
+      cx.fillRect(-d.r / 2, -d.r / 4, d.r, d.r / 2);
+      cx.fillStyle = 'rgba(228,255,250,' + (d.l * lit * 0.85).toFixed(3) + ')';
+      cx.fillRect(-d.r / 2, -d.r / 4, d.r, 0.6);
+      cx.restore();
+    }
+  }
+
+  /* edge-only chromatic fringe, taken from a downscaled snapshot of the frame */
+  function drawAberration() {
+    if (!ABER || noAber) return;
+    var w = Math.max(2, Math.round(W * ABER_S)), h = Math.max(2, Math.round(H * ABER_S));
+    if (!prx) {
+      prx = document.createElement('canvas'); prxc = prx.getContext('2d');
+      abR = document.createElement('canvas'); abRc = abR.getContext('2d');
+      abBl = document.createElement('canvas'); abBlc = abBl.getContext('2d');
+    }
+    var cs = [prx, abR, abBl];
+    for (var i = 0; i < 3; i++) if (cs[i].width !== w || cs[i].height !== h) { cs[i].width = w; cs[i].height = h; }
+    if (!EDGE || EDGE.width !== w || EDGE.height !== h) buildEdgeMask(w, h);
+    prxc.clearRect(0, 0, w, h);
+    prxc.drawImage(cv, 0, 0, cv.width, cv.height, 0, 0, w, h);
+    var pair = [[abRc, '#ff2b3d'], [abBlc, '#1e7bff']], d = 2;
+    for (var q = 0; q < 2; q++) {
+      var g = pair[q][0];
+      g.clearRect(0, 0, w, h);
+      g.drawImage(prx, 0, 0);
+      g.globalCompositeOperation = 'multiply';
+      g.fillStyle = pair[q][1]; g.fillRect(0, 0, w, h);
+      g.globalCompositeOperation = 'destination-in';
+      g.drawImage(EDGE, 0, 0);
+      g.globalCompositeOperation = 'source-over';
+    }
+    cx.save();
+    cx.globalCompositeOperation = 'lighter';
+    cx.globalAlpha = 0.13;
+    cx.drawImage(abR, -d * 1.5, 0, W, H);
+    cx.drawImage(abBl, d * 1.5, 0, W, H);
+    cx.restore();
+  }
+
+  /* film grain and a lens vignette, drawn last */
+  function drawFilm(alpha) {
+    if (noFilm) return;
+    frameNo++;
+    if (!grainPat) return;
+    if (small ? (frameNo % 3) : (frameNo & 1)) return;
+    cx.save();
+    var ox = (Math.random() * 128) | 0, oy = (Math.random() * 128) | 0;
+    cx.globalAlpha = alpha;
+    cx.globalCompositeOperation = 'overlay';
+    cx.translate(-ox, -oy);
+    cx.fillStyle = grainPat;
+    cx.fillRect(0, 0, W + 128, H + 128);
+    cx.restore();
+    var v = cx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.32, W / 2, H / 2, Math.max(W, H) * 0.78);
+    v.addColorStop(0, 'rgba(3,5,9,0)'); v.addColorStop(1, 'rgba(3,5,9,.40)');
+    cx.fillStyle = v; cx.fillRect(0, 0, W, H);
+  }
+
+  /* bloom + depth of field around the monogram: square the frame so only the hot metal glows */
+  function drawBloom() {
+    if (!glyph || !glyph.w || noBloom) return;
+    var pad2 = Math.max(glyph.w, glyph.h) * 0.12;
+    var bx = clamp(Math.round(W / 2 - glyph.w / 2 - pad2), 0, Math.max(0, W - 8));
+    var by = clamp(Math.round(H / 2 - glyph.h / 2 - pad2), 0, Math.max(0, H - 8));
+    var bw = Math.min(Math.round(glyph.w + pad2 * 2), W - bx), bh = Math.min(Math.round(glyph.h + pad2 * 2), H - by);
+    if (bw < 16 || bh < 16) return;
+    var sw2 = Math.max(4, Math.round(bw * 0.45)), sh2 = Math.max(4, Math.round(bh * 0.45));
+    if (!bA) {
+      bA = document.createElement('canvas'); bAc = bA.getContext('2d');
+      bB = document.createElement('canvas'); bBc = bB.getContext('2d');
+    }
+    if (bA.width !== sw2 || bA.height !== sh2) { bA.width = sw2; bA.height = sh2; bB.width = sw2; bB.height = sh2; }
+    bAc.clearRect(0, 0, sw2, sh2);
+    bAc.drawImage(cv, bx * DPR, by * DPR, bw * DPR, bh * DPR, 0, 0, sw2, sh2);
+    bAc.globalCompositeOperation = 'multiply';
+    bAc.drawImage(bA, 0, 0);
+    bAc.drawImage(bA, 0, 0);          /* twice: only the hot metal blooms, the dark metal stays dark */
+    bAc.globalCompositeOperation = 'source-over';
+    bBc.clearRect(0, 0, sw2, sh2);
+    if (hasFilter) bBc.filter = 'blur(' + (small ? 2.0 : 3.0) + 'px)';
+    bBc.drawImage(bA, 0, 0);
+    bBc.filter = 'none';
+    /* fade the box edges: a bloom must never show its own rectangle */
+    var fw = Math.max(4, Math.round(sw2 * 0.18)), fh = Math.max(4, Math.round(sh2 * 0.18));
+    bBc.globalCompositeOperation = 'destination-in';
+    var fL = bBc.createLinearGradient(0, 0, fw, 0);
+    fL.addColorStop(0, 'rgba(0,0,0,0)'); fL.addColorStop(1, 'rgba(0,0,0,1)');
+    bBc.fillStyle = fL; bBc.fillRect(0, 0, fw, sh2);
+    var fR = bBc.createLinearGradient(sw2 - fw, 0, sw2, 0);
+    fR.addColorStop(0, 'rgba(0,0,0,1)'); fR.addColorStop(1, 'rgba(0,0,0,0)');
+    bBc.fillStyle = fR; bBc.fillRect(sw2 - fw, 0, fw, sh2);
+    var fT = bBc.createLinearGradient(0, 0, 0, fh);
+    fT.addColorStop(0, 'rgba(0,0,0,0)'); fT.addColorStop(1, 'rgba(0,0,0,1)');
+    bBc.fillStyle = fT; bBc.fillRect(0, 0, sw2, fh);
+    var fB = bBc.createLinearGradient(0, sh2 - fh, 0, sh2);
+    fB.addColorStop(0, 'rgba(0,0,0,1)'); fB.addColorStop(1, 'rgba(0,0,0,0)');
+    bBc.fillStyle = fB; bBc.fillRect(0, sh2 - fh, sw2, fh);
+    bBc.globalCompositeOperation = 'source-over';
+    cx.save();
+    cx.globalCompositeOperation = 'lighter';
+    cx.globalAlpha = 0.17;
+    cx.drawImage(bB, bx, by, bw, bh);
+    if (!small) {
+      cx.globalAlpha = 0.07;
+      cx.drawImage(bB, bx - bw * 0.05, by - bh * 0.05, bw * 1.1, bh * 1.1);
+    }
+    cx.restore();
+  }
+
   var FIX = qs.has('introat') ? parseFloat(qs.get('introat')) : null;
   var T0 = qs.has('introst') ? parseFloat(qs.get('introst')) : 0;
   var hudBL = ov.querySelector('.ie-bl'), hudAL = ov.querySelector('.ie-alert');
@@ -141,7 +337,8 @@
   function project(x, y, z, ry, rx, Rr) {
     var r = rot({ x: x, y: y, z: z }, ry, rx);
     var f = 2.1, sc = Rr * (f / (f + r[2]));
-    return [W / 2 + r[0] * sc + mx * 10, H / 2 + r[1] * sc + my * 10, r[2], sc / Rr];
+    var par = 10 + r[2] * 4.5;                 /* depth-scaled parallax: nearer points travel further */
+    return [W / 2 + r[0] * sc + mx * par, H / 2 + r[1] * sc + my * par, r[2], sc / Rr, r[0], r[1]];
   }
 
   function drawGlobe(tt, dim) {
@@ -194,10 +391,16 @@
       var p = P[i], q = project(p.x, p.y, p.z, ry, rx, R);
       var depth = (1 - q[2]) / 2;                     /* 0 back .. 1 front */
       p.px = q[0]; p.py = q[1];
-      var al = p.a * (0.03 + Math.pow(depth, 2.1) * 1.0) * dim;
+      /* key light upper left: brightness falls away across the terminator */
+      var lit = clamp(0.42 + 0.62 * (-q[4] * 0.42 - q[5] * 0.55 + q[2] * 0.72), 0.10, 1.25);
+      var al = p.a * (0.03 + Math.pow(depth, 2.1) * 1.0) * dim * lit;
       cx.fillStyle = 'rgba(' + CY + ',' + al.toFixed(3) + ')';
       var s = p.s * (0.5 + depth * 1.5);
       cx.fillRect(q[0] - s / 2, q[1] - s / 2, s, s);
+      if (lit > 1.0 && depth > 0.7) {                 /* specular glints on the lit shoulder */
+        cx.fillStyle = 'rgba(226,255,250,' + ((lit - 1) * 0.5 * dim).toFixed(3) + ')';
+        cx.fillRect(q[0] - s * 0.3, q[1] - s * 0.3, s * 0.6, s * 0.6);
+      }
     }
 
     /* shield ring at the core */
@@ -255,16 +458,30 @@
   function drawCollapse(u) {
     var e = ease(clamp(u, 0, 1));
     var cxp = W / 2 + mx * 10, cyp = H / 2 + my * 10;
+    if (u > 0.02 && !fired.collapseDebris) {
+      fired.collapseDebris = true;
+      spawnDebris(cxp, cyp, small ? 12 : 24, 3.0);
+    }
+    /* motion blur: the particles smear as they accelerate inward */
+    cx.strokeStyle = 'rgba(' + CY + ',' + (0.32 * (1 - e) + 0.05).toFixed(3) + ')';
+    cx.lineWidth = 1.15; cx.lineCap = 'round'; cx.beginPath();
     for (var i = 0; i < P.length; i++) {
       var p = P[i];
       var sw = (1 - e) * 0.6;
-      p.px += (cxp - p.px) * (0.10 + e * 0.55);
-      p.py += (cyp - p.py) * (0.10 + e * 0.55);
-      p.px += Math.sin(t / 90 + i) * sw;
-      cx.fillStyle = 'rgba(' + CY + ',' + (p.a * (0.9 - e * 0.55)).toFixed(3) + ')';
-      var s2 = p.s * (1 - e * 0.35);
-      cx.fillRect(p.px - s2 / 2, p.py - s2 / 2, s2, s2);
+      var nx = p.px + (cxp - p.px) * (0.10 + e * 0.55) + Math.sin(t / 90 + i) * sw;
+      var ny = p.py + (cyp - p.py) * (0.10 + e * 0.55);
+      var dx = nx - p.px, dy = ny - p.py;
+      if (dx * dx + dy * dy > 7) { cx.moveTo(p.px, p.py); cx.lineTo(nx, ny); }
+      p.px = nx; p.py = ny;
     }
+    cx.stroke();
+    for (var i2 = 0; i2 < P.length; i2++) {
+      var p2 = P[i2];
+      cx.fillStyle = 'rgba(' + CY + ',' + (p2.a * (0.9 - e * 0.55)).toFixed(3) + ')';
+      var s2 = p2.s * (1 - e * 0.35);
+      cx.fillRect(p2.px - s2 / 2, p2.py - s2 / 2, s2, s2);
+    }
+    drawDebris();
     /* shockwave ring + tight core flash */
     cx.strokeStyle = 'rgba(' + CY + ',' + (0.75 * Math.pow(1 - e, 1.4)).toFixed(2) + ')';
     cx.lineWidth = 2.4; cx.beginPath(); cx.arc(cxp, cyp, R * (0.3 + 1.15 * e), 0, 7); cx.stroke();
@@ -289,15 +506,23 @@
     g.addColorStop(1, 'rgba(46,230,200,0)');
     cx.fillStyle = g; cx.fillRect(0, 0, W, H);
 
+    cx.strokeStyle = 'rgba(' + CY + ',.20)'; cx.lineWidth = 1; cx.lineCap = 'round'; cx.beginPath();
     for (var i = 0; i < P.length; i++) {
       var p = P[i];
       var d = clamp((u - p.d) / 0.5, 0, 1), ee = ease(d);
-      p.px = cxp + (p.tx - cxp) * ee;
-      p.py = cyp + (p.ty - cyp) * ee;
-      var al = p.a * (0.35 + ee * 0.65);
+      var nx = cxp + (p.tx - cxp) * ee, ny = cyp + (p.ty - cyp) * ee;
+      var dx = nx - p.px, dy = ny - p.py;
+      if (ee > 0.02 && ee < 0.97 && dx * dx + dy * dy > 10) { cx.moveTo(p.px, p.py); cx.lineTo(nx, ny); }
+      p.px = nx; p.py = ny;
+    }
+    cx.stroke();
+    for (var i2 = 0; i2 < P.length; i2++) {
+      var p2 = P[i2];
+      var d2 = clamp((u - p2.d) / 0.5, 0, 1), ee2 = ease(d2);
+      var al = p2.a * (0.35 + ee2 * 0.65);
       cx.fillStyle = 'rgba(' + CY + ',' + al.toFixed(3) + ')';
-      var s = p.s * (1 + (1 - ee) * 0.6);
-      cx.fillRect(p.px - s / 2, p.py - s / 2, s, s);
+      var s = p2.s * (1 + (1 - ee2) * 0.6);
+      cx.fillRect(p2.px - s / 2, p2.py - s / 2, s, s);
     }
     /* solid metallic monogram under the particles */
     if (glyph.size) {
@@ -331,7 +556,32 @@
       cx.lineWidth = 1;
       cx.strokeStyle = 'rgba(220,255,250,' + (0.28 * e).toFixed(3) + ')';
       cx.strokeText(MONO, W / 2 + mx * 10, H / 2 + my * 10 + 6 * glyph.scale);
+      /* specular highlight travelling across the metal */
+      var hs = clamp((u - 0.12) / 1.05, 0, 1);
+      var hx = glyph.ox - glyph.w * 0.3 + hs * glyph.w * 1.6;
+      var bw2 = glyph.w * 0.075;
+      var band = cx.createLinearGradient(hx - bw2, glyph.oy, hx + bw2, glyph.oy + glyph.h * 0.5);
+      band.addColorStop(0.00, 'rgba(255,255,255,0)');
+      band.addColorStop(0.34, 'rgba(214,255,247,' + (0.05 * e).toFixed(3) + ')');
+      band.addColorStop(0.47, 'rgba(226,255,250,' + (0.18 * e).toFixed(3) + ')');
+      band.addColorStop(0.52, 'rgba(255,255,255,' + (0.30 * e).toFixed(3) + ')');
+      band.addColorStop(0.58, 'rgba(226,255,250,' + (0.20 * e).toFixed(3) + ')');
+      band.addColorStop(0.72, 'rgba(214,255,247,' + (0.04 * e).toFixed(3) + ')');
+      band.addColorStop(1.00, 'rgba(190,255,244,0)');
+      cx.globalCompositeOperation = 'lighter';
+      cx.fillStyle = band;
+      cx.fillText(MONO, W / 2 + mx * 10, H / 2 + my * 10 + 6 * glyph.scale);
+      cx.globalCompositeOperation = 'source-over';
       cx.restore();
+    }
+    /* film bloom, then a falloff so the monogram sits in the light rather than on the screen */
+    drawBloom();
+    if (e > 0.05) {
+      var fall = cx.createRadialGradient(W / 2, H / 2, Math.min(glyph.w, glyph.h) * 0.34,
+        W / 2, H / 2, Math.max(glyph.w, glyph.h) * 0.94);
+      fall.addColorStop(0, 'rgba(3,6,10,0)');
+      fall.addColorStop(1, 'rgba(3,6,10,' + (0.34 * e).toFixed(3) + ')');
+      cx.fillStyle = fall; cx.fillRect(0, 0, W, H);
     }
     /* a thin scan line crossing the monogram */
     if (u > 0.35) {
@@ -417,6 +667,11 @@
       var c3 = edge[(Math.random() * edge.length) | 0];
       sparks.push({ x: PRECT.x + c3.x, y: PRECT.y + c3.y, vx: rnd(-0.5, 0.5), vy: rnd(-2.4, -0.6), l: 1 });
     }
+    if (edge.length && Math.random() < 0.30) {
+      var c4 = edge[(Math.random() * edge.length) | 0];
+      spawnDebris(PRECT.x + c4.x, PRECT.y + c4.y, small ? 1 : 2, 1.1);
+    }
+    drawDebris();
     for (var z = sparks.length - 1; z >= 0; z--) {
       var S = sparks[z]; S.x += S.vx; S.y += S.vy; S.l -= 0.012;
       cx.fillStyle = 'rgba(46,230,200,' + Math.max(0, S.l * 0.9) + ')';
@@ -475,8 +730,14 @@
     for (var j = 0; j < P.length; j++) {
       var p = P[j];
       var bx = p.mx === undefined ? cxp : p.mx, by = p.my === undefined ? cyp : p.my;
+      var opx = p.px, opy = p.py;
       p.px = p.px + (bx - p.px) * (0.02 + e * 0.12);
       p.py = p.py + (by - p.py) * (0.02 + e * 0.12);
+      var dx = p.px - opx, dy = p.py - opy;
+      if (dx * dx + dy * dy > 8) {
+        cx.strokeStyle = 'rgba(' + CY + ',.18)'; cx.lineWidth = 1; cx.lineCap = 'round';
+        cx.beginPath(); cx.moveTo(opx, opy); cx.lineTo(p.px, p.py); cx.stroke();
+      }
       cx.fillStyle = 'rgba(' + CY + ',' + (p.a * (0.85 - e * 0.6)).toFixed(3) + ')';
       cx.fillRect(p.px - p.s / 2, p.py - p.s / 2, p.s, p.s);
     }
@@ -618,19 +879,44 @@
     if (!armed && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); startRun(); }
   });
 
+  var lastNow = 0, seeded = false;
+  if (qs.has('autoplay')) setTimeout(function () { startRun(); }, 60);
   function loop(now) {
     if (done) return;
+    var dtf = lastNow ? clamp((now - lastNow) / 16.667, 0.25, 3) : 1;
+    lastNow = now;
     cx.clearRect(0, 0, W, H);
-    mx += (tmx - mx) * 0.05; my += (tmy - my) * 0.05;
-    if (FIX === null && !armed) { drawHeld(now); requestAnimationFrame(loop); return; }
+    /* frame-rate independent damping, so the parallax eases the same on every screen */
+    var kk = 1 - Math.pow(1 - 0.06, dtf);
+    mx += (tmx - mx) * kk; my += (tmy - my) * kk;
+    if (FIX === null && !armed) {
+      drawDust(now * 0.22, 0.7);
+      drawHeld(now);
+      drawFilm(0.05);
+      requestAnimationFrame(loop); return;
+    }
     if (FIX === null && start === null) start = now;
     t = FIX !== null ? FIX : (now - start) + T0;
     if (FIX === null) { cue('impact', T.globe); cue('shimmer', T.text - 120); cue('riser', T.morph); cue('settle', T.burnEnd - 200); }
     boom('impact', T.globe, 13); boom('lock', T.text - 60, 9); boom('morph', T.morph, 7); boom('end', T.burnEnd, 4);
-    if (shake > 0.4) { cx.save(); cx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake); }
-    shake *= 0.86;
+    cx.save();
+    /* a slow handheld drift, then the impact as a decaying oscillation rather than jitter */
+    var driftX = Math.sin(t * 0.00043) * 2.4 + Math.sin(t * 0.00017) * 1.5;
+    var driftY = Math.cos(t * 0.00037) * 1.8 + Math.sin(t * 0.00011) * 1.1;
+    if (shake > 0.35) {
+      driftX += Math.sin(t * 0.052) * shake + Math.sin(t * 0.019) * shake * 0.45;
+      driftY += Math.cos(t * 0.044) * shake * 0.85 + Math.cos(t * 0.013) * shake * 0.35;
+    }
+    cx.translate(driftX, driftY);
+    shake *= Math.pow(0.86, dtf);
+    drawDust(t * 0.9, 1);
     if (FIX !== null && arcs.length === 0) {
       for (var q0 = 0; q0 < 5; q0++) { spawnArc(); arcs[arcs.length - 1].p = rnd(0.1, 0.9); }
+    }
+    if (FIX !== null && !seeded && t >= T.collapse) {
+      seeded = true;
+      var sxp = W / 2 + mx * 10, syp = H / 2 + my * 10;
+      for (var s3 = 0; s3 < P.length; s3++) { P[s3].px = sxp + rnd(-3, 3); P[s3].py = syp + rnd(-3, 3); }
     }
     if (t < T.globe) {
       drawGlobe(t);
@@ -672,7 +958,9 @@
       vgg.addColorStop(1, 'rgba(255,40,40,' + (0.16 + 0.05 * Math.sin(t / 160)).toFixed(3) + ')');
       cx.fillStyle = vgg; cx.fillRect(0, 0, W, H);
     }
-    if (shake > 0.4 || true) cx.restore();
+    cx.restore();
+    if (!(frameNo & 1)) drawAberration();
+    drawFilm(0.05);
     if (FIX !== null) return;
     if (t >= T.end) { finish(); return; }
     requestAnimationFrame(loop);
