@@ -3,12 +3,13 @@
    and a single-mount guard. Force replay with ?intro=1, freeze with ?t=<sec>. */
 (function () {
   'use strict';
+  try {
   var qs = new URLSearchParams(location.search);
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var seen = false;
   try { seen = sessionStorage.getItem('ie2') === '1'; } catch (e) {}
   var force = qs.has('intro');
-  if (reduce || qs.has('noanim') || (seen && !force)) { document.documentElement.classList.remove('ie2-lock'); document.documentElement.classList.add('ie2-in'); return; }
+  if (reduce || qs.has('noanim')) { document.documentElement.classList.remove('ie2-lock'); document.documentElement.classList.add('ie2-in'); return; }
   if (window.__ie2 || document.getElementById('ie2')) return;   /* exactly one entrance */
   window.__ie2 = 1;
   try { sessionStorage.setItem('ie2', '1'); } catch (e) {}
@@ -47,7 +48,6 @@
           '<div class="ie2-stat"><b data-n="0">0</b><span>false bans</span></div>',
         '</div>',
         '<div class="ie2-credit">night lights &middot; nasa black marble</div>',
-        '<div class="ie2-gate"><div class="in"><div class="t">tap to enter</div><div class="ar">&#1575;&#1590;&#1594;&#1591; &#1604;&#1604;&#1583;&#1582;&#1608;&#1604;</div><div class="ln"></div></div></div>',
         '<div class="ie2-light">',
           '<svg class="ie2-relief" preserveAspectRatio="none" viewBox="0 0 100 100"><filter id="ie2r" x="-10%" y="-10%" width="120%" height="120%">',
             '<feTurbulence type="fractalNoise" baseFrequency="0.0032 0.0048" numOctaves="3" seed="9" result="n"/>',
@@ -71,6 +71,7 @@
           '<button class="ie2-enter" type="button">Enter site <i>&#8594;</i></button>',
         '</div>',
         '<div class="ie2-flash"></div>',
+        '<div class="ie2-hint">tap for sound</div>',
         '<button class="ie2-mute" type="button" aria-label="sound">&#9834; on</button>',
         '<div class="ie2-skip">tap or press esc to skip</div>',
       '</div>',
@@ -83,7 +84,7 @@
   if (document.body) mount(); else addEventListener('DOMContentLoaded', mount, { once: true });
 
   var view = ov.querySelector('.ie2-view'), earth = ov.querySelector('.ie2-earth'),
-      light = ov.querySelector('.ie2-light'), gate = ov.querySelector('.ie2-gate'),
+      light = ov.querySelector('.ie2-light'), hint = ov.querySelector('.ie2-hint'),
       flash = ov.querySelector('.ie2-flash'), mute = ov.querySelector('.ie2-mute'),
       sky = ov.querySelector('.ie2-sky'), stats = ov.querySelector('.ie2-stats'),
       skip = ov.querySelector('.ie2-skip'), enter = ov.querySelector('.ie2-enter');
@@ -98,6 +99,7 @@
     if (muted) return;
     var Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
     try { AC = new Ctx(); } catch (e) { return; }
+    if (AC.state === 'suspended' && AC.resume) { try { AC.resume(); } catch (e3) {} }
     master = AC.createGain(); master.gain.value = 0.9; master.connect(AC.destination);
     padGain = AC.createGain(); padGain.gain.value = 0; padGain.connect(master);
     var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420; lp.connect(padGain);
@@ -290,7 +292,7 @@
   }
 
   /* ---------- timeline ---------- */
-  var t0 = 0, running = false, stage = 'gate', finished = false, raf = 0;
+  var t0 = 0, running = false, stage = 'earth', finished = false, raf = 0;
   function toWipe() {
     stage = 'wipe';
     earth.classList.add('fade');
@@ -330,31 +332,45 @@
   function start() {
     if (running) return;
     running = true;
-    gate.classList.add('gone');
     ov.querySelector('.ie2-sky').classList.add('on');
     ov.querySelector('.ie2-stats').classList.add('on');
     mute.classList.add('on');
-    audioStart();
-    blip('lowpass', 1.4, 900, 160, 0.1, 0);
+    if (hint && !muted) hint.classList.add('on');
     t0 = performance.now() - (FIX !== null ? FIX : 0);
     if (FIX !== null) { if (FIX >= T.earth) toWipe(); if (FIX >= T.wipe) toLight(); if (STILL) flash.style.opacity = '0'; }
     raf = requestAnimationFrame(tick);
   }
-  function gateTap() { if (stage === 'gate') start(); }
-  ov.addEventListener('pointerdown', gateTap, { passive: true });
-  ov.addEventListener('touchstart', gateTap, { passive: true });
-  ov.addEventListener('click', gateTap);
-  gate.addEventListener('pointerdown', gateTap, { passive: true });
-  gate.addEventListener('touchstart', gateTap, { passive: true });
-  gate.addEventListener('click', gateTap);
+  /* audio can only start inside a user gesture: unlock on the first touch
+     anywhere on the page. The entrance itself never waits for it. */
+  var unlocked = false;
+  function unlockAudio() {
+    if (unlocked) return;
+    unlocked = true;
+    if (hint) hint.classList.add('off');
+    if (muted) return;
+    audioStart();
+    blip('lowpass', 1.4, 900, 160, 0.1, 0);
+  }
+  addEventListener('pointerdown', unlockAudio, { capture: true, passive: true });
+  addEventListener('touchstart', unlockAudio, { capture: true, passive: true });
+  addEventListener('keydown', unlockAudio, { capture: true });
   addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') { if (stage === 'gate') start(); else handover(); }
+    if (e.key === 'Enter' || e.key === ' ') handover();
     if (e.key === 'Escape') handover();
   });
   enter.addEventListener('click', function (e) { e.stopPropagation(); handover(); });
   addEventListener('wheel', function () { if (stage !== 'gate') handover(); }, { passive: true });
-  addEventListener('touchmove', function () { if (stage !== 'gate') handover(); }, { passive: true });
-  addEventListener('click', function (e) { if (stage === 'light' && !e.target.closest('.ie2-mute')) handover(); });
+  addEventListener('touchmove', function () { if (stage !== 'gate' && performance.now() - t0 > 1800) handover(); }, { passive: true });
+  addEventListener('click', function (e) { if (stage === 'light' && e.target.closest && !e.target.closest('.ie2-mute') && !e.target.closest('.ie2-enter')) handover(); });
   document.documentElement.classList.add('ie2-lock');
-  if (qs.has('auto')) { setTimeout(start, 250); }
+  start();
+  } catch (err) {
+    /* never leave a dead screen: drop the overlay and show the site */
+    try {
+      var o = document.getElementById('ie2');
+      if (o && o.parentNode) o.parentNode.removeChild(o);
+      document.documentElement.classList.remove('ie2-lock');
+      document.documentElement.classList.add('ie2-in');
+    } catch (e2) {}
+  }
 })();
