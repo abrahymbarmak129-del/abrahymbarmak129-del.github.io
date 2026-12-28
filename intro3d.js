@@ -2,9 +2,9 @@
    Same contract as the 2D entrance: gate on first touch (so audio is allowed),
    mute toggle, HUD, portrait burn, hero hand-off.
    Falls back to intro.js when WebGL is missing, on ?classic=1, or if it throws. */
-import * as THREE from './vendor/three.module.min.js';
-import { FontLoader } from './vendor/FontLoader.js';
-import { TextGeometry } from './vendor/TextGeometry.js';
+import * as THREE from './vendor/three.module.min.js?v=4';
+import { FontLoader } from './vendor/FontLoader.js?v=4';
+import { TextGeometry } from './vendor/TextGeometry.js?v=4';
 
 const qs = new URLSearchParams(location.search);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -39,21 +39,37 @@ function boot() {
     '<div class="ie-hud ie-bl">establishing link…</div>' +
     '<div class="ie-hint"><span>tap to enter</span><b>اضغط للدخول</b></div>' +
     '<button class="ie-mute" type="button" title="sound" aria-label="sound">♪</button>';
+  /* one entrance, ever: if anything already put an overlay on the page, it owns it */
+  if (window.__IE_ENTRANCE_MOUNTED || document.querySelector('#ie-intro')) return;
   document.documentElement.classList.add('ie-intro-lock');
-  function mount() { document.body.appendChild(ov); ov.setAttribute('data-live', '1'); }
-  if (document.body) mount(); else addEventListener('DOMContentLoaded', mount, { once: true });
+  let mounted = false;
+  function mount() {
+    if (mounted) return;
+    mounted = true;
+    window.__IE_ENTRANCE_MOUNTED = '3d';
+    if (document.body) document.body.appendChild(ov); else addEventListener('DOMContentLoaded', () => document.body.appendChild(ov), { once: true });
+    ov.setAttribute('data-live', '1');
+  }
 
   const glCanvas = ov.querySelector('.ie-gl');
   const burnCanvas = ov.querySelector('.ie-burn');
   const bctx = burnCanvas.getContext('2d');
   const hudBL = ov.querySelector('.ie-bl'), hudAL = ov.querySelector('.ie-alert');
 
-  /* ---------- renderer ---------- */
-  const renderer = new THREE.WebGLRenderer({
-    canvas: glCanvas, antialias: !small, powerPreference: 'high-performance',
-    alpha: false, stencil: false, depth: true
-  });
+  /* ---------- renderer (before anything is mounted: if this fails, nothing is left on the page) ---------- */
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas: glCanvas, antialias: !small, powerPreference: 'high-performance',
+      alpha: false, stencil: false, depth: true
+    });
+  } catch (e) {
+    document.documentElement.classList.remove('ie-intro-lock');
+    window.__IE3D_ABORT = true;
+    return;
+  }
   window.__IE3D_BOOTED = true;
+  mount();
   renderer.setPixelRatio(DPR);
   renderer.setSize(W, H, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -64,7 +80,7 @@ function boot() {
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x05070c);
-  scene.fog = new THREE.FogExp2(0x05070c, 0.019);
+  scene.fog = new THREE.FogExp2(0x05070c, 0.024);
 
   const camera = new THREE.PerspectiveCamera(46, W / H, 0.1, 400);
   camera.position.set(0, 3.4, 18);
@@ -176,21 +192,15 @@ function boot() {
   slotMesh.instanceColor.needsUpdate = true;
   world.add(slotMesh);
 
-  /* overhead light bars marching down the hall */
-  const barGeo = new THREE.BoxGeometry(1.5, 0.05, 0.22);
-  const barMat = new THREE.MeshBasicMaterial({ color: 0x9fe8dd });
-  const BARS = [];
-  for (let z = 20; z > -100; z -= 9) { if (Math.abs(z - MONO_Z) < 13) continue; BARS.push(z); }
-  const barMesh = new THREE.InstancedMesh(barGeo, barMat, BARS.length);
-  BARS.forEach((z, i) => {
-    dummy.position.set(0, 7.6, z);
-    dummy.rotation.set(0, 0, 0);
-    dummy.scale.set(1, 1, 1);
-    dummy.updateMatrix();
-    barMesh.setMatrixAt(i, dummy.matrix);
+  /* the hall has a ceiling: structure instead of floating UI bars, and a real sense of enclosure */
+  const ceilMat = new THREE.MeshStandardMaterial({
+    map: gridTex, color: 0x04090d, metalness: 0.3, roughness: 0.8,
+    emissive: 0x0a2622, emissiveMap: gridTex, emissiveIntensity: 0.30, side: THREE.DoubleSide
   });
-  barMesh.instanceMatrix.needsUpdate = true;
-  world.add(barMesh);
+  const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(90, 260), ceilMat);
+  ceiling.rotation.x = Math.PI / 2;
+  ceiling.position.set(0, 9.2, -50);
+  world.add(ceiling);
 
   /* skyline further out: dark towers in the fog */
   const towerGeo = new THREE.BoxGeometry(1, 1, 1);
@@ -365,7 +375,7 @@ function boot() {
     return out;
   }
 
-  new FontLoader().load('./vendor/helvetiker_bold.typeface.json', f => { try { buildMonogram(f); } catch (e) {} });
+  new FontLoader().load('./vendor/helvetiker_bold.typeface.json?v=4', f => { try { buildMonogram(f); } catch (e) {} });
 
   /* ---------- particle globe ---------- */
   const GN = small ? 1000 : 1700;

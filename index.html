@@ -7,9 +7,15 @@
 <meta name="description" content="Ibrahim Essam El-Sayed Gaballah — at Innovation University, interested in cybersecurity, AI and software. Builder of Thertix, a live AI-assisted defense platform.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="intro.css">
+<link rel="stylesheet" href="intro.css?v=4">
 <script>/* entrance lock set before first paint so the hero never flashes in first */
 try{var _q=new URLSearchParams(location.search);
+/* which entrance runs: real WebGL, or the 2D canvas fallback */
+window.__IE_MODE='2d';
+if(!_q.has('classic')){
+  try{var _c=document.createElement('canvas'),_g=_c.getContext('webgl2')||_c.getContext('webgl');
+    if(_g){window.__IE_MODE='3d';var _x=_g.getExtension('WEBGL_lose_context');if(_x)_x.loseContext();}}catch(_e){}
+}
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!_q.has('noanim')&&(!sessionStorage.getItem('ie_intro')||_q.has('intro'))){
   document.documentElement.classList.add('ie-intro-lock');
   setTimeout(function(){var o=document.getElementById('ie-intro');if(o&&o.getAttribute('data-live')==='1')return;document.documentElement.classList.remove('ie-intro-lock');document.documentElement.classList.add('ie-in')},12000);
@@ -559,6 +565,7 @@ async function pull(){
 pull();setInterval(pull,12000);
 renderProjects(); renderCerts();
 </script>
-<script src="intro.js" defer></script>
+<script type="module" src="intro3d.js?v=4"></script>
+<script src="intro.js?v=4" defer></script>
 </body>
 </html>
