@@ -156,11 +156,6 @@ function boot() {
     return rt.texture;
   })();
 
-  /* a real reflection probe at the monogram: the metal reflects the hall itself, not a painted gradient */
-  const cubeRT = new THREE.WebGLCubeRenderTarget(256, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
-  const cubeCam = new THREE.CubeCamera(0.5, 220, cubeRT);
-  cubeCam.position.set(0, 4.6, -31);
-
   /* ---------- world: floor, racks, skyline, LEDs ---------- */
   const world = new THREE.Group(); scene.add(world);
   const MONO_Z = -34, MONO_Y = 4.6;
@@ -362,8 +357,8 @@ function boot() {
     monoHeightNatural = geo.boundingBox.max.y - geo.boundingBox.min.y;
 
     monoMat = new THREE.MeshPhysicalMaterial({
-      color: 0xe9eff3, metalness: 1.0, roughness: 0.022, clearcoat: 1, clearcoatRoughness: 0.01,
-      envMap: envChrome, envMapIntensity: 1.0, emissive: new THREE.Color(0x000000), emissiveIntensity: 0.0,
+      color: 0x4a545c, metalness: 1.0, roughness: 0.08, clearcoat: 0.6, clearcoatRoughness: 0.06,
+      envMap: envChrome, envMapIntensity: 1.5, emissive: new THREE.Color(0x000000), emissiveIntensity: 0.0,
       transparent: true, opacity: 0
     });
     mono = new THREE.Mesh(geo, monoMat);
@@ -383,17 +378,6 @@ function boot() {
       monoMirror.material.depthWrite = false;
       monoGroup.add(monoMirror);
     }
-
-    /* bake the hall into the probe once: from here the chrome reflects the real racks and lights */
-    try {
-      monoGroup.visible = false;
-      cubeCam.position.set(0, MONO_Y, MONO_Z + 2);
-      cubeCam.update(renderer, scene);
-      monoGroup.visible = true;
-      monoMat.envMap = cubeRT.texture;
-      monoMat.envMapIntensity = 2.8;
-      monoMat.needsUpdate = true;
-    } catch (e) { monoGroup.visible = true; }
 
     monoGeo = geo;
     monoNaturalW = monoGeo.boundingBox.max.x - monoGeo.boundingBox.min.x;
