@@ -11,7 +11,7 @@
   color:rgba(139,163,199,.8);border:1px solid rgba(18,32,51,.9);border-radius:8px;padding:8px 16px;
   cursor:pointer;font:11px/1 'IBM Plex Mono',monospace;letter-spacing:.22em;text-transform:uppercase;
   transition:.2s}
-#ie-intro .ie-hint{position:absolute;left:0;right:0;bottom:15%;text-align:center;pointer-events:none;
+#ie-intro .ie-hint{position:absolute;left:0;right:0;bottom:9%;text-align:center;pointer-events:none;
   font:11px/1.9 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.32em;text-transform:uppercase;
   color:rgba(139,163,199,.8);animation:ieHint 3.4s ease-in-out infinite;transition:opacity .6s}
 #ie-intro .ie-hint b{display:block;font-family:Cairo,'Segoe UI',sans-serif;font-size:15px;font-weight:600;
@@ -23,7 +23,7 @@
   cursor:pointer;font:12px/1 'IBM Plex Mono',monospace;opacity:0;pointer-events:none;transition:.3s}
 #ie-intro .ie-mute.on{opacity:1;pointer-events:auto}
 #ie-intro .ie-mute:hover{color:#2ee6c8;border-color:#2ee6c8}
-@media (max-width:640px){#ie-intro .ie-mute{right:92px;bottom:16px}}
+@media (max-width:640px){#ie-intro .ie-mute{right:92px;bottom:16px}#ie-intro .ie-hint{bottom:14%}}
 #ie-skip:hover{color:#2ee6c8;border-color:#2ee6c8;box-shadow:0 0 20px rgba(46,230,200,.25)}
 html.ie-intro-lock,html.ie-intro-lock body{overflow:hidden}
 
