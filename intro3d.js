@@ -842,7 +842,7 @@ function boot() {
   scene.add(sweep);
 
   /* ---------- timeline ---------- */
-  const T = { travel: 3900, collapse: 4900, lock: 6100, hold: 7500, morph: 8100, burn: 9900, rise: 11200, end: 11300 };
+  const T = { travel: 3900, collapse: 4900, lock: 6100, hold: 7500, morph: 8100, burn: 8800, rise: 10400, end: 11800 };
   const easeOut = u => 1 - Math.pow(1 - u, 3);
   const easeInOut = u => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
   const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
@@ -1017,12 +1017,12 @@ function boot() {
 
     /* 2D burn layer takes over */
     if (t >= T.morph) {
-      const dark = clamp01((t - T.morph) / 420) * 0.94;
+      const dark = clamp01((t - T.morph) / 380);
       if (t < T.burn) drawBurn(0, dark);
       else {
         const bp = clamp01((t - T.burn) / (T.rise - T.burn));
         const rise = clamp01((t - T.rise) / (T.end - T.rise));
-        drawBurn(bp, 0.94);
+        drawBurn(bp, 1);
         burnCanvas.style.transform = rise > 0
           ? 'translateY(' + (-rise * 46).toFixed(1) + 'px) scale(' + (1 + rise * 0.05).toFixed(3) + ')'
           : 'none';
