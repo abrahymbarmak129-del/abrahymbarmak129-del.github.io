@@ -1,10 +1,8 @@
 /* Thertix entrance — cinematic intro for the portfolio hero.
    Self-contained: injects its own styles + overlay, then reveals the hero.
    Skip rules: prefers-reduced-motion, ?noanim, or a second visit in the same session.
-   Force replay: ?intro=1
-   This file is the fallback: intro3d.js (WebGL) owns the entrance when it can,
-   and this one runs on ?classic=1, without WebGL, or if the 3D path fails. */
-function ieBoot2D() {
+   Force replay: ?intro=1  */
+(function () {
   'use strict';
   var qs = new URLSearchParams(location.search);
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,14 +10,6 @@ function ieBoot2D() {
   try { seen = sessionStorage.getItem('ie_intro') === '1'; } catch (e) {}
   var force = qs.has('intro');
   if (reduce || qs.has('noanim') || (seen && !force)) { document.documentElement.classList.add('ie-nointro'); return; }
-  /* never a second entrance: if the 3D one owns the page, leave it alone */
-  if (window.__IE3D_BOOTED) return;
-  if (window.__IE_ENTRANCE_MOUNTED) {
-    var stale = document.querySelectorAll('#ie-intro');
-    for (var si = 0; si < stale.length; si++) if (stale[si].parentNode) stale[si].parentNode.removeChild(stale[si]);
-  }
-  window.__IE_ENTRANCE_MOUNTED = '2d';
-  window.__IE_2D_ACTIVE = true;
   try { sessionStorage.setItem('ie_intro', '1'); } catch (e) {}
 
   var CY = '46,230,200', RED = '255,77,94';
@@ -977,18 +967,4 @@ function ieBoot2D() {
   }
   requestAnimationFrame(loop);
   addEventListener('pageshow', function (e) { if (e.persisted) finish(); });
-}
-
-/* hand off to the 3D entrance when it is available; this file is the safety net */
-(function () {
-  var wants3d = window.__IE_MODE === '3d' && !new URLSearchParams(location.search).has('classic');
-  if (!wants3d) { ieBoot2D(); return; }
-  var iv = setInterval(function () {
-    if (window.__IE3D_BOOTED) { clearInterval(iv); }
-    else if (window.__IE3D_ABORT) { clearInterval(iv); ieBoot2D(); }
-  }, 120);
-  setTimeout(function () {
-    clearInterval(iv);
-    if (!window.__IE3D_BOOTED && !window.__IE_2D_ACTIVE) ieBoot2D();
-  }, 3500);
 })();
