@@ -2,6 +2,7 @@
    Styles for intro2.js. Linked in <head> so the hero never flashes in first. */
 html.ie2-lock,html.ie2-lock body{overflow:hidden;height:100%}
 #ie2{position:fixed;inset:0;z-index:9999;background:#0a0b0f;overflow:hidden;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
   font-family:'Space Grotesk',Cairo,system-ui,sans-serif;color:#14141a;
   transition:opacity .9s cubic-bezier(.4,0,.2,1);will-change:opacity}
 #ie2[data-out="1"]{opacity:0;pointer-events:none}
@@ -35,7 +36,7 @@ html.ie2-lock,html.ie2-lock body{overflow:hidden;height:100%}
 .ie2-view{position:relative;flex:1;overflow:hidden;background:#04060b}
 
 /* ---------- stage 1: earth ---------- */
-.ie2-earth{position:absolute;inset:0;transition:opacity .8s ease,transform 1.1s cubic-bezier(.4,0,.2,1)}
+.ie2-earth{position:absolute;inset:0;pointer-events:none;transition:opacity .8s ease,transform 1.1s cubic-bezier(.4,0,.2,1)}
 .ie2-earth canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ie2-earth.fade{opacity:0;transform:scale(1.06)}
 .ie2-sky{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center;
@@ -59,8 +60,8 @@ html.ie2-lock,html.ie2-lock body{overflow:hidden;height:100%}
 .ie2-stat span{display:block;margin-top:3px;color:rgba(160,175,197,.62);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
 .ie2-credit{position:absolute;left:16px;bottom:12px;color:rgba(160,175,197,.5);font-size:8.5px;letter-spacing:.14em;
   text-transform:uppercase;pointer-events:none}
-.ie2-gate{position:absolute;inset:0;display:grid;place-items:center;background:rgba(4,6,11,.34);cursor:pointer;
-  transition:opacity .6s ease}
+.ie2-gate{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:rgba(4,6,11,.34);cursor:pointer;
+  touch-action:manipulation;transition:opacity .6s ease}
 .ie2-gate.gone{opacity:0;pointer-events:none}
 .ie2-gate .in{text-align:center;color:#f0f4fa;padding:20px 30px 16px;border-radius:14px;
   background:rgba(5,7,13,.52);border:1px solid rgba(240,244,250,.14);
@@ -71,9 +72,9 @@ html.ie2-lock,html.ie2-lock body{overflow:hidden;height:100%}
 .ie2-gate .ln{width:1px;height:34px;margin:16px auto 0;background:linear-gradient(#f0f4fa,rgba(240,244,250,0))}
 
 /* ---------- stage 2: light title card ---------- */
-.ie2-light{position:absolute;inset:0;background:#f1f0ec;overflow:hidden;opacity:0;transition:opacity .9s ease}
-.ie2-light.on{opacity:1}
-.ie2-relief{position:absolute;inset:-2%;width:104%;height:104%;mix-blend-mode:multiply;opacity:1}
+.ie2-light{position:absolute;inset:0;z-index:2;background:#f1f0ec;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .9s ease}
+.ie2-light.on{opacity:1;pointer-events:auto}
+.ie2-relief{position:absolute;inset:-2%;width:104%;height:104%;mix-blend-mode:multiply;opacity:1;pointer-events:none}
 .ie2-grain{position:absolute;inset:0;opacity:.28;mix-blend-mode:multiply;pointer-events:none;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23g)' opacity='.5'/></svg>")}
 .ie2-vig{position:absolute;inset:0;pointer-events:none;

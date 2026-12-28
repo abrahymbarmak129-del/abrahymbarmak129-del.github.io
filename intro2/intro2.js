@@ -340,7 +340,13 @@
     if (FIX !== null) { if (FIX >= T.earth) toWipe(); if (FIX >= T.wipe) toLight(); if (STILL) flash.style.opacity = '0'; }
     raf = requestAnimationFrame(tick);
   }
-  gate.addEventListener('click', start);
+  function gateTap() { if (stage === 'gate') start(); }
+  ov.addEventListener('pointerdown', gateTap, { passive: true });
+  ov.addEventListener('touchstart', gateTap, { passive: true });
+  ov.addEventListener('click', gateTap);
+  gate.addEventListener('pointerdown', gateTap, { passive: true });
+  gate.addEventListener('touchstart', gateTap, { passive: true });
+  gate.addEventListener('click', gateTap);
   addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { if (stage === 'gate') start(); else handover(); }
     if (e.key === 'Escape') handover();
