@@ -1,0 +1,47 @@
+/* Thertix entrance — styles for intro.js. Linked in <head> so nothing flashes before the overlay mounts. */
+#ie-intro{position:fixed;inset:0;z-index:9999;background:#05070c;overflow:hidden;
+  transition:opacity .55s ease;will-change:opacity}
+#ie-intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ie-intro .ie-hud{position:absolute;font:11px/1.6 'IBM Plex Mono',ui-monospace,monospace;
+  letter-spacing:.22em;color:rgba(139,163,199,.75);text-transform:uppercase;pointer-events:none}
+#ie-intro .ie-tl{top:22px;left:24px}
+#ie-intro .ie-tr{top:22px;right:24px;text-align:right}
+#ie-intro .ie-bl{bottom:22px;left:24px;color:rgba(46,230,200,.85)}
+#ie-intro .ie-bar{position:absolute;left:0;bottom:0;height:2px;width:0;
+  background:linear-gradient(90deg,transparent,#2ee6c8);box-shadow:0 0 14px rgba(46,230,200,.7)}
+#ie-skip{position:absolute;right:24px;bottom:18px;z-index:3;background:transparent;
+  color:rgba(139,163,199,.8);border:1px solid rgba(18,32,51,.9);border-radius:8px;padding:8px 16px;
+  cursor:pointer;font:11px/1 'IBM Plex Mono',monospace;letter-spacing:.22em;text-transform:uppercase;
+  transition:.2s}
+#ie-skip:hover{color:#2ee6c8;border-color:#2ee6c8;box-shadow:0 0 20px rgba(46,230,200,.25)}
+html.ie-intro-lock,html.ie-intro-lock body{overflow:hidden}
+
+/* hero choreography, only while the intro runs */
+html.ie-intro-lock .hero .kicker,html.ie-intro-lock .hero h1,html.ie-intro-lock .hero .hero-sub,
+html.ie-intro-lock .hero .badges,html.ie-intro-lock .hero .cta,html.ie-intro-lock .hero .typed,
+html.ie-intro-lock .hero .portrait{opacity:0;transform:translateY(26px)}
+html.ie-intro-lock .hero .welcome{opacity:0}
+.ie-in .hero .kicker,.ie-in .hero h1,.ie-in .hero .hero-sub,.ie-in .hero .badges,
+.ie-in .hero .cta,.ie-in .hero .typed,.ie-in .hero .portrait{
+  opacity:1;transform:none;
+  transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.ie-in .hero h1{transition-delay:.05s}
+.ie-in .hero .hero-sub{transition-delay:.18s}
+.ie-in .hero .badges{transition-delay:.30s}
+.ie-in .hero .typed{transition-delay:.40s}
+.ie-in .hero .cta{transition-delay:.50s}
+.ie-in .hero .portrait{transition-delay:.34s;transition-duration:1s}
+/* after the intro the welcome line is fully settled, never mid-animation */
+.ie-in .hero .welcome{opacity:1;transform:none;animation:none}
+@media (max-width:640px){
+  #ie-intro .ie-hud{font-size:9px;letter-spacing:.16em}
+  #ie-intro .ie-tr{display:none}
+  #ie-intro .ie-bl{bottom:64px;left:20px;right:20px}
+  #ie-skip{right:20px;bottom:16px;padding:7px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  #ie-intro{display:none}
+  html.ie-intro-lock .hero .kicker,html.ie-intro-lock .hero h1,html.ie-intro-lock .hero .hero-sub,
+  html.ie-intro-lock .hero .badges,html.ie-intro-lock .hero .cta,html.ie-intro-lock .hero .typed,
+  html.ie-intro-lock .hero .portrait,html.ie-intro-lock .hero .welcome{opacity:1;transform:none}
+}

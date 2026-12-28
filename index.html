@@ -7,6 +7,13 @@
 <meta name="description" content="Ibrahim Essam El-Sayed Gaballah — at Innovation University, interested in cybersecurity, AI and software. Builder of Thertix, a live AI-assisted defense platform.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="intro.css">
+<script>/* entrance lock set before first paint so the hero never flashes in first */
+try{var _q=new URLSearchParams(location.search);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!_q.has('noanim')&&(!sessionStorage.getItem('ie_intro')||_q.has('intro'))){
+  document.documentElement.classList.add('ie-intro-lock');
+  setTimeout(function(){document.documentElement.classList.remove('ie-intro-lock');document.documentElement.classList.add('ie-in')},7000);
+}}catch(e){}</script>
 <style>
 :root{
   --bg:#05070c; --panel:#0a0f18; --line:#122033; --ink:#e8f1ff; --dim:#8ba3c7;
@@ -552,5 +559,6 @@ async function pull(){
 pull();setInterval(pull,12000);
 renderProjects(); renderCerts();
 </script>
+<script src="intro.js" defer></script>
 </body>
 </html>
