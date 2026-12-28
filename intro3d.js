@@ -317,12 +317,14 @@ function boot() {
       color: 0x18a596, transparent: true, opacity: 0, blending: THREE.AdditiveBlending,
       depthWrite: false, fog: false, side: THREE.DoubleSide
     });
-    monoMirror = new THREE.Mesh(geo, mirMat);
-    monoMirror.scale.y = -1;
-    monoMirror.position.y = -MONO_Y * 2;
-    monoMirror.renderOrder = 2;
-    monoMirror.material.depthWrite = false;
-    monoGroup.add(monoMirror);
+    if (!small) {
+      monoMirror = new THREE.Mesh(geo, mirMat);
+      monoMirror.scale.y = -1;
+      monoMirror.position.y = -MONO_Y * 2;
+      monoMirror.renderOrder = 2;
+      monoMirror.material.depthWrite = false;
+      monoGroup.add(monoMirror);
+    }
 
     monoGeo = geo;
     monoNaturalW = monoGeo.boundingBox.max.x - monoGeo.boundingBox.min.x;
@@ -822,7 +824,7 @@ function boot() {
     const screenH = 2 * dEnd * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const screenW = screenH * camera.aspect;
     let k = (screenH * (small ? 0.28 : 0.29)) / monoHeightNatural;   /* letters keep a steady height */
-    if (monoNaturalW * k > screenW * 0.84) k = (screenW * 0.84) / monoNaturalW;  /* long monograms shrink to fit */
+    if (monoNaturalW * k > screenW * 0.64) k = (screenW * 0.64) / monoNaturalW;  /* long monograms shrink to fit */
     monoGroup.scale.setScalar(k);
     monoY = 0.75 + (monoHeightNatural * k) / 2;
     monoGroup.position.y = monoY;
@@ -986,12 +988,12 @@ function boot() {
     if (monoReady) {
       const mIn = clamp01((t - (T.travel + 520)) / (T.lock - (T.travel + 520)));
       mono.visible = mIn > 0.02;
-      monoMirror.visible = mIn > 0.02;
+      if (monoMirror) monoMirror.visible = mIn > 0.02;
       monoMat.opacity = mIn;
       monoMat.emissiveIntensity = 0.10 + 0.55 * Math.max(0, 1 - Math.abs(mIn - 0.72) * 3);
       const pop = 1 + 0.05 * (1 - clamp01((t - T.lock) / 700));
       mono.scale.setScalar(pop);
-      monoMirror.material.opacity = (small ? 0.09 : 0.12) * mIn;
+      if (monoMirror) monoMirror.material.opacity = 0.10 * mIn;
       if (mIn > 0.55) {
         sweepOn = 1;
         const sw = clamp01((t - (T.travel + 700)) / 1500);
