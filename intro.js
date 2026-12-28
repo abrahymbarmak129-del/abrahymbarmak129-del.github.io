@@ -39,7 +39,7 @@
     cv.width = Math.floor(W * DPR); cv.height = Math.floor(H * DPR);
     cx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
-  resize(); addEventListener('resize', function () { resize(); if (FIX !== null) requestAnimationFrame(loop); });
+  resize(); addEventListener('resize', function () { resize(); layoutPortrait(); if (FIX !== null) requestAnimationFrame(loop); });
 
   var small = Math.min(W, H) < 620;
   var N = small ? 760 : 1100;
@@ -322,19 +322,30 @@
 
   /* ---------- portrait reveal: the metal form burns away into his photo ---------- */
   var PIMG = null, PRECT = null, MASK = null, MCTX = null, CELL = 14, cells = [], morphSet = false;
+  function layoutPortrait() {
+    if (!PIMG) return;
+    var ar = PIMG.naturalWidth / PIMG.naturalHeight;
+    var h = Math.min(H * 0.56, 520), w = h * ar;
+    if (w > W * 0.86) { w = W * 0.86; h = w / ar; }
+    if (PRECT && Math.abs(PRECT.w - w) < 1 && Math.abs(PRECT.h - h) < 1) {
+      PRECT.x = W / 2 - w / 2; PRECT.y = H / 2 - h / 2;
+      return;
+    }
+    PRECT = { x: W / 2 - w / 2, y: H / 2 - h / 2, w: w, h: h };
+    MASK = document.createElement('canvas');
+    MASK.width = Math.ceil(w); MASK.height = Math.ceil(h);
+    MCTX = MASK.getContext('2d');
+    cells = [];
+    for (var yy = 0; yy < h; yy += CELL) for (var xx = 0; xx < w; xx += CELL) {
+      cells.push({ x: xx, y: yy, t: rnd(0.02, 1.0), d: rnd(0, 0.18) });
+    }
+  }
   function initPortrait() {
     var el = document.querySelector('.hero .portrait img');
     var im = new Image();
     im.onload = function () {
       PIMG = im;
-      var h = Math.min(H * 0.56, 520), w = h * (im.naturalWidth / im.naturalHeight);
-      PRECT = { x: W / 2 - w / 2, y: H / 2 - h / 2, w: w, h: h };
-      MASK = document.createElement('canvas');
-      MASK.width = Math.ceil(w); MASK.height = Math.ceil(h);
-      MCTX = MASK.getContext('2d');
-      for (var yy = 0; yy < h; yy += CELL) for (var xx = 0; xx < w; xx += CELL) {
-        cells.push({ x: xx, y: yy, t: rnd(0.02, 1.0), d: rnd(0, 0.18) });
-      }
+      layoutPortrait();
     };
     im.src = el ? el.src : 'ibrahim-essam.jpg';
   }
@@ -394,20 +405,36 @@
     if (na > 0) {
       cx.save();
       cx.textBaseline = 'middle';
-      var narrow = PRECT.w > W * 0.72;
+      var fam = glyph ? glyph.fam : 'sans-serif';
+      var pad = 26;
       var fs = Math.min(W * 0.045, 34);
-      cx.font = '700 ' + fs + 'px ' + (glyph ? glyph.fam : 'sans-serif');
+      cx.font = '700 ' + fs + 'px ' + fam;
+      var wIB = cx.measureText('IBRAHIM').width;
+      var wES = cx.measureText('ESSAM').width;
+      var availL = PRECT.x - pad, availR = W - (PRECT.x + PRECT.w) - pad;
+      var sideFits = wIB + 4 <= availL && wES + 4 <= availR;
+      if (!sideFits) {
+        fs = Math.min(W * 0.065, 30);
+        cx.font = '700 ' + fs + 'px ' + fam;
+        var widest = Math.max(cx.measureText('IBRAHIM').width, cx.measureText('ESSAM').width);
+        if (widest > W * 0.86) {
+          fs = fs * (W * 0.86) / widest;
+          cx.font = '700 ' + fs + 'px ' + fam;
+        }
+      }
       cx.fillStyle = 'rgba(232,241,255,' + (0.92 * na).toFixed(3) + ')';
       cx.shadowColor = 'rgba(46,230,200,.45)'; cx.shadowBlur = 18;
-      if (narrow) {
+      if (!sideFits) {
+        var yTop = Math.max(PRECT.y - fs * 0.95, fs * 0.85);
+        var yBot = Math.min(PRECT.y + PRECT.h + fs * 0.95, H - fs * 0.85);
         cx.textAlign = 'center';
-        cx.fillText('IBRAHIM', W / 2, PRECT.y - fs * 0.9);
-        cx.fillText('ESSAM', W / 2, PRECT.y + PRECT.h + fs * 0.9);
+        cx.fillText('IBRAHIM', W / 2, yTop);
+        cx.fillText('ESSAM', W / 2, yBot);
       } else {
         cx.textAlign = 'right';
-        cx.fillText('IBRAHIM', PRECT.x - 26, H / 2 - fs * 0.15);
+        cx.fillText('IBRAHIM', PRECT.x - pad, H / 2 - fs * 0.15);
         cx.textAlign = 'left';
-        cx.fillText('ESSAM', PRECT.x + PRECT.w + 26, H / 2 - fs * 0.15);
+        cx.fillText('ESSAM', PRECT.x + PRECT.w + pad, H / 2 - fs * 0.15);
       }
       cx.restore();
     }
