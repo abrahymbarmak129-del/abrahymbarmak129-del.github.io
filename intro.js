@@ -29,7 +29,7 @@
     '<button class="ie-mute" type="button" title="sound" aria-label="sound">♪</button>' +
     '<button id="ie-skip" type="button">Skip</button>';
   document.documentElement.classList.add('ie-intro-lock');
-  function mount() { document.body.appendChild(ov); }
+  function mount() { document.body.appendChild(ov); ov.setAttribute('data-live', '1'); }
   if (document.body) mount(); else addEventListener('DOMContentLoaded', mount, { once: true });
 
   var cv = ov.querySelector('canvas'), cx = cv.getContext('2d');
