@@ -120,6 +120,16 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
 .ccard.pending{border-style:dashed;align-items:center;justify-content:center;text-align:center;padding:30px 24px;gap:10px;min-height:260px}
 .ccard.pending .ph{font-size:30px;line-height:1;color:var(--cy2);opacity:.45}
 .ccard.pending h3{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0}
+/* badge collections: a count plus the badge names, no certificate image */
+.ccard.collection{background:linear-gradient(180deg,rgba(46,230,200,.05),rgba(10,15,24,.82))}
+.ccard.collection .chead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:18px 18px 0}
+.ccard.collection .chead h3{flex:1;min-width:0}
+.ccard.collection .count{flex:0 0 auto;text-align:right}
+[dir=rtl] .ccard.collection .count{text-align:left}
+.ccard.collection .count b{font-size:30px;font-weight:700;color:var(--cy);line-height:1}
+.ccard.collection .count small{display:block;font-size:9px;letter-spacing:.12em;color:var(--dim);margin-top:4px;line-height:1.35}
+.badgelist{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.badgelist span{font-size:11px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:rgba(5,7,12,.55);line-height:1.5}
 /* keep the wide mono architecture block from stretching the page on phones */
 .panel{min-width:0}
 .arch{max-width:100%}
@@ -258,6 +268,9 @@ section{scroll-margin-top:76px}
   <h2 data-i18n="ce_title">Certificates</h2>
   <p class="sub" data-i18n="ce_sub">Courses and workshops I finished. Each card opens the certificate exactly as it was issued.</p>
   <div class="certgrid" id="certGrid"></div>
+  <h3 class="club" style="margin-top:52px" data-i18n="ce_badges_head">Badges and learning paths</h3>
+  <p class="sub" data-i18n="ce_badges_sub">Course badges, grouped by the account they were earned on. The reserved card is where the college certificates go.</p>
+  <div class="certgrid" id="badgeGrid"></div>
 </section>
 
 <section id="contact" class="wrap reveal">
@@ -381,9 +394,67 @@ function certCard(c){
     '<div class="clinks"><a href="'+c.file+'" target="_blank" rel="noopener">'+d.ce_open+'</a>'+
     (c.dl?'<a href="'+c.file+'" download>'+d.ce_download+'</a>':'')+'</div></div></div>';
 }
+/* ---------- badges and learning paths (add one entry here to add a card) ---------- */
+const BADGES=[
+ {t:{en:'Salesforce Trailhead',ar:'Salesforce Trailhead'},
+  tag:{en:'CYBERSECURITY + AI',ar:'أمن سيبراني + AI'},
+  count:{n:'16',l:{en:'BADGES',ar:'شارة'}},
+  issuer:{en:'Salesforce Trailhead',ar:'Salesforce Trailhead'},
+  date:{en:'Cybersecurity and AI modules · 3,750 Trailhead points',ar:'وحدات أمن سيبراني وذكاء اصطناعي · ٣٬٧٥٠ نقطة'},
+  note:{en:'The Trailblazer profile is private, so the badges are listed here by name.',ar:'بروفايل Trailblazer خاص، فالشارات مكتوبة هنا بالاسم.'},
+  items:[{en:'Cybersecurity Risk Management',ar:'إدارة مخاطر الأمن السيبراني'},
+   {en:'Cybersecurity Compliance Analysis',ar:'تحليل الامتثال في الأمن السيبراني'},
+   {en:'Cyber Defense Forensics',ar:'التحقيق الجنائي في الدفاع السيبراني'},
+   {en:'Credential Security',ar:'أمن بيانات الدخول'},
+   {en:'Cybersecurity for Public Servants',ar:'الأمن السيبراني للعاملين في القطاع الحكومي'},
+   {en:'Cybersecurity Risk Protection During Key Events',ar:'حماية مخاطر الأمن السيبراني في الفعاليات الكبرى'},
+   {en:'Artificial Intelligence and Cybersecurity',ar:'الذكاء الاصطناعي والأمن السيبراني'},
+   {en:'Change Management for AI Implementation',ar:'إدارة التغيير عند تطبيق الذكاء الاصطناعي'},
+   {en:'AI Habits for Sustainability',ar:'عادات الذكاء الاصطناعي من أجل الاستدامة'},
+   {en:'AI Fluency Fundamentals',ar:'أساسيات الطلاقة في الذكاء الاصطناعي'},
+   {en:'Artificial Intelligence Fundamentals',ar:'أساسيات الذكاء الاصطناعي'},
+   {en:'Generative AI Basics',ar:'أساسيات الذكاء الاصطناعي التوليدي'},
+   {en:'Large Language Models',ar:'النماذج اللغوية الكبيرة'},
+   {en:'Natural Language Processing Basics',ar:'أساسيات معالجة اللغة الطبيعية'},
+   {en:'Data Fundamentals for AI',ar:'أساسيات البيانات للذكاء الاصطناعي'},
+   {en:'Becoming an Agentblazer',ar:'أن تصبح Agentblazer'}]},
+ {t:{en:'Microsoft Learn — AI fluency path',ar:'Microsoft Learn — مسار الطلاقة في الذكاء الاصطناعي'},
+  tag:{en:'LEARNING PATH',ar:'مسار تعلم'},
+  count:{n:'7',l:{en:'MODULES',ar:'وحدات'}},
+  issuer:{en:'Microsoft Learn',ar:'Microsoft Learn'},
+  date:{en:'All seven modules completed 28 Dec 2026',ar:'السبع وحدات اكتملت ٢٨ ديسمبر ٢٠٢٦'},
+  note:{en:'Module completion badges, not a certificate.',ar:'شارات إتمام وحدات، مش شهادة.'},
+  items:[{en:'Explore AI basics',ar:'استكشاف أساسيات الذكاء الاصطناعي'},
+   {en:'Explore Generative AI',ar:'استكشاف الذكاء الاصطناعي التوليدي'},
+   {en:'Explore responsible AI',ar:'استكشاف الذكاء الاصطناعي المسؤول'},
+   {en:'Explore internet search and beyond',ar:'استكشاف البحث على الإنترنت وما بعده'},
+   {en:'Explore AI for All',ar:'استكشاف الذكاء الاصطناعي للجميع'},
+   {en:'Get started with Microsoft Copilot',ar:'البدء مع Microsoft Copilot'},
+   {en:'Boost your productivity with Microsoft Copilot',ar:'زيادة الإنتاجية مع Microsoft Copilot'}],
+  link:{u:'https://learn.microsoft.com/en-us/users/ibrahimessamelsayedgaballahsuleima-0083/achievements',en:'Achievements page →',ar:'صفحة الإنجازات ←'}},
+ /* reserved slot: filled in when he sends the college certificates */
+ {pending:true,
+  t:{en:'College certificates',ar:'شهادات الكلية'},
+  issuer:{en:'Innovation University — Faculty of Computers and Information Technology',ar:'جامعة الابتكار — كلية الحاسبات وتكنولوجيا المعلومات'},
+  date:{en:'Reserved slot',ar:'مكان محجوز'},
+  note:{en:'Certificates from college courses and events go here as they arrive.',ar:'شهادات مواد وفعاليات الكلية هتتضاف هنا أول ما توصل.'}}
+];
+function badgeCard(b){
+  const pick=v=>typeof v==='string'?v:v[LANG], d=I18N[LANG];
+  return '<div class="ccard collection"><div class="chead"><h3>'+pick(b.t)+' <span class="tag">'+pick(b.tag)+'</span></h3>'+
+    (b.count?'<div class="count mono"><b>'+b.count.n+'</b><small>'+pick(b.count.l)+'</small></div>':'')+'</div>'+
+    '<div class="cbody"><div class="cissuer">'+pick(b.issuer)+'</div>'+
+    '<div class="pmeta mono">'+pick(b.date)+'</div>'+
+    (b.items?'<div class="badgelist">'+b.items.map(function(i){return '<span>'+pick(i)+'</span>'}).join('')+'</div>':'')+
+    (b.note?'<div class="cissuer">'+pick(b.note)+'</div>':'')+
+    (b.link?'<div class="clinks"><a href="'+b.link.u+'" target="_blank" rel="noopener">'+pick(b.link)+'</a></div>':'')+
+    '</div></div>';
+}
 function renderCerts(){
   const g=document.getElementById('certGrid'); if(!g)return;
   g.innerHTML=CERTS.map(certCard).join('');
+  const b=document.getElementById('badgeGrid');
+  if(b) b.innerHTML=BADGES.map(function(x){return x.pending?certCard(x):badgeCard(x)}).join('');
 }
 /* ---------- i18n ---------- */
 const I18N = {
@@ -391,6 +462,7 @@ const I18N = {
   nav_project:'The Project', nav_projects:'Projects', nav_live:'Live Wall', nav_skills:'Skills', nav_contact:'Contact', nav_certs:'Certificates', cert_cap:'Computer Hardware Basics · Cisco Networking Academy · completed 5 Dec 2026', cert_idl:'Certificate ID',
   ce_kicker:'On paper', ce_title:'Certificates', ce_sub:'Courses and workshops I finished. Each card opens the certificate exactly as it was issued.',
   ce_id:'Certificate ID', ce_open:'Open', ce_download:'Download', ce_pending:'AWAITING DETAILS',
+  ce_badges_head:'Badges and learning paths', ce_badges_sub:'Course badges, grouped by the account they were earned on. The reserved card is where the college certificates go.',
   kicker:'Cybersecurity · Defense Engineering · AI',
   hero_title:'I build machines<br>that <span class="grad">fight back.</span>',
   hero_sub:"I'm Ibrahim Essam El-Sayed Gaballah, at Innovation University, interested in cybersecurity, AI and software. My course project, Thertix, is a working defense platform: a real web application firewall, a machine-learning traffic classifier, and a live operations dashboard — all built, tested and hosted by me.",
@@ -427,6 +499,7 @@ const I18N = {
   nav_project:'المشروع', nav_projects:'المشاريع', nav_live:'الجدار الحي', nav_skills:'المهارات', nav_contact:'تواصل', nav_certs:'الشهادات', cert_cap:'Computer Hardware Basics · Cisco Networking Academy · اكتملت يوم 5 ديسمبر 2026', cert_idl:'رقم الشهادة',
   ce_kicker:'على الورق', ce_title:'الشهادات', ce_sub:'كورسات وورش خلصتها. كل كارت بيفتح الشهادة زي ما صدرت بالظبط.',
   ce_id:'رقم الشهادة', ce_open:'افتح', ce_download:'تحميل', ce_pending:'في انتظار التفاصيل',
+  ce_badges_head:'الشارات ومسارات التعلم', ce_badges_sub:'شارات كورسات، مجمعة حسب الحساب اللي اتكسبت عليه. الكارت المحجوز مكان شهادات الكلية.',
   kicker:'الأمن السيبراني · هندسة الدفاع · الذكاء الاصطناعي',
   hero_title:'أبني أنظمة<br><span class="grad">تدافع عن نفسها.</span>',
   hero_sub:'أنا إبراهيم عصام السيد جاب الله، في جامعة الابتكار، ومهتم بالأمن السيبراني والذكاء الاصطناعي والسوفتوير. مشروع المادة بتاعي Thertix منصة دفاع شغالة: جدار ناري لتطبيقات الويب، ومصنّف مرور بالتعلم الآلي، ولوحة تحكم حية — كلها مبنية ومتجرّبة ومستضافة بواسطتي.',
@@ -562,3 +635,4 @@ renderProjects(); renderCerts();
 <script src="intro.js" defer></script>
 </body>
 </html>
+
